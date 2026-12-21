@@ -8,3 +8,12 @@ try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(documen
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
 const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(I)},key,u(D)));
 document.open();document.write(html);document.close()}catch(x){m.textContent='गलत पासवर्ड · Wrong password'}}})();</script></body></html>
+<script>
+(()=>{
+const W='<div id="google_translate_element" style="position:fixed;right:10px;bottom:10px;z-index:99999;background:#fff;padding:6px;border:1px solid #c9a227;border-radius:8px"></div>'
++'<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"hi",includedLanguages:"hi,en",autoDisplay:false},"google_translate_element")}<\/script>'
++'<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"><\/script>';
+const write=document.write.bind(document);
+document.write=h=>write(h+W);
+})();
+</script>
