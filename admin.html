@@ -495,10 +495,17 @@ $('pfind').onclick=async()=>{const q=$('place').value.trim(),f=$('found');if(!q)
     [en,hi]=await Promise.all([fetch(u('en')).then(r=>r.json()),fetch(u('hi')).then(r=>r.json())]),H={};(hi.results||[]).forEach(r=>H[r.id]=r.name);
     const R=en.results||[];if(!R.length){f.innerHTML='<option value="">नहीं मिला · Not found</option>';return}
     window.FOUND=R.map(r=>({pe:[r.name,r.admin1,r.country].filter(Boolean).join(', '),ph:H[r.id]||'',lat:r.latitude,lon:r.longitude,tz:r.timezone}));
-    f.innerHTML='<option value="">— चुनें · Choose —</option>'+window.FOUND.map((r,i)=>'<option value="'+i+'">'+r.pe+'</option>').join('')}
+    f.innerHTML=window.FOUND.map((r,i)=>'<option value="'+i+'">'+r.pe+'</option>').join('');f.value='0';f.onchange()}
   catch(e){f.innerHTML='<option value="">खोज नहीं हो सकी · Search failed: use the list or enter lat/lon</option>'}};
 $('found').onchange=()=>{const r=(window.FOUND||[])[$('found').value];if(r){$('lat').value=r.lat;$('lon').value=r.lon;window.PTZ=r.tz;window.PNAME=r;$('city').value=''}};
-$('city').addEventListener('change',()=>{window.PTZ=null;window.PNAME=null});
+$('city').addEventListener('change',()=>{window.PTZ=null;window.PNAME=null;if($('city').value!==''){$('place').value='';$('found').hidden=true}});
+const kdOn=()=>{$('kd').value='1'};$('tm').addEventListener('input',kdOn);$('city').addEventListener('change',kdOn);$('place').addEventListener('input',kdOn);
+$('place').addEventListener('input',()=>{window.PTZ=null;window.PNAME=null;$('city').value='';$('lat').value='';$('lon').value='';$('found').hidden=true});
+$('place').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pfind').click()}});
+async function fillPlace(){
+  const q=$('place').value.trim();if(!q||($('lat').value&&$('lon').value))return;
+  const i=CITIES.findIndex(c=>{const n=c[0].toLowerCase(),x=q.toLowerCase();return n===x||n.split(' (')[0]===x||n.includes('('+x+')')});
+  if(i>=0){$('city').value=String(i);$('lat').value=CITIES[i][1];$('lon').value=CITIES[i][2];window.PTZ=null;window.PNAME=null}else await $('pfind').onclick()}
 ['lat','lon'].forEach(i=>$(i).addEventListener('input',()=>{window.PTZ=null;window.PNAME=null}));
 const dg=p=>{let m=Math.round((p.deg%1)*60),d=Math.floor(p.deg);if(m===60){m=0;d++}return d+'°'+String(m).padStart(2,'0')+'′'};
 function drawChart(x,S,k,L){
@@ -552,20 +559,23 @@ $('brand').value=store.get('brand')||'Viraat Numerology';if(!store.get('phone'))
 $('brand').oninput=e=>store.set('brand',e.target.value);
 $('start').value=new Date().getFullYear()+1;
 const note=(c,n)=>{const v=$('n'+n).value.trim();if(v)c.append(el('p',n+' — '+PL[n]+': '+v,'n'))};
-$('f').onsubmit=e=>{
-  e.preventDefault();$('out').textContent='';$('msg').textContent='';$('dl').textContent='';
+$('f').onsubmit=async e=>{
+  e.preventDefault();if($('kd').value==='1')await fillPlace();$('out').textContent='';$('msg').textContent='';$('dl').textContent='';
   const d=+$('dd').value,m=+$('mm').value,y=+$('yy').value,start=+$('start').value,count=Math.min(20,+$('count').value);
   const t=new Date(Date.UTC(y,m-1,d));
   if(y<1900||y>new Date().getFullYear()||t.getUTCMonth()!==m-1||t.getUTCDate()!==d){$('msg').textContent='जन्म तारीख सही नहीं है · Invalid date of birth (e.g. 25 / 7 / 1961)';$('pdf').hidden=true;$('msg').scrollIntoView();return}
   if(start<y){$('msg').textContent='पहला साल जन्म साल से पहले नहीं हो सकता। · Start year cannot be before birth year.';$('pdf').hidden=true;return}
   const KD=$('kd').value==='1',LO=$('lo').value==='1';let K=null;window.LOSHU=LO;window.KUND=null;
+  const cc=$('city').value!==''?CITIES[$('city').value][0]:'',PN=window.PNAME,typed=$('place').value.trim();
+  const PE=PN?PN.pe:cc?cc.split(' (')[0]:typed,PH=PN?(PN.ph||PN.pe):cc?((cc.match(/\((.*)\)/)||[])[1]||cc):typed;
   if(KD){const[hh,mi]=($('tm').value||'').split(':').map(Number),la=parseFloat($('lat').value),lo=parseFloat($('lon').value),tzv=parseFloat($('tz').value);
     if(!$('tm').value||isNaN(la)||isNaN(lo)||isNaN(tzv)||Math.abs(la)>66||Math.abs(lo)>180){$('msg').textContent='कुंडली नहीं जुड़ी: जन्म समय और जन्म स्थान भरकर दोबारा बनाएँ। · Kundli not added: enter birth time and place, then make the report again.';alert($('msg').textContent)}else{
     let tz2=tzv;if(window.PTZ){try{tz2=tzOff(window.PTZ,y,m,d,hh,mi);$('tz').value=tz2}catch(e){}}
-    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=(hh%12||12)+':'+String(mi).padStart(2,'0')+(hh<12?' AM':' PM');const cc=$('city').value!==''?CITIES[$('city').value][0]:'';K.pe=cc.split(' (')[0];K.ph=(cc.match(/\((.*)\)/)||[])[1]||'';if(window.PNAME){K.pe=window.PNAME.pe;K.ph=window.PNAME.ph}window.KUND=K}}
+    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=(hh%12||12)+':'+String(mi).padStart(2,'0')+(hh<12?' AM':' PM');K.pe=PE;K.ph=PH;window.KUND=K}}
   const build=L_=>{LG=L_;
   const b=calc(y,m,d,start),c=card($('name').value);if(LG==='hi')c.dataset.new=1;
   c.append(el('p',$('gender').value+' · '+d+'/'+m+'/'+y),el('p','मूलांक Moolank: '+b.mool+' — '+PL[b.mool]),el('p','भाग्यांक Bhagyank: '+b.bhag+' — '+PL[b.bhag]));
+  if(PE){const h=el0('p','जन्म स्थान: '+PH),g=el0('p','Birth place: '+PE,'en');if(L_==='en')c.append(g);else if(L_==='hi')c.append(h);else c.append(h,g)}
   const all=[1,2,3,4,5,6,7,8,9],miss=all.filter(n=>!b.grid.includes(n)),rep=all.filter(n=>b.grid.filter(x=>x===n).length>1);
   const nn=nameNum($('name').value);
   if(nn)c.append(el('p','नामांक Name number (Chaldean): '+nn+' → '+root(nn)+' — '+PL[root(nn)]),el('p',INFO[root(nn)][0]),el('p',EN[root(nn)][0],'en'));
