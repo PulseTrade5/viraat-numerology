@@ -25,7 +25,30 @@ button{min-height:52px;border-radius:12px;font-weight:700;background:linear-grad
 .s{margin:22px 0 0;padding-bottom:6px;border-bottom:1px solid #e6d7a8;color:#8a6d12;font-size:15px}
 .s:first-child{margin-top:0}
 @media print{body{background:#fff}}
-</style><style>.kc{width:100%;max-width:440px;display:block;margin:10px auto}</style><script>addEventListener("error",e=>{const b=document.createElement("div");b.style.cssText="background:#fde5e3;color:#a82a22;padding:10px;margin:8px;border-radius:8px;font:14px sans-serif";b.className="err";b.textContent="JS error: "+e.message+" (line "+e.lineno+")";(document.body||document.documentElement).prepend(b)})</script></head><body>
+</style><style>.kc{width:100%;max-width:440px;display:block;margin:10px auto}</style><script>addEventListener("error",e=>{const b=document.createElement("div");b.style.cssText="background:#fde5e3;color:#a82a22;padding:10px;margin:8px;border-radius:8px;font:14px sans-serif";b.className="err";b.textContent="JS error: "+e.message+" (line "+e.lineno+")";(document.body||document.documentElement).prepend(b)})</script><style id="premium">
+#out .c{position:relative;background:linear-gradient(#fffdf8,#fbf6e9);border:1px solid #c9a227;outline:1px solid #e9d9a0;outline-offset:-6px;padding:20px 18px;margin-bottom:18px;box-shadow:0 10px 28px #0b223426;overflow-wrap:anywhere}
+#out h2{margin:-6px -4px 16px;padding:14px 10px;text-align:center;font:700 21px Georgia,"Noto Serif Devanagari",serif;color:#f3dc8a;background:linear-gradient(135deg,#143f5b,#0b2234);border:1px solid #c9a227;border-radius:12px}
+#out h3{margin:22px 0 10px;padding:8px 12px;font:700 16px Georgia,"Noto Serif Devanagari",serif;color:#0b2234;background:#f6ecc8;border-left:4px solid #c9a227;border-radius:6px}
+#out p{line-height:1.7;margin:0;padding:7px 4px;border-bottom:1px dashed #e6d7a8}
+#out p.en{font-size:15px;line-height:1.65;color:#34464f}
+#out .g{grid-template-columns:repeat(3,76px);gap:8px;margin:16px 0}
+#out .g div{height:70px;font:700 22px Georgia,serif;color:#f3dc8a;background:linear-gradient(#143f5b,#0b2234);border:2px solid #c9a227;border-radius:14px}
+#out .g div.x{color:#c0392b;background:#fff7f4;border:2px dashed #c0392b}
+#out .kc{border:2px solid #c9a227;border-radius:14px;box-shadow:0 6px 18px #0b223426}
+#pdf,#dl button{background:linear-gradient(135deg,#f3dc8a,#c9a227);color:#0b2234;border:1px solid #8f680c;font-size:17px}
+@media print{#out .c{box-shadow:none}}
+</style><style id="yellow">
+body{background:linear-gradient(#ffdf4d 0 190px,#fffdf2 190px) no-repeat #fffdf2;color:#3d2c00}
+h1,h2,h3,label,summary{color:#4a3500}h1 small{color:#6b4e00}
+.c,#out .c{background:#fff;border-color:#f2c200;outline-color:#ffe680}
+#out h2{color:#3d2c00;background:linear-gradient(135deg,#ffe680,#ffd21f);border-color:#e0ac00}
+#out h3{color:#3d2c00;background:#fff6c2;border-left-color:#f2b800}
+#out p,#out p.en{color:#3d2c00;border-bottom-color:#f6e08a}
+#out .g div{color:#3d2c00;background:linear-gradient(#fff3b0,#ffdf4d);border-color:#e0ac00}
+#out .g div.x{color:#c0392b;background:#fff}
+button,#pdf,#dl button,#gate button,#gate input[type=submit]{background:linear-gradient(135deg,#ffe35c,#ffc400)!important;color:#3d2c00!important;border-color:#d99f00!important}
+#gate h2{color:#4a3500}
+</style></head><body>
 <style>html:not(.ok) body>*:not(#gate):not(.err){display:none!important}html.ok #gate{display:none}#gate{max-width:340px;margin:18vh auto;padding:20px;background:#fff;border:1px solid #e6d7a8;border-radius:14px;font-family:system-ui,sans-serif}#gate h2{margin:0 0 6px;color:#1f4e6b}#gate input,#gate button{width:100%;box-sizing:border-box;padding:12px;margin-top:10px;font:inherit;border-radius:8px;border:1px solid #c9a227}#gate button{background:#1f4e6b;color:#fff;border:0}</style>
 <form id="gate" onsubmit="return false"><h2>Viraat Numerology</h2><p>एडमिन लॉगिन · Admin only</p><input id="gp" type="password" placeholder="Password" autocapitalize="none" required><button>खोलें · Open</button><p id="gm"></p></form>
 <script>(()=>{const H='c2ba348d1ffd70736f32541d3e1e9e1f253287cd4668a5659ab22aac9d474abe',d=document.documentElement;let ok=false;try{ok=localStorage.va===H}catch(e){}
@@ -539,7 +562,7 @@ $('f').onsubmit=e=>{
   if(KD){const[hh,mi]=($('tm').value||'').split(':').map(Number),la=parseFloat($('lat').value),lo=parseFloat($('lon').value),tzv=parseFloat($('tz').value);
     if(!$('tm').value||isNaN(la)||isNaN(lo)||isNaN(tzv)||Math.abs(la)>66||Math.abs(lo)>180){$('msg').textContent='कुंडली नहीं जुड़ी: जन्म समय और जन्म स्थान भरकर दोबारा बनाएँ। · Kundli not added: enter birth time and place, then make the report again.';alert($('msg').textContent)}else{
     let tz2=tzv;if(window.PTZ){try{tz2=tzOff(window.PTZ,y,m,d,hh,mi);$('tz').value=tz2}catch(e){}}
-    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=$('tm').value;const cc=$('city').value!==''?CITIES[$('city').value][0]:'';K.pe=cc.split(' (')[0];K.ph=(cc.match(/\((.*)\)/)||[])[1]||'';if(window.PNAME){K.pe=window.PNAME.pe;K.ph=window.PNAME.ph}window.KUND=K}}
+    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=(hh%12||12)+':'+String(mi).padStart(2,'0')+(hh<12?' AM':' PM');const cc=$('city').value!==''?CITIES[$('city').value][0]:'';K.pe=cc.split(' (')[0];K.ph=(cc.match(/\((.*)\)/)||[])[1]||'';if(window.PNAME){K.pe=window.PNAME.pe;K.ph=window.PNAME.ph}window.KUND=K}}
   const build=L_=>{LG=L_;
   const b=calc(y,m,d,start),c=card($('name').value);if(LG==='hi')c.dataset.new=1;
   c.append(el('p',$('gender').value+' · '+d+'/'+m+'/'+y),el('p','मूलांक Moolank: '+b.mool+' — '+PL[b.mool]),el('p','भाग्यांक Bhagyank: '+b.bhag+' — '+PL[b.bhag]));
@@ -585,18 +608,18 @@ let downloads=null;
 // रिपोर्ट को canvas पर बनाकर PDF फ़ाइल तैयार करता है
 function pages(){
   const W=1240,H=1754,M=110,list=[],kinds=[];let cv,x,y;
-  const NAVY='#0b2234',NAVY2='#143f5b',GOLD='#c9a227',GL='#f1d98b',GD='#8a6a10',IVORY='#fbf7ee',INK='#1d2b33',MUT='#5f6b70';
+  const DARK='#3d2c00',NAVY='#ffe35c',NAVY2='#fff6c2',GOLD='#c9a227',GL='#6b4e00',GD='#8a6a10',IVORY='#fbf7ee',INK='#1d2b33',MUT='#5f6b70';
   const SER='Georgia,"Times New Roman","Noto Serif Devanagari",serif',SAN='sans-serif';
   const brand=$('brand').value||'';
-  const gold=(a,b)=>{const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,'#a97c12');g.addColorStop(.3,'#f3dc8a');g.addColorStop(.55,'#c9a227');g.addColorStop(1,'#8f680c');return g};
+  const gold=(a,b)=>{const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,'#7a5600');g.addColorStop(.3,'#a87800');g.addColorStop(.55,'#8a6400');g.addColorStop(1,'#6e4d00');return g};
   const box=(bx,by,bw,bh,fill,r=16,line,lw=2)=>{x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,r):x.rect(bx,by,bw,bh);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=lw;x.stroke()}};
   const circle=(cx,cy,r,fill,line,w=3)=>{x.beginPath();x.arc(cx,cy,r,0,7);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=w;x.stroke()}};
   const orn=(cx,cy,c=GOLD)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-11);x.lineTo(cx+11,cy);x.lineTo(cx,cy+11);x.lineTo(cx-11,cy);x.closePath();x.fill();for(const d of[-28,28]){x.beginPath();x.arc(cx+d,cy,4,0,7);x.fill()}};
   const rule=(cy,half=300)=>{x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-half,cy);x.lineTo(W/2-50,cy);x.moveTo(W/2+50,cy);x.lineTo(W/2+half,cy);x.stroke();orn(W/2,cy)};
   const mid=(t,cx,cy,size,color,max=W-240,font=SER,wt='bold')=>{if(!t)return;x.textAlign='center';x.textBaseline='middle';const f=s=>wt+' '+s+'px '+font;x.font=f(size);while(x.measureText(t).width>max&&size>16){size-=2;x.font=f(size)}const w=x.measureText(t).width;x.fillStyle=color==='gold'?gold(cx-w/2,cx+w/2):color;x.fillText(t,cx,cy);x.textAlign='left'};
   const sheet=kind=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');
-    if(kind==='dark'){const g=x.createRadialGradient(W/2,H*.38,80,W/2,H/2,1250);g.addColorStop(0,'#16496a');g.addColorStop(.55,NAVY);g.addColorStop(1,'#050f18');x.fillStyle=g;x.fillRect(0,0,W,H);
-      let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){x.fillStyle='rgba(241,217,139,'+(.15+rnd()*.45)+')';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,7);x.fill()}}
+    if(kind==='dark'){const g=x.createRadialGradient(W/2,H*.38,80,W/2,H/2,1250);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fffbe6');g.addColorStop(1,'#ffee99');x.fillStyle=g;x.fillRect(0,0,W,H);
+      let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){x.fillStyle='rgba(224,172,0,'+(.15+rnd()*.45)+')';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,7);x.fill()}}
     else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fffdf8');g.addColorStop(1,'#f6efde');x.fillStyle=g;x.fillRect(0,0,W,H)}
     x.strokeStyle=GOLD;x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1.5;x.strokeRect(54,54,W-108,H-108);
     for(const[cx,cy]of[[54,54],[W-54,54],[54,H-54],[W-54,H-54]]){circle(cx,cy,17,kind==='dark'?NAVY:IVORY,GOLD,3);circle(cx,cy,6,GOLD)}
@@ -615,28 +638,28 @@ function pages(){
   mid('॥ श्री गणेशाय नमः ॥',W/2,150,38,'gold');mid(brand,W/2,262,86,'gold',W-200);mid('NUMEROLOGY  ·  VASTU  ·  JYOTISH',W/2,340,26,GL,W-300,SAN,'normal');rule(395,330);
   const cx=W/2,cy=700;for(const[r,w]of[[262,3],[238,1.5],[140,2]])circle(cx,cy,r,null,GOLD,w);
   for(let i=0;i<36;i++){const a=i*Math.PI/18;circle(cx+250*Math.cos(a),cy+250*Math.sin(a),3,GOLD)}
-  for(let i=0;i<9;i++){const a=i*2*Math.PI/9-Math.PI/2,px=cx+190*Math.cos(a),py=cy+190*Math.sin(a),on=i+1===b.mool||i+1===b.bhag;circle(px,py,38,on?GOLD:NAVY2,GOLD,3);mid(String(i+1),px,py+2,36,on?NAVY:GL)}
+  for(let i=0;i<9;i++){const a=i*2*Math.PI/9-Math.PI/2,px=cx+190*Math.cos(a),py=cy+190*Math.sin(a),on=i+1===b.mool||i+1===b.bhag;circle(px,py,38,on?GOLD:NAVY2,GOLD,3);mid(String(i+1),px,py+2,36,on?DARK:GL)}
   circle(cx,cy,100,NAVY2,GOLD,4);circle(cx,cy,88,null,GOLD,1.5);mid('ॐ',cx,cy+6,104,'gold');
-  mid('अंक ज्योतिष प्रीमियम रिपोर्ट',W/2,1030,58,'#ffffff',W-200);mid('PREMIUM NUMEROLOGY REPORT',W/2,1098,28,GL,W-300,SAN,'normal');
-  mid($('name').value,W/2,1195,86,'gold',W-200);mid('जन्म तारीख · DOB   '+d+' / '+m+' / '+yr,W/2,1275,32,'#e8e1cc',W-240,SAN,'normal');
-  [['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['वर्ष · Years',start+'–'+end]].forEach(([k,v],i)=>{const bx=110+i*350,bw=320;box(bx,1345,bw,170,'rgba(255,255,255,0.07)',20,GOLD,2.5);mid(k,bx+bw/2,1390,24,GL,bw-30,SAN,'normal');mid(String(v),bx+bw/2,1458,64,'gold',bw-30)});
-  if($('by').value)mid('Prepared by  '+$('by').value,W/2,1610,34,'#ffffff',W-240,SER,'normal');mid($('phone').value,W/2,1665,32,'gold');
+  mid('अंक ज्योतिष प्रीमियम रिपोर्ट',W/2,1030,58,DARK,W-200);mid('PREMIUM NUMEROLOGY REPORT',W/2,1098,28,GL,W-300,SAN,'normal');
+  mid($('name').value,W/2,1195,86,'gold',W-200);mid('जन्म तारीख · DOB   '+d+' / '+m+' / '+yr,W/2,1275,32,DARK,W-240,SAN,'normal');
+  [['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['वर्ष · Years',start+'–'+end]].forEach(([k,v],i)=>{const bx=110+i*350,bw=320;box(bx,1345,bw,170,'#fff3b0',20,GOLD,2.5);mid(k,bx+bw/2,1390,24,GL,bw-30,SAN,'normal');mid(String(v),bx+bw/2,1458,64,'gold',bw-30)});
+  if($('by').value)mid('Prepared by  '+$('by').value,W/2,1610,34,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1665,32,'gold');
   // ===== एक नज़र में =====
   sheet('ivory');
-  mid('आपकी कुंडली एक नज़र में',W/2,y+30,56,NAVY,W-220);mid('YOUR CHART AT A GLANCE',W/2,y+90,24,GD,W-300,SAN,'normal');rule(y+135,300);y+=175;
-  box(M,y,W-2*M,124,NAVY,22,GOLD,3);mid($('name').value,W/2,y+44,52,'gold',W-300);mid('जन्म तारीख · DOB  '+d+'/'+m+'/'+yr+'   ·   '+$('gender').value,W/2,y+94,26,'#e8e1cc',W-300,SAN,'normal');y+=156;
+  mid('आपकी कुंडली एक नज़र में',W/2,y+30,56,DARK,W-220);mid('YOUR CHART AT A GLANCE',W/2,y+90,24,GD,W-300,SAN,'normal');rule(y+135,300);y+=175;
+  box(M,y,W-2*M,124,NAVY,22,GOLD,3);mid($('name').value,W/2,y+44,52,'gold',W-300);mid('जन्म तारीख · DOB  '+d+'/'+m+'/'+yr+'   ·   '+$('gender').value,W/2,y+94,26,DARK,W-300,SAN,'normal');y+=156;
   const nnv=nameNum($('name').value),cmv=$('cm').value.replace(/\D/g,'').slice(-10),vals=[['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['नामांक · Name no.',nnv?root(nnv):null],['मोबाइल अंक · Mobile',cmv.length===10?root(sum(cmv)):null]];
-  const tw=(W-2*M-66)/4;vals.forEach(([k,v],i)=>{const bx=M+i*(tw+22);const g=x.createLinearGradient(bx,y,bx,y+196);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(bx,y,tw,196,g,20,GOLD,2.5);mid(k,bx+tw/2,y+34,20,GL,tw-20,SAN,'normal');mid(v?String(v):'—',bx+tw/2,y+100,84,'gold',tw-20);mid(v?PL[v]:'',bx+tw/2,y+166,22,'#ffffff',tw-20,SAN,'normal')});y+=232;
-  const LO=window.LOSHU,gy0=y;if(LO)mid('लोशु ग्रिड · Lo Shu Grid',M+239,y+10,30,NAVY,470);
+  const tw=(W-2*M-66)/4;vals.forEach(([k,v],i)=>{const bx=M+i*(tw+22);const g=x.createLinearGradient(bx,y,bx,y+196);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(bx,y,tw,196,g,20,GOLD,2.5);mid(k,bx+tw/2,y+34,20,GL,tw-20,SAN,'normal');mid(v?String(v):'—',bx+tw/2,y+100,84,'gold',tw-20);mid(v?PL[v]:'',bx+tw/2,y+166,22,DARK,tw-20,SAN,'normal')});y+=232;
+  const LO=window.LOSHU,gy0=y;if(LO)mid('लोशु ग्रिड · Lo Shu Grid',M+239,y+10,30,DARK,470);
   if(LO)[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=b.grid.filter(z=>z===n).length,px=M+(i%3)*164,py=y+52+Math.floor(i/3)*164;
     if(k){const g=x.createLinearGradient(px,py,px,py+150);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(px,py,150,150,g,22,GOLD,2.5);mid(String(n).repeat(k),px+75,py+75,64,'gold',130)}
     else{box(px,py,150,150,'#fff7f4',22);x.setLineDash([10,8]);box(px,py,150,150,null,22,'#c0392b',3);x.setLineDash([]);mid(String(n),px+75,py+62,60,'#c0392b',130);mid('गायब · Missing',px+75,py+118,17,'#c0392b',130,SAN,'normal')}});
-  const px0=LO?M+540:(W-590)/2;mid('शुभ रंग · Lucky colours',px0+295,gy0+10,30,NAVY,580);
+  const px0=LO?M+540:(W-590)/2;mid('शुभ रंग · Lucky colours',px0+295,gy0+10,30,DARK,580);
   let ry=gy0+60;for(const n of new Set([b.mool,b.bhag])){mid('अंक '+n+' · '+PL[n],px0+295,ry+8,22,GD,580,SAN,'bold');SHC[n].c.slice(0,4).forEach((c,i)=>{const ccx=px0+58+i*122;circle(ccx,ry+80,38,HEX[c[1]]||'#999',GOLD,3.5);mid(c[1],ccx,ry+142,19,INK,118,SAN,'normal')});ry+=190}
   y=LO?gy0+52+3*164+14:ry+10;
   const ms=[1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n));if(LO){box(M,y,W-2*M,96,'#fff7f4',18,'#e8b9b0',2);mid('आपकी जन्म कुंडली में ये अंक नहीं हैं · Missing numbers',W/2,y+30,24,'#a82a22',W-2*M-40,SAN,'bold');mid(ms.join('   ·   ')||'—',W/2,y+68,34,'#c0392b',W-2*M-40,SER,'bold');y+=128}
   const fact=[['शुभ दिन · Lucky day',...pair(LUCK[b.mool][0])],['रत्न · Gem',SHC[b.mool].g[0],SHC[b.mool].g[1]],['शुभ दिशा · Direction',SHC[b.mool].r[0],SHC[b.mool].r[1]],['धातु · Metal',SHC[b.mool].m[0],SHC[b.mool].m[1]]],fw=(W-2*M-66)/4;
-  fact.forEach(([k,h,e],i)=>{const bx=M+i*(fw+22);box(bx,y,fw,150,'#ffffff',18,GOLD,2);mid(k,bx+fw/2,y+30,19,GD,fw-16,SAN,'bold');mid(h,bx+fw/2,y+78,27,NAVY,fw-16);mid(e,bx+fw/2,y+118,21,MUT,fw-16,SAN,'normal')});y+=180;
+  fact.forEach(([k,h,e],i)=>{const bx=M+i*(fw+22);box(bx,y,fw,150,'#ffffff',18,GOLD,2);mid(k,bx+fw/2,y+30,19,GD,fw-16,SAN,'bold');mid(h,bx+fw/2,y+78,27,DARK,fw-16);mid(e,bx+fw/2,y+118,21,MUT,fw-16,SAN,'normal')});y+=180;
   mid('पारंपरिक अंक ज्योतिष पर आधारित · Based on traditional numerology',W/2,y+10,21,MUT,W-240,SAN,'normal');
   // ===== अंदर के पन्ने =====
   divider('English Edition','अंग्रेज़ी संस्करण');sheet('ivory');
@@ -658,7 +681,7 @@ function pages(){
         else{room(300);const g=x.createLinearGradient(M-20,y,M-20,y+104);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(M-20,y,W-2*M+40,104,g,22,GOLD,3);mid(t,W/2,y+54,44,'gold',W-2*M);y+=134}}
       else if(e.tagName==='H3'){room(260);y+=10;const f='bold 31px '+SER,ls=wrap(t,f,W-2*M-50),h=ls.length*46;
         x.fillStyle=GOLD;x.beginPath();x.moveTo(M,y+20);x.lineTo(M+12,y+32);x.lineTo(M,y+44);x.lineTo(M-12,y+32);x.closePath();x.fill();
-        ls.forEach((l,i)=>{x.font=f;x.fillStyle=NAVY;x.textBaseline='top';x.fillText(l,M+34,y+10+i*46)});y+=h+16;x.strokeStyle='#e3cc85';x.lineWidth=1.5;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=18}
+        ls.forEach((l,i)=>{x.font=f;x.fillStyle=DARK;x.textBaseline='top';x.fillText(l,M+34,y+10+i*46)});y+=h+16;x.strokeStyle='#e3cc85';x.lineWidth=1.5;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=18}
       else if(/^[🟢🔴🟡]/u.test(t)){const col=t.startsWith('🟢')?['#eaf6ec','#1f7a3a']:t.startsWith('🔴')?['#fdeceb','#a82a22']:['#fff6dc','#8a6100'],tt=t.replace(/^[🟢🔴🟡]\s*/u,''),f='bold 27px '+SAN,ls=wrap(tt,f,W-2*M-70),h=ls.length*42+30;room(h+16);
         box(M-20,y,W-2*M+40,h,col[0],16,col[1]+'55',2);box(M-20,y,12,h,col[1],6);circle(M+14,y+h/2,9,col[1]);ls.forEach((l,i)=>{x.font=f;x.fillStyle=col[1];x.textBaseline='top';x.fillText(l,M+42,y+16+i*42)});y+=h+16}
       else if(e.className==='en')text(t,24,MUT,SER,'italic');
@@ -667,8 +690,8 @@ function pages(){
     y+=34;
   });
   // ===== आख़िरी पन्ना =====
-  sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,'#ffffff',W-240,SER,'normal');rule(920,320);
-  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);mid($('by').value,W/2,1180,36,'#ffffff',W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');mid('viraatnumerologymagics.money',W/2,1330,30,GL,W-240,SAN,'normal');
+  sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,DARK,W-240,SER,'normal');rule(920,320);
+  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);mid($('by').value,W/2,1180,36,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');mid('viraatnumerologymagics.money',W/2,1330,30,GL,W-240,SAN,'normal');
   list.forEach((c,i)=>{if(kinds[i]!=='ivory')return;x=c.getContext('2d');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,H-112);x.lineTo(W-M,H-112);x.stroke();x.font='22px '+SER;x.fillStyle=GD;x.textBaseline='middle';x.textAlign='left';x.fillText([brand,$('phone').value].filter(Boolean).join('  ·  '),M,H-82);x.textAlign='right';x.fillText('Page '+(i+1)+' / '+list.length,W-M,H-82);x.textAlign='left'});
   return list;
 }
