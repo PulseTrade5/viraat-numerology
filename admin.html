@@ -119,6 +119,57 @@ const nameNum=t=>[...t.toUpperCase()].reduce((a,c)=>a+(+Object.keys(CH).find(k=>
 const combos=g=>COMBO.filter(x=>x[0].every(n=>g.includes(n))&&!g.includes(x[1]));
 const showCombos=(c,list,title)=>{c.append(el('h3',title));if(!list.length)c.append(el('p','कोई नहीं · None'));for(const x of list){const e=CEN[COMBO.indexOf(x)];c.append(el('p','• '+x[2]+': '+x[3]+' सावधानी: '+x[4]),el('p',e[0]+': '+e[1]+' Caution: '+e[2],'en'))}};
 const AREA=['धन','करियर','रिश्ते','सेहत की आदत','उपाय / सावधानी'];
+// मूलांक + भाग्यांक का मेल (ग्रह-मित्रता पारंपरिक सामान्य तालिका; चाहें तो यहीं बदलें)
+const FR={1:[2,3,9],2:[1,5],3:[1,2,9],4:[5,6,8],5:[1,4,6],6:[4,5,8],7:[1,2,6],8:[4,5,6],9:[1,2,3]},EN_={1:[6,8],2:[4,8],3:[5,6],4:[1,2,9],5:[2,3],6:[1,2,3],7:[],8:[1,2,9],9:[4,5]};
+const relOf=(a,b)=>a===b?'same':(EN_[a].includes(b)||EN_[b].includes(a))?'hard':(FR[a].includes(b)||FR[b].includes(a))?'good':'mid';
+const REL={
+ same:['दोनों अंक एक ही हैं, इसलिए इस अंक के गुण बहुत मज़बूत होते हैं। अच्छाइयाँ भी दोगुनी और कमज़ोरियाँ भी दोगुनी; संतुलन रखना सबसे ज़रूरी है।','Both numbers are the same, so the qualities of this number are very strong. Strengths and weaknesses are both doubled; keeping balance matters most.'],
+ good:['दोनों अंकों के ग्रह आपस में मित्र हैं। आपका स्वभाव और आपका भाग्य एक-दूसरे का साथ देते हैं, इसलिए मेहनत का फल अपेक्षाकृत आसानी से मिलता है।','The planets of both numbers are friendly. Your nature and your fortune support each other, so effort tends to bring results more easily.'],
+ mid:['दोनों अंकों के बीच सामान्य संबंध है: न बहुत मदद, न बड़ी रुकावट। नतीजे आपकी मेहनत और निरंतरता पर ज़्यादा निर्भर करते हैं।','The two numbers have a neutral relation: neither much help nor a big obstacle. Results depend more on your effort and consistency.'],
+ hard:['दोनों अंकों के ग्रहों में आपस में तनाव रहता है। स्वभाव (मूलांक) और भाग्य (भाग्यांक) कभी अलग दिशा में खींच सकते हैं; बड़े फ़ैसले सोचकर लें और उपाय नियमित करें।','The planets of the two numbers are in some tension. Nature (Moolank) and fortune (Bhagyank) can pull in different directions; think before big decisions and follow the remedies regularly.']};
+const mulBhag=(c,m,g)=>{
+  c.append(el('h3','मूलांक '+m+' + भाग्यांक '+g+' का मेल · Moolank '+m+' + Bhagyank '+g+' combination'));
+  c.append(el('p','आपका मूलांक '+m+' ('+PL[m]+') जन्म की तारीख से बनता है और आपका स्वभाव बताता है। आपका भाग्यांक '+g+' ('+PL[g]+') पूरी जन्म तारीख से बनता है और जीवन की दिशा व भाग्य बताता है।'),
+    el('p','Your Moolank '+m+' ('+PL[m]+') comes from your birth day and shows your nature. Your Bhagyank '+g+' ('+PL[g]+') comes from your full date of birth and shows your life direction and fortune.','en'));
+  const r=relOf(m,g);c.append(el('p',REL[r][0]),el('p',REL[r][1],'en'));
+  const sa=m===g;
+  AREA.forEach((a,i)=>{
+    c.append(el('p',a+(sa?': ':' — मूलांक '+m+': ')+INFO[m][i+1]+(sa?'':' / भाग्यांक '+g+': '+INFO[g][i+1])),
+      el('p',AEN[i]+(sa?': ':' — Moolank '+m+': ')+EN[m][i+1]+(sa?'':' / Bhagyank '+g+': '+EN[g][i+1]),'en'))});
+  c.append(el('p','सुझाव: जहाँ दोनों अंकों की सलाह मिलती हो उसे पक्का अपनाएँ; जहाँ अलग हो वहाँ पहले मूलांक की आदतें सुधारें, फिर भाग्यांक का उपाय करें।'),
+    el('p','Tip: follow firmly whatever both numbers agree on; where they differ, first fix the habits of your Moolank, then follow the remedy of your Bhagyank.','en'));
+};
+// शुभ-अशुभ तालिका (पारंपरिक अंक-ज्योतिष की सामान्य मान्यता; चाहें तो यहीं बदलें)
+const SHC=[,
+ {c:[['सुनहरा','Gold'],['नारंगी','Orange'],['लाल','Red'],['पीला','Yellow']],a:[['काला','Black'],['गहरा नीला','Dark blue']],g:['माणिक्य (रूबी)','Ruby'],r:['पूर्व','East'],m:['सोना, तांबा','Gold, Copper']},
+ {c:[['सफ़ेद','White'],['क्रीम','Cream'],['हल्का हरा','Light green'],['चाँदी जैसा','Silver']],a:[['लाल','Red'],['काला','Black']],g:['मोती','Pearl'],r:['उत्तर-पश्चिम','North-West'],m:['चाँदी','Silver']},
+ {c:[['पीला','Yellow'],['सुनहरा','Gold'],['केसरिया','Saffron']],a:[['काला','Black'],['गहरा हरा','Dark green']],g:['पुखराज','Yellow sapphire'],r:['उत्तर-पूर्व','North-East'],m:['सोना','Gold']},
+ {c:[['नीला','Blue'],['स्लेटी','Grey'],['इलेक्ट्रिक नीला','Electric blue']],a:[['लाल','Red'],['सुनहरा','Gold']],g:['गोमेद','Hessonite'],r:['दक्षिण-पश्चिम','South-West'],m:['लोहा, मिश्र धातु','Iron, Mixed metal']},
+ {c:[['हरा','Green'],['हल्का हरा','Light green'],['सफ़ेद','White']],a:[['लाल','Red'],['गहरा काला','Deep black']],g:['पन्ना','Emerald'],r:['उत्तर','North'],m:['काँसा','Bronze']},
+ {c:[['सफ़ेद','White'],['गुलाबी','Pink'],['हल्का नीला','Light blue'],['क्रीम','Cream']],a:[['गहरा लाल','Dark red'],['काला','Black']],g:['हीरा या ओपल','Diamond or Opal'],r:['दक्षिण-पूर्व','South-East'],m:['चाँदी, प्लेटिनम','Silver, Platinum']},
+ {c:[['धुआँ-सा','Smoky'],['हल्का भूरा','Light brown'],['स्लेटी','Grey']],a:[['गहरा काला','Deep black'],['गहरा लाल','Dark red']],g:['लहसुनिया','Cat\'s eye'],r:['दक्षिण-पश्चिम','South-West'],m:['मिश्र धातु','Mixed metal']},
+ {c:[['नीला','Blue'],['काला','Black'],['गहरा स्लेटी','Dark grey']],a:[['लाल','Red'],['सुनहरा','Gold']],g:['नीलम (सोच-समझकर, सलाह से)','Blue sapphire (only with expert advice)'],r:['पश्चिम','West'],m:['लोहा','Iron']},
+ {c:[['लाल','Red'],['मैरून','Maroon'],['मूँगिया','Coral']],a:[['काला','Black'],['गहरा नीला','Dark blue']],g:['लाल मूँगा','Red coral'],r:['दक्षिण','South'],m:['तांबा','Copper']}];
+const nm=l=>l.map(x=>x[0]).join(', '),ne=l=>l.map(x=>x[1]).join(', ');
+const shubh=(c,m,g)=>{
+  c.append(el('h3','शुभ-अशुभ: रंग, दिन, अंक, रत्न · Lucky and unlucky: colours, days, numbers, gem'));
+  const row=(n,lh,le,vh,ve)=>c.append(el('p',lh+': '+vh),el('p',le+': '+ve,'en'));
+  for(const n of new Set([m,g])){const s=SHC[n],good=[n,...FR[n]].sort((a,b)=>a-b).join(', '),bad=EN_[n].join(', ')||'—';
+    c.append(el('p','अंक '+n+' — '+PL[n]+':'),el('p','Number '+n+' — '+PL[n]+':','en'));
+    row(n,'🟢 शुभ रंग','🟢 Lucky colours',nm(s.c),ne(s.c));
+    row(n,'🔴 इन रंगों से बचें','🔴 Colours to avoid',nm(s.a),ne(s.a));
+    row(n,'शुभ दिन','Lucky day',LUCK[n][0],LUCK[n][0]);
+    row(n,'🟢 शुभ अंक','🟢 Lucky numbers',good,good);
+    row(n,'🔴 सावधानी वाले अंक','🔴 Numbers needing care',bad,bad);
+    row(n,'रत्न','Gem',s.g[0],s.g[1]);
+    row(n,'शुभ दिशा','Lucky direction',s.r[0],s.r[1]);
+    row(n,'धातु','Metal',s.m[0],s.m[1]);
+    row(n,'मंत्र','Mantra',LUCK[n][2],LUCK[n][2])}
+  if(m!==g){const ce=SHC[m].c.filter(x=>SHC[g].c.some(y=>y[1]===x[1]));
+    if(ce.length)c.append(el('p','🟢 दोनों अंकों के लिए साझा शुभ रंग: '+nm(ce)),el('p','🟢 Colours lucky for both numbers: '+ne(ce),'en'));
+    else c.append(el('p','दोनों के रंग अलग हैं: रोज़ मूलांक का रंग और ख़ास मौकों या पूजा में भाग्यांक का रंग इस्तेमाल करें।'),el('p','The colours differ: use your Moolank colour daily, and your Bhagyank colour on special occasions or during prayer.','en'))}
+  c.append(el('p','ध्यान दें: रत्न या धातु पहनने से पहले किसी जानकार ज्योतिषी से सलाह ज़रूर लें। यह पारंपरिक मान्यता है, कोई गारंटी नहीं।'),el('p','Note: please consult a knowledgeable astrologer before wearing any gem or metal. This is traditional belief, not a guarantee.','en'))
+};
 const detail=(c,n)=>{c.append(el('h3',n+' — '+PL[n]),el('p',INFO[n][0]),el('p',EN[n][0],'en'));AREA.forEach((a,i)=>c.append(el('p',a+': '+INFO[n][i+1]),el('p',AEN[i]+': '+EN[n][i+1],'en')))};
 const el0=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 let LG=null;
@@ -166,13 +217,14 @@ $('f').onsubmit=e=>{
   for(let yr=start;yr<start+count;yr++){const r=calc(y,m,d,yr),a=r.antar,all=[...r.grid,r.maha,a];
     const v=!r.grid.includes(a)&&a!==r.maha?'🟢 अनुकूल Favourable':all.filter(n=>n===a).length>1?'🔴 सावधानी Caution':'🟡 मिश्रित Mixed';
     sm.append(el('p',yr+'  ·  महादशा Mahadasha '+r.maha+'  ·  अंतर्दशा Antardasha '+a+'  ·  '+v))}
-  c.append(gridEl(b.grid),el('p','अनुपस्थित Missing: '+(miss.join(', ')||'—')),el('p','दोहराए Repeated: '+(rep.join(', ')||'—')));
+  c.append(gridEl(b.grid),el('p','आपकी जन्म कुंडली में ये अंक नहीं हैं: '+(miss.join(', ')||'—')+' · These numbers are not in your birth chart: '+(miss.join(', ')||'—')),el('p','दोहराए Repeated: '+(rep.join(', ')||'—')));
   for(const n of new Set([b.mool,b.bhag])){detail(c,n);note(c,n)}
+  mulBhag(c,b.mool,b.bhag);shubh(c,b.mool,b.bhag);
   showCombos(c,combos(b.grid),'जन्म कुंडली के योग · Birth grid combinations');
   if(miss.length){c.append(el('h3','अनुपस्थित अंक · Missing numbers: qualities to work on'));for(const n of miss)c.append(el('p','• '+n+': '+INFO[n][0]+' '+INFO[n][5]),el('p','• '+n+': '+EN[n][0]+' '+EN[n][5],'en'))}
   for(let yr=start;yr<start+count;yr++){
     const r=calc(y,m,d,yr),k=card(String(yr));
-    k.append(el('p','महादशा Mahadasha: '+r.maha+' — '+PL[r.maha]+' ('+r.from+'–'+r.to+')'),el('p','अंतर्दशा Antardasha: '+r.antar+' — '+PL[r.antar]),gridEl([...r.grid,r.maha,r.antar]));
+    k.append(el('p','महादशा Mahadasha: '+r.maha+' — '+PL[r.maha]+' ('+r.from+'–'+r.to+')'),el('p','अंतर्दशा Antardasha: '+r.antar+' — '+PL[r.antar]),gridEl([...r.grid,r.maha,r.antar]));{const have=[...r.grid,r.maha,r.antar],ms=[1,2,3,4,5,6,7,8,9].filter(n=>!have.includes(n));k.append(el('p','इस साल आपकी कुंडली में ये अंक नहीं हैं: '+(ms.join(', ')||'—')+' · These numbers are not in your chart this year: '+(ms.join(', ')||'—')))}
     const count_=(g,n)=>g.filter(x=>x===n).length,a=r.antar;
     const verdict=!r.grid.includes(a)&&a!==r.maha?'🟢 अनुकूल: अंक '+a+' इस साल नया जुड़ता है। · Favourable: number '+a+' is newly added this year.':count_([...r.grid,r.maha,a],a)>1?'🔴 सावधानी: अंक '+a+' दोहराया जाता है, इसलिए फ़ैसले सोचकर लें। · Caution: number '+a+' repeats, so decide carefully.':'🟡 मिश्रित साल। · Mixed year.';
     k.append(el('p',verdict));
@@ -192,54 +244,93 @@ for(const[a,b]of[['dd','mm'],['mm','yy']])$(a).oninput=()=>{if($(a).value.length
 let downloads=null;
 // रिपोर्ट को canvas पर बनाकर PDF फ़ाइल तैयार करता है
 function pages(){
-  const W=1240,H=1754,M=100,list=[];let cv,x,y;
-  const NAVY='#12303f',GOLD='#c9a227',CREAM='#ffffff';
-  const box=(bx,by,bw,bh,fill,r=16,line)=>{x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,r):x.rect(bx,by,bw,bh);x.fillStyle=fill;x.fill();if(line){x.strokeStyle=line;x.lineWidth=2;x.stroke()}};
+  const W=1240,H=1754,M=110,list=[],kinds=[];let cv,x,y;
+  const NAVY='#0b2234',NAVY2='#143f5b',GOLD='#c9a227',GL='#f1d98b',GD='#8a6a10',IVORY='#fbf7ee',INK='#1d2b33',MUT='#5f6b70';
+  const SER='Georgia,"Times New Roman","Noto Serif Devanagari",serif',SAN='sans-serif';
+  const brand=$('brand').value||'';
+  const gold=(a,b)=>{const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,'#a97c12');g.addColorStop(.3,'#f3dc8a');g.addColorStop(.55,'#c9a227');g.addColorStop(1,'#8f680c');return g};
+  const box=(bx,by,bw,bh,fill,r=16,line,lw=2)=>{x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,r):x.rect(bx,by,bw,bh);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=lw;x.stroke()}};
   const circle=(cx,cy,r,fill,line,w=3)=>{x.beginPath();x.arc(cx,cy,r,0,7);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=w;x.stroke()}};
-  const mid=(t,cx,cy,size,color,max=W-240)=>{if(!t)return;x.textAlign='center';x.textBaseline='middle';x.font='bold '+size+'px sans-serif';while(x.measureText(t).width>max&&size>18){size-=2;x.font='bold '+size+'px sans-serif'}x.fillStyle=color;x.fillText(t,cx,cy);x.textAlign='left'};
-  const sheet=dark=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');
-    if(dark){const g=x.createRadialGradient(W/2,H*.4,100,W/2,H/2,1200);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#fbf4e6');x.fillStyle=g}else x.fillStyle=CREAM;
-    x.fillRect(0,0,W,H);x.strokeStyle=GOLD;x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1.5;x.strokeRect(50,50,W-100,H-100);
-    for(const[cx,cy]of[[50,50],[W-50,50],[50,H-50],[W-50,H-50]]){circle(cx,cy,16,CREAM,GOLD,3);circle(cx,cy,6,GOLD)}
-    list.push(cv);y=110};
-  const room=h=>{if(y+h>H-120)sheet()};
+  const orn=(cx,cy,c=GOLD)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-11);x.lineTo(cx+11,cy);x.lineTo(cx,cy+11);x.lineTo(cx-11,cy);x.closePath();x.fill();for(const d of[-28,28]){x.beginPath();x.arc(cx+d,cy,4,0,7);x.fill()}};
+  const rule=(cy,half=300)=>{x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-half,cy);x.lineTo(W/2-50,cy);x.moveTo(W/2+50,cy);x.lineTo(W/2+half,cy);x.stroke();orn(W/2,cy)};
+  const mid=(t,cx,cy,size,color,max=W-240,font=SER,wt='bold')=>{if(!t)return;x.textAlign='center';x.textBaseline='middle';const f=s=>wt+' '+s+'px '+font;x.font=f(size);while(x.measureText(t).width>max&&size>16){size-=2;x.font=f(size)}const w=x.measureText(t).width;x.fillStyle=color==='gold'?gold(cx-w/2,cx+w/2):color;x.fillText(t,cx,cy);x.textAlign='left'};
+  const sheet=kind=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');
+    if(kind==='dark'){const g=x.createRadialGradient(W/2,H*.38,80,W/2,H/2,1250);g.addColorStop(0,'#16496a');g.addColorStop(.55,NAVY);g.addColorStop(1,'#050f18');x.fillStyle=g;x.fillRect(0,0,W,H);
+      let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){x.fillStyle='rgba(241,217,139,'+(.15+rnd()*.45)+')';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,7);x.fill()}}
+    else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fffdf8');g.addColorStop(1,'#f6efde');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    x.strokeStyle=GOLD;x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1.5;x.strokeRect(54,54,W-108,H-108);
+    for(const[cx,cy]of[[54,54],[W-54,54],[54,H-54],[W-54,H-54]]){circle(cx,cy,17,kind==='dark'?NAVY:IVORY,GOLD,3);circle(cx,cy,6,GOLD)}
+    list.push(cv);kinds.push(kind);y=110;
+    if(kind==='ivory'){mid(brand.toUpperCase(),W/2,104,22,GD,640,SER,'bold');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,104);x.lineTo(W/2-340,104);x.moveTo(W/2+340,104);x.lineTo(W-M,104);x.stroke();y=170}};
+  const room=h=>{if(y+h>H-150)sheet('ivory')};
   const wrap=(t,font,max)=>{x.font=font;const out=[];for(const part of t.split('\n')){let line='';for(const w of part.split(' ')){const n=line?line+' '+w:w;if(line&&x.measureText(n).width>max){out.push(line);line=w}else line=n}out.push(line)}return out};
-  const text=(t,size,color,bold)=>{const font=(bold?'bold ':'')+size+'px sans-serif';
-    for(const l of wrap(t,font,W-2*M)){room(size*1.55);x.font=font;x.fillStyle=color;x.textBaseline='top';x.fillText(l,M,y);y+=size*1.55}y+=6};
+  const text=(t,size,color,font,wt)=>{const f=(wt||'')+' '+size+'px '+font;
+    for(const l of wrap(t,f,W-2*M)){room(size*1.6);x.font=f;x.fillStyle=color;x.textBaseline='top';x.fillText(l,M,y);y+=size*1.6}y+=8};
+  const pair=s=>{const i=s.search(/[A-Za-z]/);return[s.slice(0,i).trim(),s.slice(i)]};
+  const HEX={Gold:'#d4af37',Orange:'#f28c28',Red:'#c0392b',Yellow:'#f4d03f',White:'#f7f7f2',Cream:'#f3e9d2','Light green':'#b9e0b0',Silver:'#c0c0c0',Saffron:'#f4841f',Blue:'#2e6bb0',Grey:'#8e949a','Electric blue':'#1e90ff',Green:'#2e8b57',Pink:'#f4a6c0','Light blue':'#a9d6f5',Smoky:'#7f8588','Light brown':'#b08968','Dark grey':'#4b5257',Black:'#1b1b1b',Maroon:'#800000',Coral:'#ff6f61'};
   const [d,m,yr]=['dd','mm','yy'].map(k=>+$(k).value),start=+$('start').value,end=start+Math.min(20,+$('count').value)-1,b=calc(yr,m,d,start);
-  // कवर
-  sheet(true);
-  mid('॥ श्री गणेशाय नमः ॥',W/2,150,38,GOLD);mid($('brand').value,W/2,250,78,'#94700f');mid('NUMEROLOGY · VASTU · JYOTISH',W/2,335,28,'#6d7b84');
-  const cx=W/2,cy=640;for(const r of[235,215,130])circle(cx,cy,r,null,GOLD,2);
-  for(let i=0;i<9;i++){const a=i*2*Math.PI/9-Math.PI/2,px=cx+175*Math.cos(a),py=cy+175*Math.sin(a),on=i+1===b.mool||i+1===b.bhag;circle(px,py,36,on?GOLD:'#ffffff',GOLD,3);mid(String(i+1),px,py+2,34,on?'#ffffff':'#94700f')}
-  circle(cx,cy,95,'#fdf3da',GOLD,3);mid('ॐ',cx,cy+6,100,'#8a6d14');
-  mid('अंक ज्योतिष प्रीमियम रिपोर्ट',W/2,950,56,'#22333d');mid('Premium Numerology Report',W/2,1022,32,'#6d7b84');
-  mid($('name').value,W/2,1125,80,'#94700f');mid('जन्म तारीख · DOB  '+d+' / '+m+' / '+yr,W/2,1205,32,'#22333d');
-  [['मूलांक Moolank',b.mool],['भाग्यांक Bhagyank',b.bhag],['वर्ष Years',start+'–'+end]].forEach(([k,v],i)=>{const bx=120+i*340;box(bx,1270,320,150,'#ffffff',18,GOLD);mid(k,bx+160,1308,26,'#6d7b84',300);mid(String(v),bx+160,1373,52,'#94700f',300)});
-  if($('by').value)mid('Prepared by: '+$('by').value,W/2,1520,38,'#22333d');mid($('phone').value,W/2,1585,34,'#94700f');
-  // अंदर के पन्ने
-  sheet();
+  const divider=(a,s)=>{sheet('dark');rule(640,320);mid(a,W/2,760,92,'gold');mid(s,W/2,860,34,GL,W-300,SAN,'normal');rule(950,320);mid('✦',W/2,1060,50,GOLD)};
+  // ===== कवर =====
+  sheet('dark');
+  mid('॥ श्री गणेशाय नमः ॥',W/2,150,38,'gold');mid(brand,W/2,262,86,'gold',W-200);mid('NUMEROLOGY  ·  VASTU  ·  JYOTISH',W/2,340,26,GL,W-300,SAN,'normal');rule(395,330);
+  const cx=W/2,cy=700;for(const[r,w]of[[262,3],[238,1.5],[140,2]])circle(cx,cy,r,null,GOLD,w);
+  for(let i=0;i<36;i++){const a=i*Math.PI/18;circle(cx+250*Math.cos(a),cy+250*Math.sin(a),3,GOLD)}
+  for(let i=0;i<9;i++){const a=i*2*Math.PI/9-Math.PI/2,px=cx+190*Math.cos(a),py=cy+190*Math.sin(a),on=i+1===b.mool||i+1===b.bhag;circle(px,py,38,on?GOLD:NAVY2,GOLD,3);mid(String(i+1),px,py+2,36,on?NAVY:GL)}
+  circle(cx,cy,100,NAVY2,GOLD,4);circle(cx,cy,88,null,GOLD,1.5);mid('ॐ',cx,cy+6,104,'gold');
+  mid('अंक ज्योतिष प्रीमियम रिपोर्ट',W/2,1030,58,'#ffffff',W-200);mid('PREMIUM NUMEROLOGY REPORT',W/2,1098,28,GL,W-300,SAN,'normal');
+  mid($('name').value,W/2,1195,86,'gold',W-200);mid('जन्म तारीख · DOB   '+d+' / '+m+' / '+yr,W/2,1275,32,'#e8e1cc',W-240,SAN,'normal');
+  [['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['वर्ष · Years',start+'–'+end]].forEach(([k,v],i)=>{const bx=110+i*350,bw=320;box(bx,1345,bw,170,'rgba(255,255,255,0.07)',20,GOLD,2.5);mid(k,bx+bw/2,1390,24,GL,bw-30,SAN,'normal');mid(String(v),bx+bw/2,1458,64,'gold',bw-30)});
+  if($('by').value)mid('Prepared by  '+$('by').value,W/2,1610,34,'#ffffff',W-240,SER,'normal');mid($('phone').value,W/2,1665,32,'gold');
+  // ===== एक नज़र में =====
+  sheet('ivory');
+  mid('आपकी कुंडली एक नज़र में',W/2,y+30,56,NAVY,W-220);mid('YOUR CHART AT A GLANCE',W/2,y+90,24,GD,W-300,SAN,'normal');rule(y+135,300);y+=175;
+  box(M,y,W-2*M,124,NAVY,22,GOLD,3);mid($('name').value,W/2,y+44,52,'gold',W-300);mid('जन्म तारीख · DOB  '+d+'/'+m+'/'+yr+'   ·   '+$('gender').value,W/2,y+94,26,'#e8e1cc',W-300,SAN,'normal');y+=156;
+  const nnv=nameNum($('name').value),cmv=$('cm').value.replace(/\D/g,'').slice(-10),vals=[['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['नामांक · Name no.',nnv?root(nnv):null],['मोबाइल अंक · Mobile',cmv.length===10?root(sum(cmv)):null]];
+  const tw=(W-2*M-66)/4;vals.forEach(([k,v],i)=>{const bx=M+i*(tw+22);const g=x.createLinearGradient(bx,y,bx,y+196);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(bx,y,tw,196,g,20,GOLD,2.5);mid(k,bx+tw/2,y+34,20,GL,tw-20,SAN,'normal');mid(v?String(v):'—',bx+tw/2,y+100,84,'gold',tw-20);mid(v?PL[v]:'',bx+tw/2,y+166,22,'#ffffff',tw-20,SAN,'normal')});y+=232;
+  const gy0=y;mid('लोशु ग्रिड · Lo Shu Grid',M+239,y+10,30,NAVY,470);
+  [3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=b.grid.filter(z=>z===n).length,px=M+(i%3)*164,py=y+52+Math.floor(i/3)*164;
+    if(k){const g=x.createLinearGradient(px,py,px,py+150);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(px,py,150,150,g,22,GOLD,2.5);mid(String(n).repeat(k),px+75,py+75,64,'gold',130)}
+    else{box(px,py,150,150,'#fff7f4',22);x.setLineDash([10,8]);box(px,py,150,150,null,22,'#c0392b',3);x.setLineDash([]);mid(String(n),px+75,py+62,60,'#c0392b',130);mid('गायब · Missing',px+75,py+118,17,'#c0392b',130,SAN,'normal')}});
+  const px0=M+540;mid('शुभ रंग · Lucky colours',px0+295,gy0+10,30,NAVY,580);
+  let ry=gy0+60;for(const n of new Set([b.mool,b.bhag])){mid('अंक '+n+' · '+PL[n],px0+295,ry+8,22,GD,580,SAN,'bold');SHC[n].c.slice(0,4).forEach((c,i)=>{const ccx=px0+58+i*122;circle(ccx,ry+80,38,HEX[c[1]]||'#999',GOLD,3.5);mid(c[1],ccx,ry+142,19,INK,118,SAN,'normal')});ry+=190}
+  y=gy0+52+3*164+14;
+  const ms=[1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n));box(M,y,W-2*M,96,'#fff7f4',18,'#e8b9b0',2);mid('आपकी जन्म कुंडली में ये अंक नहीं हैं · Missing numbers',W/2,y+30,24,'#a82a22',W-2*M-40,SAN,'bold');mid(ms.join('   ·   ')||'—',W/2,y+68,34,'#c0392b',W-2*M-40,SER,'bold');y+=128;
+  const fact=[['शुभ दिन · Lucky day',...pair(LUCK[b.mool][0])],['रत्न · Gem',SHC[b.mool].g[0],SHC[b.mool].g[1]],['शुभ दिशा · Direction',SHC[b.mool].r[0],SHC[b.mool].r[1]],['धातु · Metal',SHC[b.mool].m[0],SHC[b.mool].m[1]]],fw=(W-2*M-66)/4;
+  fact.forEach(([k,h,e],i)=>{const bx=M+i*(fw+22);box(bx,y,fw,150,'#ffffff',18,GOLD,2);mid(k,bx+fw/2,y+30,19,GD,fw-16,SAN,'bold');mid(h,bx+fw/2,y+78,27,NAVY,fw-16);mid(e,bx+fw/2,y+118,21,MUT,fw-16,SAN,'normal')});y+=180;
+  mid('पारंपरिक अंक ज्योतिष पर आधारित · Based on traditional numerology',W/2,y+10,21,MUT,W-240,SAN,'normal');
+  // ===== अंदर के पन्ने =====
+  divider('English Edition','अंग्रेज़ी संस्करण');sheet('ivory');
   [...$('out').children].forEach((card,n)=>{
     const head=card.children[0].textContent,isYear=/^\d{4}$/.test(head);
-    if((n&&y>110)&&(isYear||card.dataset.new||y>H-600))sheet();
+    if(card.dataset.new){divider('हिंदी संस्करण','HINDI EDITION');sheet('ivory')}
+    else if(n&&(isYear||y>H-650))sheet('ivory');
     for(const e of card.children){
       const t=e.textContent;
-      if(e.className==='g'){room(400);const cells=[...e.children],gx=W/2-198;box(gx-14,y,424,382,'#ffffff',20,GOLD);
-        cells.forEach((c,i)=>{const px=gx+(i%3)*134,py=y+14+Math.floor(i/3)*120,empty=c.className==='x';box(px,py,128,114,empty?'#f1eee6':['#d8efe4','#ffe1cc','#f7ecc0','#efd9d9','#d5e9ea','#ffd6da','#e6f1d2','#e6dcee','#ffdcd4'][i],14);mid(c.textContent,px+64,py+59,42,empty?'#c0392b':NAVY,118);if(empty)mid('गायब · Missing',px+64,py+96,15,'#c0392b',120)});y+=404}
-      else if(e.tagName==='H2'){room(260);box(M-20,y,W-2*M+40,88,'#fbf1d6',16,'#e3cc85');box(M-20,y,14,88,GOLD,6);mid(isYear?(card.dataset.l==='en'?'✦  Year '+t+'  ✦':'✦  वर्ष '+t+'  ✦'):t,W/2,y+46,42,'#94700f');y+=112}
-      else if(e.tagName==='H3'){room(230);y+=8;const ls=wrap(t,'bold 29px sans-serif',W-2*M-20),h=ls.length*44+16;box(M-20,y,W-2*M+40,h,'#f4f8fa',12);ls.forEach((l,i)=>{x.font='bold 29px sans-serif';x.fillStyle='#1f4e6b';x.textBaseline='top';x.fillText(l,M,y+14+i*44)});y+=h+14}
-      else if(/^[🟢🔴🟡]/u.test(t)){const col=t.startsWith('🟢')?['#e3f4e6','#1f7a3a']:t.startsWith('🔴')?['#fde5e3','#a82a22']:['#fff3d1','#8a6100'];const ls=wrap(t,'bold 27px sans-serif',W-2*M-20),h=ls.length*42+28;room(h+14);box(M-20,y,W-2*M+40,h,col[0],14,col[1]);ls.forEach((l,i)=>{x.font='bold 27px sans-serif';x.fillStyle=col[1];x.textBaseline='top';x.fillText(l,M,y+18+i*42)});y+=h+16}
-      else text(t,e.className==='en'?23:26,e.className==='en'?'#6b7470':'#1d2b33');
+      if(e.className==='g'){room(560);
+        [...e.children].forEach((c,i)=>{const px=W/2-239+(i%3)*164,py=y+(Math.floor(i/3))*164,empty=c.className==='x';
+          if(!empty){const g=x.createLinearGradient(px,py,px,py+150);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(px,py,150,150,g,22,GOLD,2.5);mid(c.textContent,px+75,py+75,64,'gold',130)}
+          else{box(px,py,150,150,'#fff7f4',22);x.setLineDash([10,8]);box(px,py,150,150,null,22,'#c0392b',3);x.setLineDash([]);mid(c.textContent,px+75,py+62,60,'#c0392b',130);mid('गायब · Missing',px+75,py+118,17,'#c0392b',130,SAN,'normal')}});
+        y+=3*164+14}
+      else if(e.tagName==='H2'){
+        if(isYear){room(300);const g=x.createLinearGradient(M-20,y,M-20,y+132);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(M-20,y,W-2*M+40,132,g,24,GOLD,3);mid(card.dataset.l==='en'?'YEAR':'वर्ष',W/2,y+30,22,GL,300,SAN,'bold');mid(t,W/2,y+86,66,'gold',500);y+=164}
+        else{room(300);const g=x.createLinearGradient(M-20,y,M-20,y+104);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(M-20,y,W-2*M+40,104,g,22,GOLD,3);mid(t,W/2,y+54,44,'gold',W-2*M);y+=134}}
+      else if(e.tagName==='H3'){room(260);y+=10;const f='bold 31px '+SER,ls=wrap(t,f,W-2*M-50),h=ls.length*46;
+        x.fillStyle=GOLD;x.beginPath();x.moveTo(M,y+20);x.lineTo(M+12,y+32);x.lineTo(M,y+44);x.lineTo(M-12,y+32);x.closePath();x.fill();
+        ls.forEach((l,i)=>{x.font=f;x.fillStyle=NAVY;x.textBaseline='top';x.fillText(l,M+34,y+10+i*46)});y+=h+16;x.strokeStyle='#e3cc85';x.lineWidth=1.5;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=18}
+      else if(/^[🟢🔴🟡]/u.test(t)){const col=t.startsWith('🟢')?['#eaf6ec','#1f7a3a']:t.startsWith('🔴')?['#fdeceb','#a82a22']:['#fff6dc','#8a6100'],tt=t.replace(/^[🟢🔴🟡]\s*/u,''),f='bold 27px '+SAN,ls=wrap(tt,f,W-2*M-70),h=ls.length*42+30;room(h+16);
+        box(M-20,y,W-2*M+40,h,col[0],16,col[1]+'55',2);box(M-20,y,12,h,col[1],6);circle(M+14,y+h/2,9,col[1]);ls.forEach((l,i)=>{x.font=f;x.fillStyle=col[1];x.textBaseline='top';x.fillText(l,M+42,y+16+i*42)});y+=h+16}
+      else if(e.className==='en')text(t,24,MUT,SER,'italic');
+      else text(t,27,INK,SAN,'');
     }
-    y+=30;
+    y+=34;
   });
-  // आख़िरी पन्ना
-  sheet(true);mid('ॐ',W/2,420,130,GOLD);mid('धन्यवाद · Thank You',W/2,640,76,'#94700f');mid($('name').value,W/2,750,44,'#22333d');
-  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,920,36,'#6d7b84');mid($('brand').value,W/2,1020,60,'#94700f');mid($('by').value,W/2,1100,36,'#22333d');mid($('phone').value,W/2,1170,46,'#22333d');
-  mid('viraatnumerologymagics.money',W/2,1260,32,GOLD);
-  list.slice(1,-1).forEach((c,i)=>{x=c.getContext('2d');x.font='22px sans-serif';x.fillStyle='#8a6d14';x.textBaseline='middle';x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join(' · '),M,H-78);x.textAlign='right';x.fillText('Page '+(i+2)+' / '+list.length,W-M,H-78);x.textAlign='left'});
+  // ===== आख़िरी पन्ना =====
+  sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,'#ffffff',W-240,SER,'normal');rule(920,320);
+  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);mid($('by').value,W/2,1180,36,'#ffffff',W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');mid('viraatnumerologymagics.money',W/2,1330,30,GL,W-240,SAN,'normal');
+  list.forEach((c,i)=>{if(kinds[i]!=='ivory')return;x=c.getContext('2d');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,H-112);x.lineTo(W-M,H-112);x.stroke();x.font='22px '+SER;x.fillStyle=GD;x.textBaseline='middle';x.textAlign='left';x.fillText([brand,$('phone').value].filter(Boolean).join('  ·  '),M,H-82);x.textAlign='right';x.fillText('Page '+(i+1)+' / '+list.length,W-M,H-82);x.textAlign='left'});
   return list;
 }
+
 function makePdf(list){
   const enc=new TextEncoder(),parts=[],off=[];let len=0;
   const add=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
