@@ -76,6 +76,19 @@ if(h===H){try{localStorage.va=H}catch(x){}d.classList.add('ok')}else document.ge
 <label>लोशु अंक कुंडली जोड़ें · Include Lo Shu grid</label><select id="lo"><option value="1">हाँ · Yes</option><option value="0">नहीं · No</option></select>
 <label>पहला साल · Start year</label><input id="start" type="number" min="1900" max="2150" required>
 <label>कितने साल · Number of years</label><input id="count" type="number" min="1" max="20" value="4" required>
+<h2 class="s">🧾 और जानकारी · More details (वैकल्पिक)</h2>
+<label>पिता का नाम · Father's name</label><input id="fa">
+<label>माता का नाम · Mother's name</label><input id="mo_n">
+<label>पता · Address</label><input id="addr">
+<label>ईमेल · Email</label><input id="email" type="email">
+<label>काम / व्यवसाय · Occupation</label><input id="job">
+<label>वैवाहिक स्थिति · Marital status</label><select id="ms"><option value="">—</option><option>अविवाहित · Single</option><option>विवाहित · Married</option><option>अन्य · Other</option></select>
+<label>गाड़ी नंबर · Vehicle number</label><input id="veh" placeholder="RJ19 AB 1234">
+<label>घर / फ्लैट नंबर · House number</label><input id="house">
+<h2 class="s">💞 जोड़ी मिलान · Compatibility (वैकल्पिक)</h2>
+<label>साथी का नाम · Partner's name</label><input id="pn">
+<label>साथी की जन्म तारीख · Partner's date of birth</label><input id="pdob" type="date" min="1900-01-01">
+<label>महीने-वार भविष्यफल · Month-wise forecast</label><select id="mw"><option value="1">हाँ · Yes</option><option value="0">नहीं · No</option></select>
 <h2 class="s">✨ ब्रांडिंग व संपर्क · Branding</h2>
 <label>लेबल / ब्रांड · Label / Brand (optional)</label><input id="brand">
 <label>रिपोर्ट बनाने वाले · Prepared by</label><input id="by">
@@ -83,6 +96,12 @@ if(h===H){try{localStorage.va=H}catch(x){}d.classList.add('ok')}else document.ge
 <label>क्लाइंट का मोबाइल नंबर (वैकल्पिक) · Client mobile</label><input id="cm" pattern="[0-9+ ]{10,15}" title="10 अंक का नंबर" inputmode="tel">
 <button>रिपोर्ट बनाएँ · Make report</button>
 </form>
+<div class="c"><h2>📁 क्लाइंट रिकॉर्ड · Client records</h2>
+<input id="q" placeholder="नाम या मोबाइल से खोजें · Search name or mobile">
+<select id="recs" size="5" style="margin-top:8px"></select>
+<div style="display:flex;gap:6px"><button type="button" id="rsave">सेव · Save</button><button type="button" id="rload">खोलें · Open</button><button type="button" id="rdel">हटाएँ · Delete</button></div>
+<div style="display:flex;gap:6px"><button type="button" id="rexp">बैकअप लें · Backup</button><button type="button" id="rimp">बैकअप लाएँ · Restore</button></div>
+<input id="rfile" type="file" accept=".json" hidden><p id="rmsg"></p><p class="en">रिकॉर्ड सिर्फ़ इसी फ़ोन/ब्राउज़र में रहते हैं। समय-समय पर बैकअप लें।</p></div>
 <details class="c"><summary>अपने नोट्स लिखें · Add your own notes (1–9)</summary><div id="notes"></div></details>
 <div id="out"></div>
 <button id="pdf" type="button" hidden>PDF रिपोर्ट सेव करें · Save PDF report</button>
@@ -607,12 +626,59 @@ $('f').onsubmit=async e=>{
     if(off.length)k.append(el('p','इस साल रुके हुए योग · Paused this year: '+off.map(x=>LG==='en'?CEN[COMBO.indexOf(x)][0]:x[2]).join(', ')));
     for(const n of new Set([r.maha,a]))note(k,n);
   }
+  extra(d,m,y,start,count);
   card('ध्यान दें · Please note').append(el('p','हर साल की गणना उस साल के जन्मदिन से अगले जन्मदिन तक है। अंक ज्योतिष का कोई वैज्ञानिक प्रमाण नहीं है; पैसे या सेहत के फ़ैसले सिर्फ़ इस पर न लें।'),el('p','Each year runs from that year\'s birthday to the next. Numerology has no scientific proof; do not base money or health decisions on it alone.','en'));
   };const top=card($('brand').value||'Viraat Numerology');top.dataset.skip=1;top.append(el('p','अंक ज्योतिष प्रीमियम रिपोर्ट · Premium Numerology Report'));
   build('en');build('hi');LG=null;
   const fin=card('धन्यवाद · Thank You');fin.dataset.skip=1;fin.append(el('p',$('brand').value||'Viraat Numerology'));if($('by').value)fin.append(el('p','Prepared by: '+$('by').value));if($('phone').value)fin.append(el('p','📞 '+$('phone').value));
   $('pdf').hidden=false;$('out').scrollIntoView();
 };
+
+// ===== अतिरिक्त भाग: पूरी जानकारी, नंबर, जोड़ी मिलान, महीने =====
+const MON=[['जनवरी','January'],['फ़रवरी','February'],['मार्च','March'],['अप्रैल','April'],['मई','May'],['जून','June'],['जुलाई','July'],['अगस्त','August'],['सितंबर','September'],['अक्टूबर','October'],['नवंबर','November'],['दिसंबर','December']];
+const PM=[,['नई शुरुआत और पहल का महीना।','New beginnings and initiative.'],['धैर्य और सहयोग रखें; साझेदारी पर ध्यान दें।','Be patient and cooperative; focus on partnerships.'],['सीखने, बोलने और रचनात्मक काम का महीना।','Learning, communication and creative work.'],['मेहनत और व्यवस्था का महीना; जल्दबाज़ी न करें।','Hard work and order; do not rush.'],['बदलाव और यात्रा के मौके; सोचकर चुनें।','Chances for change and travel; choose with care.'],['परिवार और ज़िम्मेदारी पर ध्यान दें।','Focus on family and responsibility.'],['सोच-विचार और पढ़ाई का महीना; बड़े जोखिम टालें।','Reflection and study; avoid big risks.'],['काम, पैसे और लक्ष्य पर ज़ोर; हिसाब साफ़ रखें।','Work, money and goals; keep accounts clear.'],['अधूरे काम पूरे करें और पुरानी बातें छोड़ें।','Finish pending work and let go of the old.']];
+const py=(d,m,yr)=>root(sum(d)+sum(m)+sum(yr));
+const partner=()=>{const v=$('pdob').value;if(!v)return null;const[y,m,d]=v.split('-').map(Number);return{y,m,d,b:calc(y,m,d,+$('start').value),n:$('pn').value.trim()||'Partner'}};
+function extra(d,m,y,start,count){
+  const b=calc(y,m,d,start),get=i=>$(i).value.trim();
+  const F=[['fa','पिता',"Father"],['mo_n','माता','Mother'],['addr','पता','Address'],['email','ईमेल','Email'],['job','व्यवसाय','Occupation'],['ms','वैवाहिक स्थिति','Marital status'],['cm','मोबाइल','Mobile'],['veh','गाड़ी नंबर','Vehicle no.'],['house','घर नंबर','House no.']].filter(f=>get(f[0]));
+  if(F.length){const c=card('क्लाइंट की जानकारी · Client details');for(const[i,h,e]of F)c.append(el0('p',(LG==='hi'?h:e)+': '+(i==='ms'?get(i).split(' · ')[LG==='hi'?0:1]:get(i))))}
+  const nums=[['veh','गाड़ी नंबर','Vehicle number'],['house','घर नंबर','House number']].map(([i,h,e])=>[h,e,root(i==='veh'?sum(get(i).replace(/\D/g,'').slice(-4)):nameNum(get(i))+sum(get(i)))]).filter(a=>a[2]);
+  if(nums.length){const c=card('गाड़ी और घर का अंक · Vehicle and house number');
+    for(const[h,e,n]of nums){const r=relOf(b.mool,n),v=r==='hard'?['🔴 आपके मूलांक से मेल कम है।','🔴 Weak match with your Moolank.']:r==='mid'?['🟡 सामान्य मेल।','🟡 Neutral match.']:['🟢 आपके मूलांक से अच्छा मेल।','🟢 Good match with your Moolank.'];
+      c.append(el('h3',h+' '+n+' · '+e+' '+n),el('p',v[0]),el('p',v[1],'en'))}}
+  const P=partner();
+  if(P){const c=card('जोड़ी मिलान · Compatibility');
+    c.append(el0('p',$('name').value+'  +  '+P.n));
+    const pts={same:4,good:5,mid:3,hard:1};let total=0;
+    for(const[h,e,a,z]of[['मूलांक','Moolank',b.mool,P.b.mool],['भाग्यांक','Bhagyank',b.bhag,P.b.bhag]]){const r=relOf(a,z);total+=pts[r];
+      const t={same:['एक जैसे स्वभाव; आपसी समझ अच्छी, पर अहं का टकराव संभव।','Similar natures; good understanding, though egos may clash.'],good:['अंक आपस में मित्र हैं।','The numbers are friendly.'],mid:['सामान्य मेल; बातचीत से रिश्ता मज़बूत होगा।','Neutral match; talking openly will strengthen it.'],hard:['मतभेद हो सकते हैं; धैर्य और सम्मान ज़रूरी।','Differences are possible; patience and respect are needed.']}[r];
+      c.append(el('h3',h+' '+a+' + '+z+' · '+e+' '+a+' + '+z),el('p',t[0]),el('p',t[1],'en'))}
+    c.append(el('p','अंक मेल: '+total+' / 10'),el('p','Number match: '+total+' / 10','en'),el('p','रिश्ते का फ़ैसला सिर्फ़ अंकों से न करें।'),el('p','Do not decide a relationship by numbers alone.','en'))}
+  if($('mw').value==='1')for(let yr=start;yr<start+count;yr++){const p=py(d,m,yr),c=card('महीने '+yr+' · Months '+yr);c.dataset.sep=1;
+    c.append(el('p','पर्सनल ईयर अंक: '+p),el('p','Personal year number: '+p,'en'));
+    MON.forEach((mn,i)=>{const n=root(p+i+1);c.append(el('p',mn[0]+' ('+n+'): '+PM[n][0]),el('p',mn[1]+' ('+n+'): '+PM[n][1],'en'))});
+    c.append(el('p','महीने कैलेंडर के अनुसार हैं (जनवरी से दिसंबर)।'),el('p','Months follow the calendar year (January to December).','en'))}
+}
+// ===== क्लाइंट रिकॉर्ड =====
+const FIELDS=['name','gender','dd','mm','yy','kd','tm','city','place','lat','lon','tz','lo','start','count','cm','fa','mo_n','addr','email','job','ms','veh','house','pn','pdob','mw'];
+const readR=()=>{try{const a=JSON.parse(localStorage.getItem('clients')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const writeR=a=>{try{localStorage.setItem('clients',JSON.stringify(a));return true}catch(e){$('rmsg').textContent='सेव नहीं हो सका · Could not save';return false}};
+const keyR=r=>[r.name,r.dd,r.mm,r.yy].join('|').toLowerCase();
+function listR(){const q=$('q').value.trim().toLowerCase(),s=$('recs');s.textContent='';
+  for(const r of readR().filter(r=>((r.name||'')+' '+(r.cm||'')).toLowerCase().includes(q))){const o=el0('option',r.name+' · '+r.dd+'/'+r.mm+'/'+r.yy+(r.cm?' · '+r.cm:''));o.value=keyR(r);s.append(o)}}
+$('q').oninput=listR;
+$('rsave').onclick=()=>{const r={};FIELDS.forEach(i=>r[i]=$(i).value);
+  if(!r.name.trim()||!r.dd||!r.mm||!r.yy){$('rmsg').textContent='पहले नाम और जन्म तारीख भरें · Enter name and date of birth first';return}
+  if(writeR([r,...readR().filter(x=>keyR(x)!==keyR(r))])){$('rmsg').textContent='सेव हो गया · Saved';listR()}};
+$('rload').onclick=()=>{const r=readR().find(x=>keyR(x)===$('recs').value);if(!r){$('rmsg').textContent='पहले सूची से नाम चुनें · Select a name first';return}
+  FIELDS.forEach(i=>{if(r[i]!=null)$(i).value=r[i]});window.PTZ=null;window.PNAME=null;$('found').hidden=true;$('out').textContent='';$('dl').textContent='';$('pdf').hidden=true;$('rmsg').textContent='फ़ॉर्म भर गया · Form filled'};
+$('rdel').onclick=()=>{const k=$('recs').value;if(k&&confirm('यह रिकॉर्ड हटाएँ? · Delete this record?')){writeR(readR().filter(x=>keyR(x)!==k));listR()}};
+$('rexp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(readR())],{type:'application/json'})),a=el0('a');a.href=u;a.download='viraat-clients-backup.json';document.body.append(a);a.click();a.remove()};
+$('rimp').onclick=()=>$('rfile').click();
+$('rfile').onchange=async()=>{const f=$('rfile').files[0];if(!f)return;try{const n=JSON.parse(await f.text()).filter(r=>r&&r.name),k=new Set(n.map(keyR));
+  if(writeR([...n,...readR().filter(r=>!k.has(keyR(r)))])){listR();$('rmsg').textContent=n.length+' रिकॉर्ड आ गए · restored'}}catch(e){$('rmsg').textContent='यह बैकअप फ़ाइल सही नहीं है · Invalid backup file'}$('rfile').value=''};
+listR();
 for(const[a,b]of[['dd','mm'],['mm','yy']])$(a).oninput=()=>{if($(a).value.length===2)$(b).focus()};
 let downloads=null;
 // रिपोर्ट को canvas पर बनाकर PDF फ़ाइल तैयार करता है
