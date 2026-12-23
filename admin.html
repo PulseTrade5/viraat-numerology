@@ -90,6 +90,20 @@ button{background:linear-gradient(120deg,#a67c1e,#f8e39a 45%,#c9a227)!important;
 #out .g div.x{color:#c0392b!important;border-color:#c0392b!important}
 #bar{background:#fffaeaf2!important;border:1px solid #d4af37;box-shadow:0 10px 30px #8a640040}
 </style>
+<style id="polish" media="screen">
+.c{position:relative}
+.c:not(#out .c)::before{content:"";position:absolute;left:28px;right:28px;top:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#0000,#d4af37,#fff1a8,#d4af37,#0000)}
+h2{display:flex;justify-content:center;text-align:center;font:700 18px/1.5 Poppins,system-ui,sans-serif;padding-bottom:10px;border-bottom:1px solid #d4af3755}
+.s{justify-content:flex-start;text-align:left}
+label{font-size:13px}
+button{position:relative;overflow:hidden;border:1px solid #b8901f!important;box-shadow:inset 0 1px 0 #fff9,0 8px 18px #8a640033!important}
+.c>button::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,#0000,#ffffffaa,#0000);animation:gl 4s infinite}
+@keyframes gl{60%,100%{left:130%}}
+#bar{padding:6px;gap:4px;border-radius:24px;backdrop-filter:blur(12px)}
+#bar button{flex:1;min-width:0;min-height:54px;font-size:11px;line-height:1.6;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:16px}
+#bar button:active{background:#ffe58a!important}
+#vso p,#pro p,#nso p,#nco p{background:#fff8dd;border-radius:10px;padding:8px 12px;margin:6px 0}
+</style>
 </head><body>
 <style>html:not(.ok) body>*:not(#gate):not(.err){display:none!important}html.ok #gate{display:none}#gate{max-width:340px;margin:18vh auto;padding:20px;background:#fff;border:1px solid #e6d7a8;border-radius:14px;font-family:system-ui,sans-serif}#gate h2{margin:0 0 6px;color:#1f4e6b}#gate input,#gate button{width:100%;box-sizing:border-box;padding:12px;margin-top:10px;font:inherit;border-radius:8px;border:1px solid #c9a227}#gate button{background:#1f4e6b;color:#fff;border:0}</style>
 <form id="gate" onsubmit="return false"><h2>Viraat Numerology</h2><p>एडमिन लॉगिन · Admin only</p><input id="gp" type="password" placeholder="Password" autocapitalize="none" required><button>खोलें · Open</button><p id="gm"></p></form>
@@ -134,7 +148,7 @@ if(h===H){try{localStorage.va=H}catch(x){}d.classList.add('ok')}else document.ge
 <h2 class="s">✨ ब्रांडिंग व संपर्क · Branding</h2>
 <label>लेबल / ब्रांड · Label / Brand (optional)</label><input id="brand">
 <label>रिपोर्ट बनाने वाले · Prepared by</label><input id="by">
-<label>मोबाइल · Contact number</label><input id="phone" inputmode="tel">
+<label>पद / अनुभव · Title / Experience</label><input id="antitle" placeholder="जैसे अंक ज्योतिषी, 10 वर्ष अनुभव"><label>ऑफ़िस पता · Office address</label><input id="anaddr"><label>मोबाइल · Contact number</label><input id="phone" inputmode="tel">
 <label>क्लाइंट का मोबाइल नंबर (वैकल्पिक) · Client mobile</label><input id="cm" pattern="[0-9+ ]{10,15}" title="10 अंक का नंबर" inputmode="tel">
 <button>रिपोर्ट बनाएँ · Make report</button>
 </form>
@@ -654,7 +668,7 @@ const card=title=>{const c=el('div',null,'c');c.dataset.l=LG;c.append(el('h2',ti
 function gridEl(nums){const g=el('div',null,'g');for(const n of[3,1,9,6,7,5,2,8,4]){const k=nums.filter(x=>x===n).length;g.append(el('div',String(n).repeat(k||1),k?'':'x'))};return g}
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 for(let i=1;i<=9;i++){const t=el('textarea');t.id='n'+i;t.rows=3;t.value=store.get('note'+i);t.oninput=()=>store.set('note'+i,t.value);$('notes').append(el('label',i+' — '+PL[i]),t)}
-$('brand').value=store.get('brand')||'Viraat Numerology';if(!store.get('phone'))store.set('phone','8373931251');for(const k of['by','phone']){$(k).value=store.get(k);$(k).oninput=e=>store.set(k,e.target.value)}
+$('brand').value=store.get('brand')||'Viraat Numerology';if(!store.get('phone'))store.set('phone','8373931251');if(!store.get('by'))store.set('by','Kommal N Aggarwal');for(const k of['by','phone','antitle','anaddr']){$(k).value=store.get(k);$(k).oninput=e=>store.set(k,e.target.value)}
 $('brand').oninput=e=>store.set('brand',e.target.value);
 $('start').value=new Date().getFullYear()+1;
 const note=(c,n)=>{const v=$('n'+n).value.trim();if(v)c.append(el('p',n+' — '+PL[n]+': '+v,'n'))};
@@ -710,7 +724,7 @@ $('f').onsubmit=async e=>{
   card('ध्यान दें · Please note').append(el('p','हर साल की गणना उस साल के जन्मदिन से अगले जन्मदिन तक है। अंक ज्योतिष का कोई वैज्ञानिक प्रमाण नहीं है; पैसे या सेहत के फ़ैसले सिर्फ़ इस पर न लें।'),el('p','Each year runs from that year\'s birthday to the next. Numerology has no scientific proof; do not base money or health decisions on it alone.','en'));
   };const top=card($('brand').value||'Viraat Numerology');top.dataset.skip=1;top.append(el('p','अंक ज्योतिष प्रीमियम रिपोर्ट · Premium Numerology Report'));
   build('en');build('hi');LG=null;
-  const fin=card('धन्यवाद · Thank You');fin.dataset.skip=1;fin.append(el('p',$('brand').value||'Viraat Numerology'));if($('by').value)fin.append(el('p','Prepared by: '+$('by').value));if($('phone').value)fin.append(el('p','📞 '+$('phone').value));
+  const fin=card('धन्यवाद · Thank You');fin.dataset.skip=1;fin.append(el('p',$('brand').value||'Viraat Numerology'));if($('by').value)fin.append(el('h3','विश्लेषक · Analysed by'),el('p',$('by').value));for(const k of['antitle','anaddr'])if($(k).value)fin.append(el('p',$(k).value));if($('phone').value)fin.append(el('p','📞 '+$('phone').value));
   $('pdf').hidden=false;$('out').scrollIntoView();
 };
 
@@ -847,7 +861,7 @@ function pages(){
   });
   // ===== आख़िरी पन्ना =====
   sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,DARK,W-240,SER,'normal');rule(920,320);
-  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);mid($('by').value,W/2,1180,36,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');mid('viraatnumerologymagics.money',W/2,1330,30,GL,W-240,SAN,'normal');
+  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);if($('by').value)mid('विश्लेषक · Analysed by  '+$('by').value,W/2,1180,36,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');if($('antitle').value)mid($('antitle').value,W/2,1320,30,DARK,W-240,SAN,'normal');if($('anaddr').value)mid($('anaddr').value,W/2,1375,30,DARK,W-240,SAN,'normal');mid('viraatnumerologymagics.money',W/2,1440,30,GL,W-240,SAN,'normal');
   list.forEach((c,i)=>{if(kinds[i]!=='ivory')return;x=c.getContext('2d');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,H-112);x.lineTo(W-M,H-112);x.stroke();x.font='22px '+SER;x.fillStyle=GD;x.textBaseline='middle';x.textAlign='left';x.fillText([brand,$('phone').value].filter(Boolean).join('  ·  '),M,H-82);x.textAlign='right';x.fillText('Page '+(i+1)+' / '+list.length,W-M,H-82);x.textAlign='left'});
   return list;
 }
@@ -967,4 +981,39 @@ add('प्रश्न लग्न: '+RASHI[k.lg][0]+' — चंद्र र
 k.pl.forEach(q=>add(GR[q.i][0]+' — '+RASHI[q.sign][0]+' — भाव '+q.house));
 add('चंद्र भाव '+mo.house+' में है। फलादेश ज्योतिषी स्वयं करें।')}catch(e){add('कुंडली नहीं बन सकी: '+e.message)}};
 })();</script>
+<script>addEventListener('load',()=>{document.getElementById('by').value='Kommal N Aggarwal'});</script>
+<style media="screen">
+#dash{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+#dash p{grid-column:1/-1;text-align:center;font-weight:600;margin:0}
+#dash button{margin:0;min-height:86px;padding:8px 4px;font-size:13px;border-radius:18px!important;background:linear-gradient(160deg,#fff,#fff1c2)!important;border:1px solid #d4af37!important;box-shadow:0 8px 20px #8a640026}
+#dash b{display:block;font-size:28px;line-height:1.3}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#fffdf6,#ffe27a);color:#6b4a00;font:700 26px Cinzel,Georgia,serif;pointer-events:none;animation:bye 1.8s ease forwards}
+#splash b{font-size:80px}
+@keyframes bye{65%{opacity:1}100%{opacity:0;visibility:hidden}}
+</style><style media="print">#dash,#splash{display:none!important}</style>
+<script>(()=>{
+const sp=document.createElement('div');sp.id='splash';sp.innerHTML='<div><b>ॐ</b><br>Viraat Numerology</div>';document.body.append(sp);setTimeout(()=>sp.remove(),2000);
+const d=document.createElement('div');d.id='dash';const h=new Date().getHours(),g=document.createElement('p');
+g.textContent=(h<12?'सुप्रभात':h<17?'नमस्कार':'शुभ संध्या')+' 🙏 '+new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long'});d.append(g);
+const card=i=>document.getElementById(i).closest('.c');
+[['✨','रिपोर्ट','f'],['🔤','नाम सुधार','nsn'],['📱','नंबर जाँच','ncm'],['❓','प्रश्न कुंडली','prq'],['🏠','वास्तु','vst'],['📁','रिकॉर्ड','recs']].forEach(([i,t,id])=>{
+const b=document.createElement('button');b.type='button';const ic=document.createElement('b');ic.textContent=i;b.append(ic,t);b.onclick=()=>card(id).scrollIntoView({behavior:'smooth'});d.append(b)});
+document.getElementById('f').before(d)})();</script>
+<script>(()=>{
+const box=document.createElement('div');box.className='c';box.innerHTML='<h2>🌞 आज का पंचांग · Jodhpur</h2>';
+const add=t=>{const e=document.createElement('p');e.textContent=t;box.append(e)};
+document.getElementById('dash').after(box);
+try{const n=new Date(),T=(n.getTime()/86400000+2440587.5-2451545)/36525,ay=23.8531+1.397*T,norm=v=>((v%360)+360)%360,t=Astronomy.MakeTime(n);
+const lon=b=>Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon,su=lon('Sun'),mo=lon('Moon'),ti=Math.floor(norm(mo-su)/12);
+const TN='प्रतिपदा,द्वितीया,तृतीया,चतुर्थी,पंचमी,षष्ठी,सप्तमी,अष्टमी,नवमी,दशमी,एकादशी,द्वादशी,त्रयोदशी,चतुर्दशी'.split(',');
+add('तिथि: '+(ti<15?'शुक्ल ':'कृष्ण ')+(ti===14?'पूर्णिमा':ti===29?'अमावस्या':TN[ti%15]));
+add('चंद्र राशि: '+RASHI[Math.floor(norm(mo-ay)/30)][0]+' — नक्षत्र: '+NAKS[Math.floor(norm(mo-ay)/(360/27))][0]);
+const obs=new Astronomy.Observer(26.2389,73.0243,0),mid=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+const rise=Astronomy.SearchRiseSet('Sun',obs,1,mid,1).date,set=Astronomy.SearchRiseSet('Sun',obs,-1,rise,1).date;
+const hm=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),part=(set-rise)/8,k=[8,2,7,5,6,4,3][n.getDay()]-1;
+add('सूर्योदय: '+hm(rise)+' — सूर्यास्त: '+hm(set));
+add('⚠️ राहु काल: '+hm(new Date(+rise+k*part))+' – '+hm(new Date(+rise+(k+1)*part)));
+add('तिथि व नक्षत्र पेज खुलने के समय के हैं।')}catch(e){add('पंचांग नहीं बन सका: '+e.message)}
+})();</script>
+<style media="print">#dash+.c{display:none}</style>
 </body></html>
