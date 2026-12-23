@@ -948,4 +948,23 @@ line('1, 3, 5, 6 को शुभ माना गया है। यह पा
 <script>addEventListener('load',()=>{const g=i=>document.getElementById(i),p=v=>v.padStart(2,'0');
 const fill=()=>{const d=g('dd').value,m=g('mm').value,y=g('yy').value;if(d&&m&&y.length===4)g('nsd').value=g('ncd').value=y+'-'+p(m)+'-'+p(d)};
 ['dd','mm','yy'].forEach(i=>g(i).addEventListener('input',fill));fill()});</script>
+<script>(()=>{
+const make=(html)=>{const b=document.createElement('div');b.className='c';b.innerHTML=html;document.getElementById('f').after(b);return b},$=i=>document.getElementById(i);
+const adder=o=>(t,tag)=>{const e=document.createElement(tag||'p');e.textContent=t;o.append(e)};
+make('<h2>🏠 वास्तु टिप्स · Vastu tips</h2><select id="vst"><option value="h">घर · Home</option><option value="s">दुकान · Shop</option></select><div id="vso"></div>');
+const V={h:['मुख्य दरवाज़ा: उत्तर, पूर्व या उत्तर-पूर्व','पूजा स्थान: उत्तर-पूर्व (ईशान)','रसोई: दक्षिण-पूर्व (आग्नेय)','मुख्य शयन कक्ष: दक्षिण-पश्चिम (नैऋत्य)','बच्चों का कमरा: पश्चिम या उत्तर-पश्चिम','पानी की टंकी (भूमिगत): उत्तर-पूर्व','शौचालय: उत्तर-पश्चिम; उत्तर-पूर्व में न रखें','सीढ़ियाँ: दक्षिण या पश्चिम','घर का बीच (ब्रह्मस्थान) खुला रखें'],
+s:['मुख्य दरवाज़ा: उत्तर या पूर्व','मालिक की बैठक: दक्षिण-पश्चिम, मुँह उत्तर या पूर्व की ओर','गल्ला / तिजोरी: उत्तर की ओर खुले','पूजा स्थान: उत्तर-पूर्व','भारी माल: दक्षिण या पश्चिम','नया / तेज़ बिकने वाला माल: उत्तर-पश्चिम','बिजली का मीटर व उपकरण: दक्षिण-पूर्व','उत्तर-पूर्व साफ़ और हल्का रखें']};
+const vd=()=>{const o=$('vso');o.textContent='';const add=adder(o);V[$('vst').value].forEach(t=>add('• '+t));add('ये पारंपरिक वास्तु सुझाव हैं; तोड़-फोड़ से पहले जानकार से सलाह लें।')};
+$('vst').onchange=vd;vd();
+make('<h2>❓ प्रश्न कुंडली · Prashna Kundli</h2><input id="prq" placeholder="सवाल लिखें · Your question"><button type="button" id="prb">अभी की कुंडली बनाएँ · Cast now</button><div id="pro"></div>');
+$('prb').onclick=()=>{const o=$('pro');o.textContent='';const add=adder(o);
+try{const own=$('lat').value&&$('lon').value,la=own?+$('lat').value:26.2389,lo=own?+$('lon').value:73.0243,n=new Date();
+const k=kundli(n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate(),n.getUTCHours(),n.getUTCMinutes(),la,lo,0),mo=k.pl[1];
+if($('prq').value.trim())add('सवाल: '+$('prq').value.trim());
+add('समय: '+n.toLocaleString('en-IN')+' — स्थान: '+(own?'फॉर्म वाला':'जोधपुर'));
+const cv=document.createElement('canvas');cv.width=cv.height=900;cv.className='kc';drawChart(cv.getContext('2d'),900,k,'hi');o.append(cv);
+add('प्रश्न लग्न: '+RASHI[k.lg][0]+' — चंद्र राशि: '+RASHI[mo.sign][0]+' — नक्षत्र: '+NAKS[mo.nk][0]);
+k.pl.forEach(q=>add(GR[q.i][0]+' — '+RASHI[q.sign][0]+' — भाव '+q.house));
+add('चंद्र भाव '+mo.house+' में है। फलादेश ज्योतिषी स्वयं करें।')}catch(e){add('कुंडली नहीं बन सकी: '+e.message)}};
+})();</script>
 </body></html>
