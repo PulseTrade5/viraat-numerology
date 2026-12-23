@@ -560,7 +560,7 @@ function kundli(y,mo,d,hh,mi,lat,lon,tz){
   const mo_=pl[1],li=mo_.nk%9,frac=(mo_.lon%(360/27))/(360/27),bal=DASHA[li][1]*(1-frac);
   let ds=[],st=new Date(utc.getTime()),first=true;
   for(let k=0;k<9;k++){const j=(li+k)%9,yrs=first?bal:DASHA[j][1],en=new Date(st.getTime()+yrs*365.25*864e5);ds.push({j,s:st.getTime()-(first?(DASHA[j][1]-bal)*365.25*864e5:0),g:DASHA[j][0],from:st.getUTCFullYear(),to:en.getUTCFullYear(),bal:first?bal:null});st=en;first=false}
-  return{lg,asc:n360(asc-ay),pl,ds,ay}
+  return{lg,asc:n360(asc-ay),pl,ds,ay,utc:utc.getTime()}
 }
 
 $('city').onchange=()=>{const c=CITIES[$('city').value];if(c){$('lat').value=c[1];$('lon').value=c[2]}};
@@ -633,6 +633,88 @@ function astroExtra(c,k){
   head('लग्नेश रत्न · Lagna lord gemstone');
   two('लग्न स्वामी '+GR[lord][0]+' — पारंपरिक रत्न: '+gem[0]+' (पहनने से पहले ज्योतिषी से पूरी कुंडली दिखाएँ)','Lagna lord '+GR[lord][1]+' — traditional gemstone: '+gem[1]+' (have the full chart checked before wearing)');
 }
+function kundliExtra(k,c,h,p,b){
+  const P=k.pl,N=i=>GR[i][0],R=i=>RASHI[i][0],n360=v=>((v%360)+360)%360,LORD=[2,5,3,1,0,3,5,2,4,6,6,4],lordOf=n=>LORD[(k.lg+n-1)%12],inH=n=>P.filter(q=>q.house===n);
+  const moon=P[1],sun=P[0],mars=P[2],EX=[0,1,9,5,3,11,6],ORD=['','पहले','दूसरे','तीसरे','चौथे','पाँचवें','छठे','सातवें','आठवें','नौवें','दसवें','ग्यारहवें','बारहवें'];
+  const now=Date.now(),sid=(body,ms)=>{const T=(ms/86400000+2440587.5-2451545)/36525;return n360(Astronomy.Ecliptic(Astronomy.GeoVector(body,Astronomy.MakeTime(new Date(ms)),true)).elon-23.8531-1.397*T)};
+  const fd=v=>new Date(v).toLocaleDateString('hi-IN',{month:'long',year:'numeric'});
+  const chart=(lg,house)=>{const cv=document.createElement('canvas');cv.width=cv.height=900;cv.className='kc';drawChart(cv.getContext('2d'),900,{lg,pl:P.map(q=>({i:q.i,house:house(q,lg)}))},'hi');c.append(cv)};
+  h('चंद्र कुंडली');chart(moon.sign,(q,l)=>(q.sign-l+12)%12+1);
+  const nv=v=>Math.floor(v*9/30)%12;h('नवांश कुंडली (D9)');chart(nv(k.asc),(q,l)=>(nv(q.lon)-l+12)%12+1);p('नवांश से विवाह, जीवनसाथी और ग्रहों की अंदरूनी ताक़त देखी जाती है।');
+
+  h('दशमांश कुंडली (D10) — करियर');{const dv=(sg,dg_)=>(sg+(sg%2?8:0)+Math.floor(dg_/3))%12,l10=dv(Math.floor(k.asc/30),k.asc%30);chart(l10,(q,l)=>(dv(q.sign,q.deg)-l+12)%12+1);
+    const lo=LORD[(l10+9)%12],at=(dv(P[lo].sign,P[lo].deg)-l10+12)%12+1,in10=P.filter(q=>(dv(q.sign,q.deg)-l10+12)%12===9);
+    b('D10 लग्न: '+R(l10)+'।');b('D10 के दसवें भाव का स्वामी '+N(lo)+' '+ORD[at]+' भाव में: '+([6,8,12].includes(at)?'करियर में मेहनत और धैर्य ज़रूरी।':'करियर के लिए सहायक स्थिति।'));b(in10.length?'D10 के दसवें भाव में: '+in10.map(q=>N(q.i)).join(', ')+'।':'D10 के दसवें भाव में कोई ग्रह नहीं।')}
+
+  h('अवकहड़ा चक्र');
+  const GAN='DMRMDMDDRRMMDRDRDRRMMDRRMMD',GN={D:'देव',M:'मनुष्य',R:'राक्षस'};
+  const YONI='अश्व,गज,मेष,सर्प,सर्प,श्वान,मार्जार,मेष,मार्जार,मूषक,मूषक,गौ,महिष,व्याघ्र,महिष,व्याघ्र,मृग,मृग,श्वान,वानर,नकुल,वानर,सिंह,अश्व,सिंह,गौ,गज'.split(',');
+  p('वर्ण: '+['क्षत्रिय','वैश्य','शूद्र','ब्राह्मण'][moon.sign%4]);p('गण: '+GN[GAN[moon.nk]]);p('योनि: '+YONI[moon.nk]);p('नाड़ी: '+['आदि','मध्य','अंत्य','अंत्य','मध्य','आदि'][moon.nk%6]);
+
+  h('जन्म पंचांग');
+  const el=n360(moon.lon-sun.lon),ti=Math.floor(el/12),TN='प्रतिपदा,द्वितीया,तृतीया,चतुर्थी,पंचमी,षष्ठी,सप्तमी,अष्टमी,नवमी,दशमी,एकादशी,द्वादशी,त्रयोदशी,चतुर्दशी'.split(',');
+  p('तिथि: '+(ti<15?'शुक्ल':'कृष्ण')+' पक्ष '+(ti===14?'पूर्णिमा':ti===29?'अमावस्या':TN[ti%15]));
+  p('वार: '+['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][new Date(Date.UTC(+$('yy').value,$('mm').value-1,+$('dd').value)).getUTCDay()]+' (अंग्रेज़ी तारीख़ के अनुसार)');
+  p('योग: '+'विष्कम्भ,प्रीति,आयुष्मान,सौभाग्य,शोभन,अतिगण्ड,सुकर्मा,धृति,शूल,गण्ड,वृद्धि,ध्रुव,व्याघात,हर्षण,वज्र,सिद्धि,व्यतीपात,वरीयान,परिघ,शिव,सिद्ध,साध्य,शुभ,शुक्ल,ब्रह्म,इन्द्र,वैधृति'.split(',')[Math.floor(n360(sun.lon+moon.lon)/(360/27))]);
+  const kr=Math.floor(el/6);p('करण: '+(kr===0?'किंस्तुघ्न':kr>=57?['शकुनि','चतुष्पाद','नाग'][kr-57]:['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि'][(kr-1)%7]));
+
+  h('ग्रहों की अवस्था');
+  const BD=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'],COMB=[0,12,17,14,11,10,15];
+  for(const q of P.slice(0,7)){const s=[];if(q.sign===EX[q.i])s.push('उच्च');else if(q.sign===(EX[q.i]+6)%12)s.push('नीच');else if(LORD[q.sign]===q.i)s.push('स्वराशि');
+    if(q.i>1&&((sid(BD[q.i],k.utc+864e5)-sid(BD[q.i],k.utc-864e5)+540)%360)-180<0)s.push('वक्री');
+    if(q.i&&Math.abs(((q.lon-sun.lon+540)%360)-180)<COMB[q.i])s.push('अस्त');
+    p(N(q.i)+': '+(s.join(', ')||'सामान्य (मार्गी)'))}
+  p('राहु और केतु: हमेशा वक्री');
+
+  {const AV=['124789ab 36ab 124789ab 3569abc 569b 67c 124789ab 346abc', '3678ab 1367ab 23569ab 134578ab 1478abc 34579ab 356b 36ab', '356ab 36b 12478ab 356b 6abc 68bc 14789ab 136ab', '569bc 2468ab 124789ab 13569abc 68bc 1234589b 124789ab 12468ab', '1234789ab 2579b 12478ab 124569ab 123478ab 2569ab 356c 1245679ab', '8bc 1234589bc 3569bc 3569b 589ab 1234589ab 34589ab 1234589b', '12478ab 36b 356abc 689abc 56bc 6bc 356b 1346ab'].map(r=>r.split(' ')),ref=[...P.slice(0,7).map(q=>q.sign),k.lg];
+  const bav=AV.map(rows=>{const a=Array(12).fill(0);rows.forEach((hs,r)=>{for(const ch of hs)a[(ref[r]+parseInt(ch,13)-1)%12]++});return a}),sav=Array.from({length:12},(_,i)=>bav.reduce((t,a)=>t+a[i],0));
+  h('अष्टकवर्ग — सर्वाष्टकवर्ग');for(let n=1;n<=12;n++){const sg=(k.lg+n-1)%12,v=sav[sg];p(ORD[n]+' भाव ('+R(sg)+'): '+v+' बिंदु — '+(v>=30?'मज़बूत':v>=25?'सामान्य':'कमज़ोर'))}
+  b('औसत 28 बिंदु माने जाते हैं; कुल 337। जिस भाव में बिंदु ज़्यादा, वहाँ फल बेहतर।');
+  h('भिन्नाष्टकवर्ग (अपनी राशि में बिंदु)');bav.forEach((a,i)=>{const v=a[P[i].sign];p(N(i)+': 8 में से '+v+' — '+(v>=5?'शुभ':v===4?'मध्यम':'कमज़ोर'))})}
+
+  h('मांगलिक जाँच');const H=[1,4,7,8,12];
+  b('लग्न से: '+(H.includes(mars.house)?'मंगल दोष है':'मंगल दोष नहीं है')+'।');b('चंद्र से: '+(H.includes((mars.sign-moon.sign+12)%12+1)?'मंगल दोष है':'मंगल दोष नहीं है')+'।');b('दोष भंग के नियम इसमें शामिल नहीं हैं; शादी से पहले ज्योतिषी से जँचवाएँ।');
+
+  h('साढ़े साती');
+  const iv=[];for(let t=now-9*365*864e5;t<now+35*365*864e5;t+=10*864e5){if([11,0,1].includes((Math.floor(sid('Saturn',t)/30)-moon.sign+12)%12)){const last=iv[iv.length-1];if(last&&t-last[1]<400*864e5)last[1]=t;else iv.push([t,t])}}
+  const ss=iv.find(v=>v[1]>now);
+  if(ss&&ss[0]<=now){b('अभी साढ़े साती चल रही है: '+fd(ss[0])+' से '+fd(ss[1])+' तक (लगभग)।');const ph=(Math.floor(sid('Saturn',now)/30)-moon.sign+12)%12;b('चरण: '+(ph===11?'पहला':ph===0?'दूसरा':ph===1?'तीसरा':'बीच का अंतराल')+'।')}
+  else if(ss)b('अभी साढ़े साती नहीं है। अगली: '+fd(ss[0])+' से '+fd(ss[1])+' तक (लगभग)।');
+  const dh=(Math.floor(sid('Saturn',now)/30)-moon.sign+12)%12;if(dh===3||dh===7)b('अभी शनि की ढैय्या चल रही है।');
+
+  h('योग और दोष');let f=0;const y=(ok,t)=>{if(ok){f++;b(t)}};
+  y([0,3,6,9].includes((P[4].sign-moon.sign+12)%12),'गजकेसरी योग: गुरु चंद्र से केंद्र में — बुद्धि और सम्मान।');
+  y(sun.sign===P[3].sign,'बुधादित्य योग: सूर्य और बुध साथ — समझ और वाणी।');
+  y(moon.sign===mars.sign,'चंद्र-मंगल योग: धन कमाने का साहस।');
+  const seen=new Set();for(const a of[1,4,7,10])for(const t of[5,9]){const x=lordOf(a),z=lordOf(t),key=[x,z].sort().join();if(x!==z&&P[x].sign===P[z].sign&&!seen.has(key)){seen.add(key);y(true,'राज योग: '+N(x)+' और '+N(z)+' साथ — पद और तरक्की के अवसर।')}}
+  const ds_=new Set();for(const a of[2,11])for(const t of[1,2,5,9,11]){const x=lordOf(a),z=lordOf(t),key=[x,z].sort().join();if(x!==z&&P[x].sign===P[z].sign&&!ds_.has(key)){ds_.add(key);y(true,'धन योग: '+N(x)+' और '+N(z)+' साथ — आमदनी के अवसर।')}}
+  const side=P.slice(0,7).map(q=>n360(q.lon-P[7].lon)<180);y(side.every(v=>v===side[0]),'कालसर्प योग: सभी ग्रह राहु-केतु के एक ओर।');
+  y(sun.sign===P[7].sign||sun.sign===P[8].sign||[7,8].some(i=>P[i].house===9),'पितृ दोष के संकेत (सूर्य के साथ राहु/केतु, या नौवें भाव में राहु/केतु) — ज्योतिषी से पुष्टि करें।');
+  if(!f)b('इन योगों में से कोई नहीं बना।');
+
+  const state=n=>{const l=lordOf(n),a=P[l].house;return ORD[n]+' भाव का स्वामी '+N(l)+' '+ORD[a]+' भाव में: '+([6,8,12].includes(a)?'ध्यान और मेहनत ज़रूरी।':'स्थिति सहायक है।')};
+  const who=n=>inH(n).length?ORD[n]+' भाव में: '+inH(n).map(q=>N(q.i)).join(', ')+'।':ORD[n]+' भाव में कोई ग्रह नहीं।';
+  const ORG=['सिर और आँखें','गला और गर्दन','कंधे, हाथ और साँस','छाती और पाचन','हृदय और पीठ','पेट और आँतें','कमर और गुर्दे','प्रजनन अंग','जाँघ और लिवर','घुटने और हड्डियाँ','पिंडली और रक्त-संचार','पैर और नींद'];
+  h('सेहत');b('लग्न के अनुसार ध्यान रखने वाले हिस्से: '+ORG[k.lg]+'।');b(state(1));b(state(6));b(who(6));b('यह पारंपरिक संकेत है; सेहत के लिए डॉक्टर से ही सलाह लें।');
+  h('पढ़ाई');b(state(4));b(state(5));b('बुध '+ORD[P[3].house]+' और गुरु '+ORD[P[4].house]+' भाव में हैं।');
+  h('संतान');b(state(5));b(who(5));b('गुरु (संतान कारक) '+ORD[P[4].house]+' भाव में है।');
+  h('विदेश यात्रा');b(state(12));b(state(9));b([9,12].includes(P[7].house)||[9,12].includes(moon.house)||[9,12].includes(P[lordOf(1)].house)?'विदेश या दूर यात्रा के संकेत अच्छे हैं।':'विदेश के संकेत सामान्य हैं; सही दशा में अवसर बन सकते हैं।');
+
+  h('इस साल का फल (मुंथा और गोचर)');
+  const age=Math.floor((now-k.utc)/(365.2425*864e5)),mu=(k.lg+age)%12,mh=(mu-k.lg+12)%12+1;
+  b('उम्र '+age+' पूरी; मुंथा '+R(mu)+' राशि में, लग्न से '+ORD[mh]+' भाव: '+([4,6,7,8,12].includes(mh)?'साल में सावधानी और धैर्य रखें।':'साल आगे बढ़ने के लिए सहायक माना जाता है।'));
+  const T=(now/86400000+2440587.5-2451545)/36525,rahu=n360(125.04452-1934.136261*T-23.8531-1.397*T);
+  for(const[nm,lon,good]of[['गुरु',sid('Jupiter',now),[2,5,7,9,11]],['शनि',sid('Saturn',now),[3,6,11]],['राहु',rahu,[3,6,11]]]){const g=Math.floor(lon/30),m=(g-moon.sign+12)%12+1;b(nm+' गोचर: '+R(g)+' में, चंद्र से '+ORD[m]+' भाव — '+(good.includes(m)?'शुभ।':'मिला-जुला, संभलकर।'))}
+
+  h('विंशोत्तरी महादशा (पूरी सूची)');for(const q of k.ds)p(N(q.g)+': '+q.from+' – '+q.to);
+
+  {const Y=365.25*864e5,md=k.ds.find(q=>now>=q.s&&now<q.s+DASHA[q.j][1]*Y);if(md){let t=md.s;for(let n=0;n<9;n++){const j=(md.j+n)%9,dur=DASHA[md.j][1]*DASHA[j][1]/120*Y;if(now>=t&&now<t+dur){
+    h('प्रत्यंतर दशा ('+N(md.g)+' – '+N(DASHA[j][0])+')');const f2=v=>new Date(v).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});let u=t;
+    for(let m=0;m<9;m++){const x=(j+m)%9,e=u+dur*DASHA[x][1]/120;b(N(DASHA[x][0])+': '+f2(u)+' से '+f2(e)+(now>=u&&now<e?' (अभी)':''));u=e}break}t+=dur}}}
+
+  h('रत्न और रुद्राक्ष');const l=LORD[k.lg],gem=['माणिक','मोती','मूंगा','पन्ना','पुखराज','हीरा','नीलम'];
+  b('लग्न स्वामी '+N(l)+' का रत्न: '+gem[l]+'।');b('रुद्राक्ष: '+[1,2,3,4,5,6,7][l]+' मुखी।');b('रत्न पहनने से पहले ज्योतिषी से पूरी कुंडली दिखाएँ।');
+}
 function kundliFull(k){
   const c=el0('div',null,'c');c.dataset.l='en';c.append(el0('h2','कुंडली विश्लेषण · Full Kundli Analysis'));$('out').append(c);
   const h=t=>c.append(el0('h3',t)),p=t=>c.append(el0('p',t)),b=t=>p('• '+t);
@@ -675,6 +757,7 @@ function kundliFull(k){
   if(md&&ad){h('अभी का समय (दशा)');p('महादशा: '+N(md.g)+' ('+md.from+'–'+md.to+')');p('अंतर्दशा: '+N(ad.g)+' ('+f(ad.from)+' से '+f(ad.to)+')');b('इस अवधि के विषय: '+DT[md.g]+'; साथ में '+DT[ad.g]+'।');b('बड़े फ़ैसले सोचकर लें, कागज़ात ध्यान से जाँचें और परिवार में धैर्य रखें।');used.add(md.g);used.add(ad.g)}
   {const L=[];for(const m of k.ds){let t=m.s;for(let n=0;n<9;n++){const a=DASHA[(m.j+n)%9],e=t+DASHA[m.j][1]*a[1]/120*Y;if(e>t0&&L.length<8)L.push([m.g,a[0],t,e]);t=e}}
   if(L.length){h('आने वाला समय (अंतर्दशा)');for(const[m,a,u,v]of L)b(N(m)+' – '+N(a)+' ('+f(u)+' से '+f(v)+'): '+DT[a]+' पर ध्यान।')}}
+  kundliExtra(k,c,h,p,b);
   const UP=[['रविवार','सूर्य को जल चढ़ाएँ और "ॐ घृणि सूर्याय नमः" 108 बार जपें। गेहूँ या गुड़ दान करें।'],['सोमवार','शिव जी को जल चढ़ाएँ और "ॐ नमः शिवाय" 108 बार जपें। दूध या चावल दान करें।'],['मंगलवार','हनुमान चालीसा का पाठ करें। मसूर दाल दान करें और वाणी पर नियंत्रण रखें।'],['बुधवार','गणेश जी की पूजा करें। हरी मूंग दान करें।'],['गुरुवार','विष्णु जी की पूजा करें। चने की दाल या पीली वस्तु दान करें।'],['शुक्रवार','माता लक्ष्मी की पूजा करें। सफ़ेद मिठाई का भोग लगाएँ।'],['शनिवार','शनि देव की पूजा करें। काले तिल या भोजन दान करें।'],['शनिवार','दुर्गा जी की पूजा करें और ज़रूरतमंद को कंबल दें।'],['मंगलवार','गणेश जी की पूजा करें और कुत्ते को रोटी दें।']];
   h('उपाय');if(!used.size)used.add(LORD[k.lg]);[...used].forEach(i=>b(UP[i][0]+' ('+N(i)+'): '+UP[i][1]));
   const COL=['सुनहरा, नारंगी','सफ़ेद, क्रीम','लाल','हरा','पीला','सफ़ेद, हल्का नीला','नीला, काला'],l=LORD[k.lg];
@@ -824,7 +907,7 @@ listR();
 for(const[a,b]of[['dd','mm'],['mm','yy']])$(a).oninput=()=>{if($(a).value.length===2)$(b).focus()};
 let downloads=null;
 // रिपोर्ट को canvas पर बनाकर PDF फ़ाइल तैयार करता है
-function pages(){
+function pages(only){
   const W=1240,H=1754,M=110,list=[],kinds=[];let cv,x,y;
   const DARK='#3d2c00',NAVY='#ffe35c',NAVY2='#fff6c2',GOLD='#c9a227',GL='#6b4e00',GD='#8a6a10',IVORY='#fbf7ee',INK='#1d2b33',MUT='#5f6b70';
   const SER='Georgia,"Times New Roman","Noto Serif Devanagari",serif',SAN='sans-serif';
@@ -849,6 +932,11 @@ function pages(){
     for(const l of wrap(t,f,W-2*M)){room(size*1.6);x.font=f;x.fillStyle=color;x.textBaseline='top';x.fillText(l,M,y);y+=size*1.6}y+=8};
   const pair=s=>{const i=s.search(/[A-Za-z]/);return[s.slice(0,i).trim(),s.slice(i)]};
   const HEX={Gold:'#d4af37',Orange:'#f28c28',Red:'#c0392b',Yellow:'#f4d03f',White:'#f7f7f2',Cream:'#f3e9d2','Light green':'#b9e0b0',Silver:'#c0c0c0',Saffron:'#f4841f',Blue:'#2e6bb0',Grey:'#8e949a','Electric blue':'#1e90ff',Green:'#2e8b57',Pink:'#f4a6c0','Light blue':'#a9d6f5',Smoky:'#7f8588','Light brown':'#b08968','Dark grey':'#4b5257',Black:'#1b1b1b',Maroon:'#800000',Coral:'#ff6f61'};
+  const thanks=()=>{
+  sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,DARK,W-240,SER,'normal');rule(920,320);
+  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);if($('by').value)mid('विश्लेषक · Analysed by  '+$('by').value,W/2,1180,36,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');if($('antitle').value)mid($('antitle').value,W/2,1320,30,DARK,W-240,SAN,'normal');if($('anaddr').value)mid($('anaddr').value,W/2,1375,30,DARK,W-240,SAN,'normal');mid('viraatnumerologymagics.money',W/2,1440,30,GL,W-240,SAN,'normal');
+  };
+  if(only===true){thanks();return list[0]}
   const [d,m,yr]=['dd','mm','yy'].map(k=>+$(k).value),start=+$('start').value,end=start+Math.min(20,+$('count').value)-1,b=calc(yr,m,d,start);
   const divider=(a,s)=>{sheet('dark');rule(640,320);mid(a,W/2,760,92,'gold');mid(s,W/2,860,34,GL,W-300,SAN,'normal');rule(950,320);mid('✦',W/2,1060,50,GOLD)};
   // ===== कवर =====
@@ -908,8 +996,7 @@ function pages(){
     y+=34;
   });
   // ===== आख़िरी पन्ना =====
-  sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,DARK,W-240,SER,'normal');rule(920,320);
-  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);if($('by').value)mid('विश्लेषक · Analysed by  '+$('by').value,W/2,1180,36,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');if($('antitle').value)mid($('antitle').value,W/2,1320,30,DARK,W-240,SAN,'normal');if($('anaddr').value)mid($('anaddr').value,W/2,1375,30,DARK,W-240,SAN,'normal');mid('viraatnumerologymagics.money',W/2,1440,30,GL,W-240,SAN,'normal');
+  thanks();
   list.forEach((c,i)=>{if(kinds[i]!=='ivory')return;x=c.getContext('2d');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,H-112);x.lineTo(W-M,H-112);x.stroke();x.font='22px '+SER;x.fillStyle=GD;x.textBaseline='middle';x.textAlign='left';x.fillText([brand,$('phone').value].filter(Boolean).join('  ·  '),M,H-82);x.textAlign='right';x.fillText('Page '+(i+1)+' / '+list.length,W-M,H-82);x.textAlign='left'});
   return list;
 }
@@ -1247,7 +1334,7 @@ const sheet=(h=1754)=>{const cv=document.createElement('canvas');cv.width=W;cv.h
 const L=80,TOP=60,CW=W-2*L,FOOT=100;
 const fitted=blocks=>{let s=1.5;while(s>1.15&&stack(blocks,meas,0,0,CW,s,false)>1900)s-=.05;const[cv,x]=sheet(Math.max(700,Math.ceil(stack(blocks,meas,0,0,CW,s,false))+TOP+FOOT));stack(blocks,x,L,TOP,CW,s,true);return cv};
 const flow=(blocks,list)=>{const S=1.2;let cur=[],h=0;const close=()=>{if(!cur.length)return;const[cv,x]=sheet(Math.max(700,Math.ceil(h)+TOP+FOOT));stack(cur,x,L,TOP,CW,S,true);list.push(cv);cur=[];h=0};
- for(const b of blocks){if(!b){close();continue}const bh=b(meas,0,0,CW,S,false);if(h+bh>1800)close();cur.push(b);h+=bh}close()};
+ for(let i=0;i<blocks.length;i++){const b=blocks[i];if(!b){close();continue}const bh=b(meas,0,0,CW,S,false),nx=b.keep&&blocks[i+1]?blocks[i+1](meas,0,0,CW,S,false):0;if(h+bh+nx>1800)close();cur.push(b);h+=bh}close()};
 
 const NUM=[,['Leadership, Independence, Confidence and Will Power.','Bold, Original, Self-made.','Ego, Anger, Impatience.'],['Sensitivity, Cooperation, Peace and Emotional Balance.','Caring, Diplomatic, Helpful.','Overthinking, Mood Swings.'],['Creativity, Communication, Optimism and Growth.','Expressive, Social, Positive.','Scattered Mind, Lack of Focus.'],['Hard Work, Original Thinking and Change.','Practical, Determined, Inventive.','Stubbornness, Sudden Ups and Downs.'],['Intelligence, Communication, Business and Freedom.','Quick, Adaptable, Friendly.','Restlessness, Haste.'],['Love, Beauty, Family and Comfort.','Charming, Responsible, Artistic.','Overspending, Possessiveness.'],['Intuition, Research and Spirituality.','Analytical, Deep, Observant.','Doubt, Loneliness.'],['Discipline, Justice and Responsibility.','Patient, Organised, Hard Working.','Delays, Seriousness.'],['Energy, Courage and Action.','Brave, Driven, Protective.','Anger, Impulsiveness.']];
 const DON=[,'wheat or jaggery on Sunday','rice, milk or sweets on Monday','yellow sweets or gram dal on Thursday','a blanket or food to the needy on Saturday','green moong on Wednesday','white sweets or curd on Friday','food to dogs on Tuesday','sesame or oil on Saturday','red lentils or jaggery on Tuesday'];
@@ -1289,12 +1376,13 @@ function build(){
   const rest=[];if($('lo').value==='1')rest.push(head('Lo Shu Grid'),grid(b.grid),para('Missing numbers: '+([1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n)).join(', ')||'None'),{center:true}),rule());
   const cards=[...$('out').children].filter(c=>c.dataset.l==='en'&&!c.dataset.skip).slice(1);
   for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
-    if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(head(v,38));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
+    if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(Object.assign(head(v,38),{keep:1}));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
-  rest.push(null,banner(1000));flow(rest,P);
+  rest.push(null,banner(1000));flow(rest,P);{const t=goldPages(true);t.dark=1;P.push(t)}
   P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=cv.dark?'#f4d989':INK;x.textBaseline='top';x.textAlign='right';if(cv.dark)return;x.fillText((i+1)+' / '+P.length,W-L,cv.height-55);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,cv.height-55)});
   return P;
 }
+const goldPages=pages;
 const dlBtn=fn=>{const t=document.createElement('button');t.type='button';t.className='dlb';t.textContent='⬇️ Download Report (PDF)';t.onclick=fn;return t};
 const box=document.createElement('div');box.id='hp';$('out').before(box);
 const clear=()=>{box.textContent=''};
