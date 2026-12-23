@@ -107,12 +107,12 @@ button{position:relative;overflow:hidden;border:1px solid #b8901f!important;box-
 </head><body>
 <style>html:not(.ok) body>*:not(#gate):not(.err){display:none!important}html.ok #gate{display:none}#gate{max-width:340px;margin:18vh auto;padding:20px;background:#fff;border:1px solid #e6d7a8;border-radius:14px;font-family:system-ui,sans-serif}#gate h2{margin:0 0 6px;color:#1f4e6b}#gate input,#gate button{width:100%;box-sizing:border-box;padding:12px;margin-top:10px;font:inherit;border-radius:8px;border:1px solid #c9a227}#gate button{background:#1f4e6b;color:#fff;border:0}</style>
 <form id="gate" onsubmit="return false"><h2>Viraat Numerology</h2><p>एडमिन लॉगिन · Admin only</p><input id="gp" type="password" placeholder="Password" autocapitalize="none" required><button>खोलें · Open</button><p id="gm"></p></form>
-<script>(()=>{const H='c2ba348d1ffd70736f32541d3e1e9e1f253287cd4668a5659ab22aac9d474abe',d=document.documentElement;let ok=false;try{ok=localStorage.va===H}catch(e){}
+<script>(()=>{const H='c2ba348d1ffd70736f32541d3e1e9e1f253287cd4668a5659ab22aac9d474abe',d=document.documentElement;let ok=false;try{localStorage.removeItem('va');ok=sessionStorage.va===H}catch(e){}
 if(ok)d.classList.add('ok');
 document.getElementById('gate').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('gp').value.trim().toLowerCase();
 if(!window.crypto||!crypto.subtle){document.getElementById('gm').textContent='Is viewer mein login nahi chalega. File ko Chrome mein kholein.';return}
 const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-if(h===H){try{localStorage.va=H}catch(x){}d.classList.add('ok')}else document.getElementById('gm').textContent='गलत पासवर्ड · Wrong password'}})();</script>
+if(h===H){try{sessionStorage.va=H}catch(x){}d.classList.add('ok')}else document.getElementById('gm').textContent='गलत पासवर्ड · Wrong password'}})();</script>
 <main>
 <h1>Viraat Numerology<br><small>प्रीमियम रिपोर्ट · Premium Report · हिंदी + English</small></h1>
 <form class="c" id="f" onsubmit="alert('Script load nahi hui. File ko Chrome mein kholein.');return false">
@@ -1016,4 +1016,99 @@ add('⚠️ राहु काल: '+hm(new Date(+rise+k*part))+' – '+hm(new 
 add('तिथि व नक्षत्र पेज खुलने के समय के हैं।')}catch(e){add('पंचांग नहीं बन सका: '+e.message)}
 })();</script>
 <style media="print">#dash+.c{display:none}</style>
+<style media="screen">
+main[data-v]:not([data-v="form"])>:not([data-g]){display:none!important}
+main[data-v="home"]>[data-g]:not([data-g="home"]),main[data-v="mob"]>[data-g]:not([data-g="mob"]):not([data-g="back"]),main[data-v="form"]>[data-g]:not([data-g="form"]):not([data-g="back"]),
+main[data-v="nsn"]>[data-g]:not([data-g="nsn"]):not([data-g="back"]),main[data-v="ncm"]>[data-g]:not([data-g="ncm"]):not([data-g="back"]),
+main[data-v="prq"]>[data-g]:not([data-g="prq"]):not([data-g="back"]),main[data-v="vst"]>[data-g]:not([data-g="vst"]):not([data-g="back"]),
+main[data-v="recs"]>[data-g]:not([data-g="recs"]):not([data-g="back"]),main[data-v="mob"]>[data-g]:not([data-g="mob"]):not([data-g="back"]){display:none!important}
+#back{margin:4px 0 14px;width:auto;padding:0 20px;min-height:44px}
+#wheel::after{animation:spin 60s linear infinite reverse}
+#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:pre-line}
+</style>
+<script>(()=>{
+const main=document.querySelector('main'),g=i=>document.getElementById(i),tag=(e,v)=>{if(e)e.dataset.g=v};
+['wheel','dash'].forEach(i=>tag(g(i),'home'));tag(main.querySelector('h1'),'home');tag(g('dash').nextElementSibling,'home');
+tag(g('f'),'form');['nsn','ncm','prq','vst','recs'].forEach(i=>tag(g(i).closest('.c'),i));
+const back=document.createElement('button');back.type='button';back.id='back';back.textContent='← होम';back.dataset.g='back';main.prepend(back);
+const views=['form','nsn','ncm','prq','vst','recs','mob'];
+const show=()=>{const v=location.hash.slice(1);main.dataset.v=views.includes(v)?v:'home';scrollTo(0,0)};
+const open_=v=>{if(main.dataset.v!==v){location.hash=v;main.dataset.v=v}};
+back.onclick=()=>{location.hash='home'};addEventListener('hashchange',show);show();
+const ids=['form','nsn','ncm','prq','vst','recs'];g('dash').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>open_(ids[i]));
+document.querySelectorAll('#bar button').forEach(b=>{const[i,...t]=b.textContent.split(' ');b.textContent=i+'\n'+t.join(' ')});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+if(a==='form'||a==='make'||b.id==='rload')open_('form');if(a==='rec')open_('recs')},true);
+})();</script>
+<style media="screen">#mobtile{grid-column:1/-1}</style>
+<script>(()=>{
+const main=document.querySelector('main'),g=i=>document.getElementById(i);
+const box=document.createElement('div');box.className='c';box.dataset.g='mob';
+box.innerHTML='<h2>📲 मोबाइल न्यूमेरोलॉजी · Mobile Numerology</h2><input id="mbname" placeholder="नाम English में · Name in English" style="margin-bottom:8px"><input id="mbn" inputmode="tel" placeholder="अपना मोबाइल नंबर · Your mobile"><label for="mbd">जन्म तारीख · Date of birth</label><input id="mbd" type="date" min="1900-01-01"><button type="button" id="mbb">विश्लेषण करें · Analyse</button><div id="mbo"></div>';
+main.append(box);
+const t=document.createElement('button');t.type='button';t.id='mobtile';t.innerHTML='<b>📲</b>मोबाइल न्यूमेरोलॉजी';g('dash').append(t);
+t.onclick=()=>{main.dataset.v='mob';location.hash='mob'};
+if(location.hash==='#mob')main.dataset.v='mob';
+const root=n=>n?1+(n-1)%9:0;
+const M=['','नेतृत्व, आत्मविश्वास और पहल','भावनाएँ, सहयोग और कल्पना','ज्ञान, विस्तार और सम्मान','अचानक बदलाव, मेहनत और अलग सोच','व्यापार, बातचीत और तेज़ी','प्रेम, सुख-सुविधा और आकर्षण','गहरी सोच, अध्यात्म और शोध','अनुशासन, देरी और बड़ी ज़िम्मेदारी','ऊर्जा, साहस और जल्दबाज़ी'];
+g('mbb').onclick=()=>{const o=g('mbo');o.textContent='';
+const line=(x,tag)=>{const e=document.createElement(tag||'p');e.textContent=x;o.append(e)};
+const d=g('mbn').value.replace(/\D/g,'').slice(-10);
+if(d.length!==10)return line('10 अंकों का मोबाइल नंबर लिखें।');
+const n=[...d].map(Number),sum=n.reduce((a,b)=>a+b,0),r=root(sum),good=[1,3,5,6];
+line('कुल अंक','h3');line('जोड़ '+sum+' → '+r+(good.includes(r)?' ✅ शुभ':' ⚠️ सामान्य / सावधानी'));line(M[r]);
+line('अंकों की गिनती','h3');
+const c=i=>n.filter(x=>x===i).length;
+for(let i=1;i<=9;i++)if(c(i))line(i+' — '+c(i)+' बार'+(c(i)>2?' (ज़्यादा प्रभाव: '+M[i]+')':''));
+const miss=[1,2,3,4,5,6,7,8,9].filter(i=>!c(i));
+line('अनुपस्थित अंक: '+(miss.join(', ')||'कोई नहीं'));
+line('ज़ीरो: '+c(0)+' बार · आख़िरी अंक: '+n[9]);
+const day=+g('mbd').value.slice(8);
+if(day){const m=root(day);line('मूलांक से मेल','h3');line('मूलांक '+m+' — '+(r===m?'नंबर आपके मूलांक से मेल खाता है ✅':'नंबर का अंक '+r+' है, मूलांक से अलग'))}
+line('आख़िरी अंक','h3');line(n[9]?n[9]+' — '+M[n[9]]:'0 — ठहराव / खालीपन');line('आख़िरी 4 अंक: '+d.slice(6)+' → '+root(n.slice(6).reduce((a,b)=>a+b,0)));
+line('अंकों की जोड़ियाँ','h3');const P={'15':'✅ तरक्की','51':'✅ तरक्की','56':'✅ धन और सुख','65':'✅ धन और सुख','13':'✅ सम्मान','31':'✅ सम्मान','35':'✅ व्यापार में लाभ','53':'✅ व्यापार में लाभ','28':'⚠️ मानसिक तनाव','82':'⚠️ मानसिक तनाव','48':'⚠️ रुकावट','84':'⚠️ रुकावट','29':'⚠️ विवाद','92':'⚠️ विवाद','18':'⚠️ संघर्ष','81':'⚠️ संघर्ष'};
+let found=0;for(let i=0;i<9;i++){const k=d.slice(i,i+2);if(P[k]){found++;line(k+' — '+P[k])}}if(!found)line('कोई खास जोड़ी नहीं');
+const dob=g('mbd').value;if(dob){const bh=root([...dob.replace(/-/g,'')].reduce((a,c)=>a+ +c,0));line('भाग्यांक से मेल','h3');line('भाग्यांक '+bh+(r===bh?' — नंबर से मेल खाता है ✅':' — नंबर के अंक '+r+' से अलग'))}
+const db=g('mbd').value;if(db){const all=[...db.replace(/-/g,'')].map(Number),tot=all.reduce((p,q)=>p+q,0);
+line('जन्म तारीख का हिसाब','h3');line('मूलांक: दिन '+db.slice(8)+' → '+root(+db.slice(8)));line('भाग्यांक: '+all.join(' + ')+' = '+tot+' → '+root(tot))}
+const F=[,
+['आत्मविश्वासी, स्वतंत्र, आगे रहने वाले','नेतृत्व, सरकारी काम, अपना व्यापार','अपनी पहल से कमाई','रिश्ते में अहम से बचें','रविवार','सुनहरा'],
+['भावुक, शांत, सहयोगी','कला, सेवा, साझेदारी','कमाई में उतार-चढ़ाव','लगाव गहरा, मन जल्दी दुखता है','सोमवार','सफ़ेद'],
+['समझदार, सलाह देने वाले, आशावादी','शिक्षा, सलाह, प्रबंधन','धीरे-धीरे पक्की तरक्की','परिवार का सम्मान करने वाले','गुरुवार','पीला'],
+['अलग सोच वाले, मेहनती, ज़िद्दी','तकनीक, इंजीनियरिंग, शोध','अचानक लाभ या खर्च','गलतफ़हमी से बचें','शनिवार','नीला'],
+['तेज़ दिमाग, मिलनसार, बदलाव पसंद','व्यापार, मार्केटिंग, मीडिया','पैसे का अच्छा प्रवाह','दोस्ताना, पर धैर्य रखें','बुधवार','हरा'],
+['आकर्षक, शौकीन, देखभाल करने वाले','फ़ैशन, होटल, सौंदर्य, कला','सुख-सुविधा पर खर्च भी','प्रेम और परिवार को महत्व','शुक्रवार','गुलाबी'],
+['गंभीर, खोजी, आध्यात्मिक','शोध, ज्योतिष, विश्लेषण','पैसे में सोच-समझ ज़रूरी','खुलकर बात करें','सोमवार','हल्का हरा'],
+['धैर्यवान, अनुशासित, गंभीर','प्रशासन, उद्योग, क़ानून','देर से पर बड़ी सफलता','वफ़ादार, भाव कम जताते हैं','शनिवार','गहरा नीला'],
+['साहसी, ऊर्जावान, जल्दी गुस्सा','सेना, खेल, ज़मीन-जायदाद','मेहनत से अच्छी कमाई','गुस्से पर काबू रखें','मंगलवार','लाल']];
+line('नंबर का पूरा हिसाब','h3');line(n.join(' + ')+' = '+sum);let v=sum;while(v>9){const q=[...String(v)];v=q.reduce((a,c)=>a+ +c,0);line(q.join(' + ')+' = '+v)}
+const nm=g('mbname').value.trim();if(nm){line('नाम का हिसाब (Chaldean)','h3');
+if(!/^[a-z .]+$/i.test(nm))line('नाम English अक्षरों में लिखें।');else{const V={};'AIJQY BKR CGLS DMT EHNX UVW OZ FP'.split(' ').forEach((q,i)=>[...q].forEach(c=>V[c]=i+1));
+let all=0;nm.toUpperCase().split(/[ .]+/).filter(Boolean).forEach(w=>{const a=[...w].map(c=>V[c]),t=a.reduce((x,y)=>x+y,0);all+=t;line(w+': '+[...w].map((c,i)=>c+'='+a[i]).join(', ')+' → '+t)});
+const nr=root(all);line('नाम अंक: '+all+' → '+nr+(good.includes(nr)?' ✅ शुभ':' ⚠️ सामान्य'));line(nr===r?'✅ नाम और मोबाइल नंबर का अंक एक ही है ('+r+')':'नाम अंक '+nr+' और मोबाइल अंक '+r+' अलग हैं')}}
+line('इस नंबर वाले के बारे में','h3');['स्वभाव','काम / करियर','पैसा','रिश्ते','शुभ दिन','शुभ रंग'].forEach((k,i)=>line(k+': '+F[r][i]));
+line('यह अंक ज्योतिष की पारंपरिक मान्यता है, गारंटी नहीं।')};
+})();</script>
+<script>(()=>{
+const box=document.createElement('div');box.className='c';box.dataset.g='mob';
+box.innerHTML='<h2>📲 मोबाइल एनालिसिस · Mobile Analyse</h2><input id="man" inputmode="tel" placeholder="10 अंक का मोबाइल नंबर"><label for="mad">जन्म तारीख · Date of birth (वैकल्पिक)</label><input id="mad" type="date" min="1900-01-01"><button type="button" id="mab">पूरा विश्लेषण · Analyse</button><div id="mao"></div>';
+const main=document.querySelector('main');main.append(box);
+const $=i=>document.getElementById(i),root=n=>n?1+(n-1)%9:0;
+const P=['','सूर्य|नेतृत्व, आत्मविश्वास, पहचान|अहंकार और जल्दबाज़ी','चंद्र|भावुकता, कल्पना, सहयोग|मूड बदलना, अनिश्चितता','गुरु|ज्ञान, सलाह, विस्तार|ज़्यादा भरोसा और उपदेश','राहु|मेहनत, अलग सोच, तकनीक|अचानक रुकावट और तनाव','बुध|व्यापार, संवाद, तेज़ी|बेचैनी और बार-बार बदलाव','शुक्र|आकर्षण, रिश्ते, सुख-सुविधा|ज़्यादा ख़र्च','केतु|अंतर्ज्ञान, शोध, अध्यात्म|अकेलापन और उलझन','शनि|अनुशासन, धन प्रबंधन, धैर्य|देरी और दबाव','मंगल|ऊर्जा, साहस, कार्रवाई|ग़ुस्सा और टकराव'];
+$('mab').onclick=()=>{const o=$('mao');o.textContent='';const add=(t,tag)=>{const e=document.createElement(tag||'p');e.textContent=t;o.append(e)};
+const n=$('man').value.replace(/\D/g,'').slice(-10);if(n.length!==10)return add('10 अंक का मोबाइल नंबर लिखें।');
+const d=[...n].map(Number),sum=d.reduce((a,b)=>a+b,0),r=root(sum),[pl,good,care]=P[r].split('|'),lucky=[1,3,5,6].includes(r);
+add('कुल जोड़','h3');add(sum+' → '+r+' (स्वामी ग्रह: '+pl+')'+(lucky?' ✅ शुभ':' ⚠️ सामान्य / सावधानी'));
+add('गुण: '+good);add('ध्यान रखें: '+care);
+add('अंकों की गिनती','h3');const miss=[];for(let i=0;i<=9;i++){const c=d.filter(x=>x===i).length;if(!c){if(i)miss.push(i)}else add(i+' : '+c+' बार'+(i&&c>2?' — '+P[i].split('|')[0]+' का प्रभाव ज़्यादा':''))}
+add('अनुपस्थित अंक: '+(miss.join(', ')||'कोई नहीं'));
+add('आख़िरी अंक','h3');const l=d[9];add(l?l+' — '+P[l].split('|')[0]+': '+P[l].split('|')[1]:'0 — आख़िर में शून्य को कम शुभ माना जाता है।');
+const rp=[...new Set(n.match(/(\d)\1/g)||[])];add('जुड़े हुए दोहरे अंक: '+(rp.join(', ')||'कोई नहीं'));
+const day=+$('mad').value.slice(8);if(day){const m=root(day);add('आपके मूलांक से','h3');add('मूलांक '+m+' — नंबर अंक '+r+': '+(m===r?'✅ सीधा मेल':lucky?'✅ शुभ नंबर':'⚠️ बदलने पर विचार कर सकते हैं'))}
+add('यह अंक ज्योतिष की पारंपरिक मान्यता है, गारंटी नहीं।')};
+const b=document.createElement('button');b.type='button';const ic=document.createElement('b');ic.textContent='📲';b.append(ic,'मोबाइल एनालिसिस');$('dash').append(b);
+b.onclick=()=>{location.hash='mob'};
+const sync=()=>{if(location.hash==='#mob'){main.dataset.v='mob';scrollTo(0,0)}};addEventListener('hashchange',sync);sync();
+})();</script>
+<style media="print">#lock{display:none!important}</style><script>(()=>{const b=document.createElement('button');b.type='button';b.id='lock';b.textContent='🔒 लॉगआउट · Logout';b.dataset.g='home';b.onclick=()=>{try{sessionStorage.removeItem('va')}catch(e){}location.hash='';location.reload()};document.querySelector('main').append(b)})();</script>
 </body></html>
