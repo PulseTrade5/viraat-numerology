@@ -611,6 +611,11 @@ function astroExtra(c,k){
   for(const [b,i] of [['Jupiter',4],['Saturn',6]]){const g=Math.floor(norm(Astronomy.Ecliptic(Astronomy.GeoVector(b,tm,true)).elon-23.8531-1.397*T)/30),h=(g-moon.sign+12)%12+1;
     two(GR[i][0]+': '+RASHI[g][0]+' राशि — चंद्र से भाव '+h,GR[i][1]+': '+RASHI[g][1]+' — house '+h+' from the Moon')}
   const lord=[2,5,3,1,0,3,5,2,4,6,6,4][k.lg],gem=[['माणिक','Ruby'],['मोती','Pearl'],['मूंगा','Red Coral'],['पन्ना','Emerald'],['पुखराज','Yellow Sapphire'],['हीरा','Diamond'],['नीलम','Blue Sapphire']][lord];
+  head('जन्म पंचांग · Birth Panchang');
+  const el_=norm(P[1].lon-P[0].lon),ti=Math.floor(el_/12),paksha=ti<15?['शुक्ल','Shukla']:['कृष्ण','Krishna'];
+  const TN=['प्रतिपदा|Pratipada','द्वितीया|Dwitiya','तृतीया|Tritiya','चतुर्थी|Chaturthi','पंचमी|Panchami','षष्ठी|Shashthi','सप्तमी|Saptami','अष्टमी|Ashtami','नवमी|Navami','दशमी|Dashami','एकादशी|Ekadashi','द्वादशी|Dwadashi','त्रयोदशी|Trayodashi','चतुर्दशी|Chaturdashi'];
+  const tn=(ti===14?'पूर्णिमा|Purnima':ti===29?'अमावस्या|Amavasya':TN[ti%15]).split('|');
+  two('तिथि: '+paksha[0]+' पक्ष '+tn[0],'Tithi: '+paksha[1]+' Paksha '+tn[1]);
   head('लग्नेश रत्न · Lagna lord gemstone');
   two('लग्न स्वामी '+GR[lord][0]+' — पारंपरिक रत्न: '+gem[0]+' (पहनने से पहले ज्योतिषी से पूरी कुंडली दिखाएँ)','Lagna lord '+GR[lord][1]+' — traditional gemstone: '+gem[1]+' (have the full chart checked before wearing)');
 }
@@ -882,7 +887,7 @@ $('pdf').onclick=async()=>{
   }catch(e){$('msg').textContent='PDF सेव नहीं हुई · Not saved ('+(e.code||e.message)+')'}
 };
 </script><div id="prog"></div>
-<nav id="bar"><button type="button" data-a="form">📝 फॉर्म</button><button type="button" data-a="make">✨ रिपोर्ट</button><button type="button" data-a="rec">📁 रिकॉर्ड</button><button type="button" data-a="new">🧹 नया</button></nav>
+<nav id="bar"><button type="button" data-a="form">📝 फॉर्म</button><button type="button" data-a="make">✨ रिपोर्ट</button><button type="button" data-a="rec">📁 रिकॉर्ड</button><button type="button" data-a="wa">💬 WhatsApp</button><button type="button" data-a="new">🧹 नया</button></nav>
 <script>addEventListener('load',()=>{
 const f=document.getElementById('f'),K='vaDraft',els=[...f.querySelectorAll('input[id],select[id]')].filter(e=>e.id!=='found');
 try{const d=JSON.parse(localStorage.getItem(K)||'{}');els.forEach(e=>{if(d[e.id])e.value=d[e.id]})}catch(x){}
@@ -893,6 +898,9 @@ const go=e=>e.scrollIntoView({behavior:'smooth'});
 document.getElementById('bar').onclick=e=>{const a=e.target.dataset.a;
 if(a==='form')go(f);
 if(a==='make')f.requestSubmit();
+if(a==='wa'){const v=i=>document.getElementById(i).value.trim();let n=v('cm').replace(/\D/g,'');if(n.length===10)n='91'+n;
+const msg='नमस्ते '+v('name')+' जी, आपकी Viraat Numerology रिपोर्ट तैयार है। 🙏';
+window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank')}
 if(a==='rec')go(document.getElementById('recs').closest('.c'));
 if(a==='new'){if(e.target.dataset.sure){try{localStorage.removeItem(K)}catch(x){}location.reload()}else{e.target.dataset.sure=1;e.target.textContent='पक्का? दबाएँ';setTimeout(()=>{delete e.target.dataset.sure;e.target.textContent='🧹 नया'},3000)}}};
 });</script>
