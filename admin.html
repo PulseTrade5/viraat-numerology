@@ -875,8 +875,8 @@ function makePdf(list){
   obj(2,'<</Type/Pages/Count '+list.length+'/Kids['+list.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>');
   list.forEach((cv,i)=>{
     const n=3+i*3,jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',0.85).split(',')[1]),c=>c.charCodeAt(0));
-    const draw='q 595 0 0 842 0 0 cm /I Do Q';
-    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>');
+    const ph=Math.round(595*cv.height/cv.width),draw='q 595 0 0 '+ph+' 0 0 cm /I Do Q';
+    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 '+ph+']/Resources<</XObject<</I '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>');
     obj(n+1,'<</Length '+draw.length+'>>',draw);
     obj(n+2,'<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
   });
@@ -1159,15 +1159,17 @@ body:has(main[data-v="mob"]) main{padding-bottom:30px}
 <style>main>.c[data-g="mob"] .dlb,#hp .dlb{display:block;width:100%;margin:14px 0}#hp canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #d3d3e4;box-shadow:0 6px 16px #14207e1f}</style>
 <script>
 (()=>{
-const W=1240,H=1754,INK='#14207e',FN=(s,b)=>(b?'700 ':'400 ')+s+'px KalamH, cursive';
+const W=1240,H=1754,INK='#14207e',FN=s=>'400 '+s+'px KalamH, cursive';
 const meas=document.createElement('canvas').getContext('2d');
 const wrap=(x,t,max)=>{const out=[];let line='';for(let w of String(t).split(/\s+/)){const n=line?line+' '+w:w;if(line&&x.measureText(n).width>max){out.push(line);line=w}else line=n}out.push(line);return out};
 const line=(x,a,b,c,d,w=3)=>{x.strokeStyle=INK;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
 // हर block: (x,left,y,width,scale,draw) → ऊँचाई
 const put=(x,t,px,py,draw,align)=>{if(!draw)return;x.textAlign=align||'left';x.fillText(t,px,py);x.textAlign='left'};
-const head=(t,size=58)=>(x,l,y,w,s,draw)=>{x.font=FN(size*s,1);const ls=wrap(x,t,w),lh=size*s*1.45;ls.forEach((v,i)=>{const tw=x.measureText(v).width,cx=l+w/2;put(x,v,cx,y+i*lh,draw,'center');if(draw)line(x,cx-tw/2,y+i*lh+size*s*1.18,cx+tw/2,y+i*lh+size*s*1.18,3)});return ls.length*lh+22*s};
-const para=(t,o={})=>(x,l,y,w,s,draw)=>{const size=(o.size||33)*s,ind=o.mark?42*s:0;x.font=FN(size,o.bold);const ls=wrap(x,t,w-ind),lh=size*1.55;if(o.mark)put(x,o.mark,l,y,draw);ls.forEach((v,i)=>put(x,v,o.center?l+w/2:l+ind,y+i*lh,draw,o.center?'center':'left'));return ls.length*lh+8*s};
-const kv=(k,v,o={})=>(x,l,y,w,s,draw)=>{const size=(o.size||35)*s,lw=w*(o.split||.38),lh=size*1.55;x.font=FN(size,1);const ks=wrap(x,k,lw-10);ks.forEach((t,i)=>{put(x,t,l,y+i*lh,draw);if(draw)line(x,l,y+i*lh+size*1.2,l+x.measureText(t).width,y+i*lh+size*1.2,2)});put(x,':',l+lw,y,draw);x.font=FN(size);const vx=l+lw+30*s;
+const head=(t,size=58)=>(x,l,y,w,s,draw)=>{const icon=t==='Personal Details'?'p':t==='Compatibility Analysis'?'h':'',iw=icon?100*s:0;let z=size*s;x.font=FN(z);while(x.measureText(t).width>w-iw&&z>size*s*.68){z-=2;x.font=FN(z)}
+ const ls=wrap(x,t,w-iw),lh=z*1.4;ls.forEach((v,i)=>{const tw=x.measureText(v).width,a=l+(w-tw+iw)/2,yy=y+i*lh;put(x,v,a,yy,draw);if(!draw)return;line(x,a-10,yy+z*1.2,a+tw+10,yy+z*1.2,3);if(size>=58)line(x,a-4,yy+z*1.2+9,a+tw+4,yy+z*1.2+8,2);
+  if(icon&&!i){const c=a-60*s,m=yy+z*.65,r=13*s;x.strokeStyle=INK;x.lineWidth=5;x.beginPath();if(icon==='p'){x.arc(c,m-r*1.3,r,0,7);x.moveTo(c+r*2,m+r*1.8);x.arc(c,m+r*1.8,r*2,0,Math.PI,true);x.lineTo(c+r*2,m+r*1.8)}else{x.moveTo(c,m+r*1.8);x.bezierCurveTo(c-r*3.6,m-r*.6,c-r*1.4,m-r*2.8,c,m-r*.8);x.bezierCurveTo(c+r*1.4,m-r*2.8,c+r*3.6,m-r*.6,c,m+r*1.8)}x.stroke();line(x,c-r*2.6,yy+z*1.2,c+r*2.6,yy+z*1.2,3)}});return ls.length*lh+34*s};
+const para=(t,o={})=>(x,l,y,w,s,draw)=>{const size=(o.size||33)*s,ind=o.mark?42*s:0;x.font=FN(size,o.bold);const ls=wrap(x,t,w-ind),lh=size*1.4;if(o.mark)put(x,o.mark,l,y,draw);ls.forEach((v,i)=>put(x,v,o.center?l+w/2:l+ind,y+i*lh,draw,o.center?'center':'left'));return ls.length*lh+8*s};
+const kv=(k,v,o={})=>(x,l,y,w,s,draw)=>{const size=(o.size||35)*s,lw=w*(o.split||.4),lh=size*1.34;x.font=FN(size,1);const ks=wrap(x,k,lw-10);ks.forEach((t,i)=>{put(x,t,l,y+i*lh,draw);if(draw)line(x,l,y+i*lh+size*1.12,l+x.measureText(t).width+8,y+i*lh+size*1.12,2)});put(x,':',l+lw,y,draw);x.font=FN(size);const vx=l+lw+30*s;
  if(o.box){const bw=x.measureText(v).width+50*s;if(draw){x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(vx,y-4*s,bw,size*1.6)}put(x,v,vx+25*s,y+9*s,draw);return size*1.8+8*s}
  const vs=wrap(x,v,l+w-vx);vs.forEach((t,i)=>put(x,t,vx,y+i*lh,draw));return Math.max(ks.length,vs.length)*lh+6*s};
 const rule=()=>(x,l,y,w,s,draw)=>{if(draw)line(x,l,y+12*s,l+w,y+12*s,3);return 30*s};
@@ -1177,10 +1179,12 @@ const cols=(groups,o={})=>(x,l,y,w,s,draw)=>{const gap=30*s,cw=(w-gap*(groups.le
 const boxed=(t,circle)=>(x,l,y,w,s,draw)=>{const size=(circle?64:36)*s;x.font=FN(size,1);const cx=l+w/2,bw=circle?130*s:x.measureText(t).width+50*s,bh=circle?130*s:size*1.65;if(draw){x.strokeStyle=INK;x.lineWidth=3;x.beginPath();if(circle)x.arc(cx,y+bh/2,bh/2,0,7);else x.rect(cx-bw/2,y,bw,bh);x.stroke()}put(x,t,cx,y+(bh-size)/2,draw,'center');return bh+20*s};
 const image=(img,max=640)=>(x,l,y,w,s,draw)=>{const d=Math.min(max*s,w);if(draw)x.drawImage(img,l+(w-d)/2,y,d,d);return d+20*s};
 const grid=nums=>(x,l,y,w,s,draw)=>{const c=130*s,gx=l+(w-3*c)/2;[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=nums.filter(z=>z===n).length,px=gx+(i%3)*c,py=y+Math.floor(i/3)*c;if(!draw)return;x.strokeStyle=k?INK:'#c0392b';x.lineWidth=3;x.setLineDash(k?[]:[10,8]);x.strokeRect(px,py,c,c);x.setLineDash([]);x.font=FN(48*s,1);x.fillStyle=k?INK:'#c0392b';put(x,String(n).repeat(k||1),px+c/2,py+c/2-32*s,true,'center');x.fillStyle=INK});return 3*c+20*s};
-const sheet=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fdfdff');g.addColorStop(1,'#eeeef8');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle=INK;x.textBaseline='top';return[cv,x]};
-const L=80,TOP=90,CW=W-2*L,CH=H-TOP-110;
-const fitted=blocks=>{let s=1.5;while(s>.6&&stack(blocks,meas,0,0,CW,s,false)>CH)s-=.03;const[cv,x]=sheet();stack(blocks,x,L,TOP,CW,s,true);return cv};
-const flow=(blocks,list)=>{let cv,x,y=0;const open=()=>{[cv,x]=sheet();list.push(cv);y=TOP};open();for(const b of blocks){if(!b){if(y>TOP)open();continue}const h=b(meas,0,0,CW,1,false);if(y+h>TOP+CH&&y>TOP)open();y+=b(x,L,y,CW,1,true)}};
+const sheet=(h=1754)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=h;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,W,h);g.addColorStop(0,'#f4f4fa');g.addColorStop(1,'#e9e9f3');x.fillStyle=g;x.fillRect(0,0,W,h);
+ let r=11;for(let i=0;i<W*h/220;i++){r=(r*16807)%2147483647;const px=r%W;r=(r*16807)%2147483647;x.fillStyle=i%2?'rgba(120,120,160,.07)':'rgba(255,255,255,.6)';x.fillRect(px,r%h,2,2)}x.fillStyle=INK;x.textBaseline='top';return[cv,x]};
+const L=80,TOP=60,CW=W-2*L,FOOT=100;
+const fitted=blocks=>{let s=1.5;while(s>1.15&&stack(blocks,meas,0,0,CW,s,false)>1900)s-=.05;const[cv,x]=sheet(Math.max(700,Math.ceil(stack(blocks,meas,0,0,CW,s,false))+TOP+FOOT));stack(blocks,x,L,TOP,CW,s,true);return cv};
+const flow=(blocks,list)=>{const S=1.2;let cur=[],h=0;const close=()=>{if(!cur.length)return;const[cv,x]=sheet(Math.max(700,Math.ceil(h)+TOP+FOOT));stack(cur,x,L,TOP,CW,S,true);list.push(cv);cur=[];h=0};
+ for(const b of blocks){if(!b){close();continue}const bh=b(meas,0,0,CW,S,false);if(h+bh>1800)close();cur.push(b);h+=bh}close()};
 
 const NUM=[,['Leadership, Independence, Confidence and Will Power.','Bold, Original, Self-made.','Ego, Anger, Impatience.'],['Sensitivity, Cooperation, Peace and Emotional Balance.','Caring, Diplomatic, Helpful.','Overthinking, Mood Swings.'],['Creativity, Communication, Optimism and Growth.','Expressive, Social, Positive.','Scattered Mind, Lack of Focus.'],['Hard Work, Original Thinking and Change.','Practical, Determined, Inventive.','Stubbornness, Sudden Ups and Downs.'],['Intelligence, Communication, Business and Freedom.','Quick, Adaptable, Friendly.','Restlessness, Haste.'],['Love, Beauty, Family and Comfort.','Charming, Responsible, Artistic.','Overspending, Possessiveness.'],['Intuition, Research and Spirituality.','Analytical, Deep, Observant.','Doubt, Loneliness.'],['Discipline, Justice and Responsibility.','Patient, Organised, Hard Working.','Delays, Seriousness.'],['Energy, Courage and Action.','Brave, Driven, Protective.','Anger, Impulsiveness.']];
 const DON=[,'wheat or jaggery on Sunday','rice, milk or sweets on Monday','yellow sweets or gram dal on Thursday','a blanket or food to the needy on Saturday','green moong on Wednesday','white sweets or curd on Friday','food to dogs on Tuesday','sesame or oil on Saturday','red lentils or jaggery on Tuesday'];
@@ -1221,7 +1225,7 @@ function build(){
     if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(head(v,38));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
   if(rest.length)flow(rest,P);
-  P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=INK;x.textBaseline='top';x.textAlign='right';x.fillText((i+1)+' / '+P.length,W-L,H-65);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,H-65)});
+  P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=INK;x.textBaseline='top';x.textAlign='right';x.fillText((i+1)+' / '+P.length,W-L,cv.height-55);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,cv.height-55)});
   return P;
 }
 const dlBtn=fn=>{const t=document.createElement('button');t.type='button';t.className='dlb';t.textContent='⬇️ Download Report (PDF)';t.onclick=fn;return t};
