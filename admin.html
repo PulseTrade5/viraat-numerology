@@ -1103,4 +1103,7 @@ line('कुल नतीजा','h3');line('स्कोर: '+sc+'/10 (इस 
 line('यह अंक ज्योतिष की पारंपरिक मान्यता है, गारंटी नहीं।')};
 })();</script>
 <style media="print">#lock{display:none!important}</style><script>(()=>{const b=document.createElement('button');b.type='button';b.id='lock';b.textContent='🔒 लॉगआउट · Logout';b.dataset.g='home';b.onclick=()=>{try{sessionStorage.removeItem('va')}catch(e){}location.hash='';location.reload()};document.querySelector('main').append(b)})();</script>
+<style>#mbo details{background:#fff;border:1px solid #d4af37;border-radius:14px;margin:8px 0;padding:0 10px}#mbo summary{padding:14px 4px;font-weight:700;color:#7a5600;cursor:pointer}</style>
+<script>document.getElementById('mbb').addEventListener('click',()=>{const o=document.getElementById('mbo');let d=null;
+for(const e of [...o.children]){if(e.tagName==='H3'){d=document.createElement('details');d.name='mb';if(!o.querySelector('details'))d.open=true;const t=document.createElement('summary');t.textContent=e.textContent;d.append(t);o.insertBefore(d,e);e.remove()}else if(d)d.append(e)}});</script>
 </body></html>
