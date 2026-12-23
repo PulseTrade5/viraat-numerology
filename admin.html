@@ -643,6 +643,10 @@ function kundliFull(k){
   h('ज्योतिष विवरण');
   p('लग्न: '+R(k.lg));p('चंद्र राशि: '+R(moon.sign));p('सूर्य राशि: '+R(sun.sign));p('जन्म नक्षत्र: '+NAKS[moon.nk][0]+', चरण '+moon.pada);p('लग्न स्वामी: '+N(LORD[k.lg]));p('राशि स्वामी: '+N(LORD[moon.sign]));
   const NATURE=['साहसी, तेज़ और पहल करने वाले; जल्दी गुस्सा आ सकता है','धैर्यवान, स्थिर और सुंदरता-आराम पसंद; ज़िद हो सकती है','समझदार, बातूनी और बहुमुखी; मन जल्दी बदल सकता है','भावुक, संवेदनशील और परिवार से जुड़े; बातें मन में रख सकते हैं','आत्मविश्वासी, उदार और सम्मान चाहने वाले; अहम से बचें','व्यवस्थित, बारीकी देखने वाले और मददगार; चिंता ज़्यादा हो सकती है','संतुलित, मिलनसार और रिश्तों को महत्व देने वाले; निर्णय में असमंजस','गहरे, दृढ़ और रहस्य रखने वाले; शक और तीखापन से बचें','आशावादी, ज्ञान और आज़ादी पसंद; जल्दबाज़ी से बचें','मेहनती, अनुशासित और व्यावहारिक; भावनाएँ कम जताते हैं','अलग सोच, समाज की फ़िक्र और दोस्ताना; ज़िद से बचें','दयालु, कल्पनाशील और आध्यात्मिक; भावनाओं में बह सकते हैं'];
+  h('लग्न कुंडली');{const cv=document.createElement('canvas');cv.width=cv.height=900;cv.className='kc';drawChart(cv.getContext('2d'),900,k,'hi');c.append(cv)}
+  h('ग्रह स्थिति');for(const q of P)p(N(q.i)+': '+R(q.sign)+' '+dg(q)+', भाव '+q.house+', '+NAKS[q.nk][0]+' ('+q.pada+')');
+  const NK=['तेज़, नई शुरुआत करने वाले और मददगार','दृढ़, ज़िम्मेदार और मेहनती','साफ़ बोलने वाले, तेजस्वी','आकर्षक, कलाप्रेमी और स्थिरता चाहने वाले','जिज्ञासु और खोज करने वाले','गहरी भावना वाले, संघर्ष से सीखने वाले','आशावादी, दोबारा उठ खड़े होने वाले','पोषण करने वाले और धार्मिक','तेज़ समझ वाले, गोपनीय','स्वाभिमानी और परंपरा को मानने वाले','आनंद पसंद और रचनात्मक','भरोसेमंद और सहायक','हुनरमंद और व्यावहारिक','सुंदरता और निर्माण में रुचि','स्वतंत्र और व्यापार बुद्धि वाले','लक्ष्य पर डटे रहने वाले','मित्रता निभाने वाले और अनुशासित','ज़िम्मेदारी लेने वाले और स्वाभिमानी','जड़ तक जाने वाले, साफ़ राय','आत्मविश्वासी और प्रभावशाली','धैर्यवान और सिद्धांत वाले','अच्छे श्रोता, सीखने वाले','उत्साही, संगीत और सामूहिक काम में अच्छे','शोधप्रिय, स्वतंत्र सोच','आदर्शवादी और गहन','शांत, समझदार और दयालु','कोमल, यात्राप्रिय और देखभाल करने वाले'];
+  h('नक्षत्र फल');b(NAKS[moon.nk][0]+' नक्षत्र वाले '+NK[moon.nk]+' होते हैं।');b('नक्षत्र स्वामी: '+N(DASHA[moon.nk%9][0])+'।');
   h('स्वभाव और व्यक्तित्व');b('बाहरी स्वभाव (लग्न '+R(k.lg)+'): '+NATURE[k.lg]+'।');b('मन का स्वभाव (चंद्र '+R(moon.sign)+'): '+NATURE[moon.sign]+'।');
   const WORK=['प्रशासन, सरकारी सेवा, प्रबंधन और नेतृत्व','पानी, भोजन, देखभाल, होटल और जनता से जुड़ा काम','प्रॉपर्टी, इंजीनियरिंग, रक्षा, खेल और मशीनरी','व्यापार, लेखा, लेखन, मार्केटिंग और ऑनलाइन काम','शिक्षा, काउंसलिंग, सलाह, बैंक और क़ानून','ब्यूटी, फ़ैशन, कला, डिज़ाइन और मीडिया','उद्योग, निर्माण, सेवा क्षेत्र, श्रम और संगठन'];
   const at=l=>P[l].house,line=(n)=>{const l=lordOf(n);return ORD[n]+' भाव का स्वामी '+N(l)+' '+ORD[at(l)]+' भाव ('+HS[at(l)]+') में है।'};
@@ -652,6 +656,9 @@ function kundliFull(k){
   const mars=P[2],mg=[1,4,7,8,12].includes(mars.house);
   h('शादी और रिश्ते');b(line(7));b(who(7));b(mg?'मंगल '+ORD[mars.house]+' भाव में है: मांगलिक दोष माना जाता है (दोष भंग के नियम ज्योतिषी से जँचवाएँ)।':'लग्न से मांगलिक दोष नहीं है।');b('रिश्ते में सम्मान और साफ़ बातचीत रखें।');
   h('घर, परिवार और मन');b(line(4));b(who(4));
+  const PW=['आत्मविश्वास, पद और अधिकार','मन, भावना और लगाव','साहस, ऊर्जा और टकराव','बुद्धि, बातचीत और व्यापार','ज्ञान, वृद्धि और शुभता','प्रेम, सुख और कला','अनुशासन, देरी और मेहनत','महत्वाकांक्षा और अचानक बदलाव','वैराग्य, शोध और अलगाव'];
+  h('हर ग्रह का भाव फल');for(const q of P)b(N(q.i)+' '+ORD[q.house]+' भाव में: '+HS[q.house]+' के क्षेत्र में '+PW[q.i]+' का असर।');
+  h('बारह भाव का विश्लेषण');for(let n=1;n<=12;n++){const l=lordOf(n),a=P[l].house;b(ORD[n]+' भाव ('+HS[n]+'): राशि '+R((k.lg+n-1)%12)+', स्वामी '+N(l)+' '+ORD[a]+' भाव में। '+([6,8,12].includes(a)?'इस क्षेत्र में अधिक मेहनत और सावधानी चाहिए।':[1,4,5,7,9,10,11].includes(a)?'इस क्षेत्र में अच्छा सहारा मिल सकता है।':'मेहनत के साथ धीरे-धीरे फल मिलता है।'))}
   const probs=[],bad={0:'आत्मविश्वास, पिता या अधिकारी से तालमेल',1:'मन की बेचैनी और भावनात्मक उतार-चढ़ाव',2:'गुस्सा, विवाद और जल्दबाज़ी',3:'निर्णय, बातचीत और हिसाब में चूक',4:'सही मार्गदर्शन और भाग्य के साथ में कमी',5:'रिश्तों में खटास और फ़िज़ूलखर्च',6:'देरी, दबाव और ज़्यादा मेहनत'},used=new Set();
   const add=(t,i)=>{probs.push(t);used.add(i)};
   for(const q of P.slice(0,7)){if(q.sign===(EX[q.i]+6)%12)add(N(q.i)+' नीच राशि में है: '+bad[q.i]+' हो सकता है।',q.i);else if([6,8,12].includes(q.house))add(N(q.i)+' '+ORD[q.house]+' भाव में है: '+bad[q.i]+' की शिकायत रह सकती है।',q.i)}
@@ -666,6 +673,8 @@ function kundliFull(k){
   const Y=365.25*864e5,t0=now.getTime(),md=k.ds.find(q=>t0>=q.s&&t0<q.s+DASHA[q.j][1]*Y),f=v=>new Date(v).toLocaleDateString('hi-IN',{month:'long',year:'numeric'});
   let ad=null;if(md){let t=md.s;for(let n=0;n<9;n++){const a=DASHA[(md.j+n)%9],e=t+DASHA[md.j][1]*a[1]/120*Y;if(t0>=t&&t0<e){ad={g:a[0],from:t,to:e};break}t=e}}
   if(md&&ad){h('अभी का समय (दशा)');p('महादशा: '+N(md.g)+' ('+md.from+'–'+md.to+')');p('अंतर्दशा: '+N(ad.g)+' ('+f(ad.from)+' से '+f(ad.to)+')');b('इस अवधि के विषय: '+DT[md.g]+'; साथ में '+DT[ad.g]+'।');b('बड़े फ़ैसले सोचकर लें, कागज़ात ध्यान से जाँचें और परिवार में धैर्य रखें।');used.add(md.g);used.add(ad.g)}
+  {const L=[];for(const m of k.ds){let t=m.s;for(let n=0;n<9;n++){const a=DASHA[(m.j+n)%9],e=t+DASHA[m.j][1]*a[1]/120*Y;if(e>t0&&L.length<8)L.push([m.g,a[0],t,e]);t=e}}
+  if(L.length){h('आने वाला समय (अंतर्दशा)');for(const[m,a,u,v]of L)b(N(m)+' – '+N(a)+' ('+f(u)+' से '+f(v)+'): '+DT[a]+' पर ध्यान।')}}
   const UP=[['रविवार','सूर्य को जल चढ़ाएँ और "ॐ घृणि सूर्याय नमः" 108 बार जपें। गेहूँ या गुड़ दान करें।'],['सोमवार','शिव जी को जल चढ़ाएँ और "ॐ नमः शिवाय" 108 बार जपें। दूध या चावल दान करें।'],['मंगलवार','हनुमान चालीसा का पाठ करें। मसूर दाल दान करें और वाणी पर नियंत्रण रखें।'],['बुधवार','गणेश जी की पूजा करें। हरी मूंग दान करें।'],['गुरुवार','विष्णु जी की पूजा करें। चने की दाल या पीली वस्तु दान करें।'],['शुक्रवार','माता लक्ष्मी की पूजा करें। सफ़ेद मिठाई का भोग लगाएँ।'],['शनिवार','शनि देव की पूजा करें। काले तिल या भोजन दान करें।'],['शनिवार','दुर्गा जी की पूजा करें और ज़रूरतमंद को कंबल दें।'],['मंगलवार','गणेश जी की पूजा करें और कुत्ते को रोटी दें।']];
   h('उपाय');if(!used.size)used.add(LORD[k.lg]);[...used].forEach(i=>b(UP[i][0]+' ('+N(i)+'): '+UP[i][1]));
   const COL=['सुनहरा, नारंगी','सफ़ेद, क्रीम','लाल','हरा','पीला','सफ़ेद, हल्का नीला','नीला, काला'],l=LORD[k.lg];
@@ -1208,7 +1217,7 @@ main>.c[data-g="mob"] .g div.x{color:#c0392b;border-style:dashed}
 body:has(main[data-v="mob"]) #bar{display:none}
 body:has(main[data-v="mob"]) main{padding-bottom:30px}
 </style>
-<style>main>.c[data-g="mob"] .dlb,#hp .dlb{display:block;width:100%;margin:14px 0}main>.c[data-g="mob"] .brandc{background:linear-gradient(135deg,#1f8b43,#46a75c);border-radius:16px;padding:18px 8px;margin:14px 0;text-align:center}main>.c[data-g="mob"] .brandc :is(b,p){display:block;margin:2px 0;color:#fff!important;font-family:system-ui,sans-serif!important;font-size:18px;border:0!important}main>.c[data-g="mob"] .brandc b{font-size:26px}#hp canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #d3d3e4;box-shadow:0 6px 16px #14207e1f}</style>
+<style>main>.c[data-g="mob"] .dlb,#hp .dlb{display:block;width:100%;margin:14px 0}main>.c[data-g="mob"] .brandc{background:none;padding:0;margin:14px 0;text-align:center}main>.c[data-g="mob"] .brandc :is(b,p){display:block;margin:2px 0;color:#fff!important;font-family:system-ui,sans-serif!important;font-size:18px;border:0!important}main>.c[data-g="mob"] .brandc b{font-size:26px}#hp canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #d3d3e4;box-shadow:0 6px 16px #14207e1f}</style>
 <script>
 (()=>{
 const W=1240,H=1754,INK='#14207e',FN=s=>'400 '+s+'px KalamH, cursive';
@@ -1232,8 +1241,7 @@ const boxed=(t,circle)=>(x,l,y,w,s,draw)=>{const size=(circle?64:36)*s;x.font=FN
 const image=(img,max=640)=>(x,l,y,w,s,draw)=>{const d=Math.min(max*s,w);if(draw)x.drawImage(img,l+(w-d)/2,y,d,d);return d+20*s};
 const grid=nums=>(x,l,y,w,s,draw)=>{const c=130*s,gx=l+(w-3*c)/2;[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=nums.filter(z=>z===n).length,px=gx+(i%3)*c,py=y+Math.floor(i/3)*c;if(!draw)return;x.strokeStyle=k?INK:'#c0392b';x.lineWidth=3;x.setLineDash(k?[]:[10,8]);x.strokeRect(px,py,c,c);x.setLineDash([]);x.font=FN(48*s,1);x.fillStyle=k?INK:'#c0392b';put(x,String(n).repeat(k||1),px+c/2,py+c/2-32*s,true,'center');x.fillStyle=INK});return 3*c+20*s};
 const card_=()=>[$('by').value||'Kommal N Aggarwal',$('brand').value||'Viraat Numerology',$('phone').value||'8373931251'];
-const banner=()=>(x,l,y,w,s,draw)=>{const H_=330;if(draw){const[a,b,c]=card_(),g=x.createLinearGradient(l,y,l+w,y+H_);g.addColorStop(0,'#1f8b43');g.addColorStop(1,'#46a75c');x.save();x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(l,y,w,H_,32):x.rect(l,y,w,H_);x.fill();x.textAlign='center';x.textBaseline='middle';
- [[a,700,84,'#fff',95],[b,700,52,'#fff',195],[c,400,44,'#d9f2dd',268]].forEach(([t,wt,z,col,dy])=>{do{x.font=wt+' '+z+'px system-ui,sans-serif';z-=2}while(x.measureText(t).width>w-60&&z>20);x.fillStyle=col;x.fillText(t,l+w/2,y+dy)});x.restore()}return H_+40};
+const banner=(z=560)=>(x,l,y,w,s,draw)=>{if(draw)x.drawImage(LOGO,l+(w-z)/2,y,z,z);return z+40};
 const sheet=(h=1754)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=h;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,W,h);g.addColorStop(0,'#f4f4fa');g.addColorStop(1,'#e9e9f3');x.fillStyle=g;x.fillRect(0,0,W,h);
  let r=11;for(let i=0;i<W*h/220;i++){r=(r*16807)%2147483647;const px=r%W;r=(r*16807)%2147483647;x.fillStyle=i%2?'rgba(120,120,160,.07)':'rgba(255,255,255,.6)';x.fillRect(px,r%h,2,2)}x.fillStyle=INK;x.textBaseline='top';return[cv,x]};
 const L=80,TOP=60,CW=W-2*L,FOOT=100;
@@ -1256,7 +1264,9 @@ function build(){
   const good=[1,3,5,6],fav=n=>(n>9?FAV.includes(n):good.includes(n))?'Favourable':'Neutral';
   const comp=n=>{while(n>52)n=sum(n);return n},meaning=n=>n>9?CM[comp(n)].split('|'):NUM[n][0].replace('.','').split(', ');
   const P=[];
-  {const[cv,x]=sheet();x.drawImage(LOGO,40,120,1160,1160);x.textAlign='center';x.fillStyle=INK;x.font=FN(64,1);x.fillText(name,W/2,1360);x.font=FN(38);x.fillText('Date of Birth : '+dmy,W/2,1470);x.fillText($('phone').value||'8373931251',W/2,1545);x.textAlign='left';P.push(cv)}
+  {const[cv,x]=sheet();let g=x.createRadialGradient(W/2,620,100,W/2,800,1300);g.addColorStop(0,'#1d2f86');g.addColorStop(1,'#04061c');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const G=x.createLinearGradient(0,0,W,H);['#fff3b8','#c8922a','#ffe9a0','#a97418','#fff3b8'].forEach((c,i)=>G.addColorStop(i/4,c));x.strokeStyle=G;x.lineWidth=10;x.strokeRect(28,28,W-56,H-56);x.lineWidth=2;x.strokeRect(48,48,W-96,H-96);
+  x.shadowColor='#ffb92e';x.shadowBlur=50;x.drawImage(LOGO,80,100,1080,1080);x.shadowBlur=0;x.textAlign='center';x.fillStyle=G;x.fillRect(320,1250,600,3);x.font=FN(72,1);x.fillText(name,W/2,1290);x.fillStyle='#fffaf0';x.font=FN(40);x.fillText('Date of Birth : '+dmy,W/2,1420);x.fillText($('phone').value||'8373931251',W/2,1490);x.fillStyle=G;x.fillRect(320,1575,600,3);x.textAlign='left';cv.dark=1;P.push(cv)}
   P.push(fitted([banner(),head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
   const lucky=uniq(two.flatMap(n=>[n,...FR[n]])).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
   const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(two.map(day)).join(', ')),kv('Lucky Direction',SHC[mu].r[1]),kv('Lucky Metal',SHC[mu].m[1])];
@@ -1281,8 +1291,8 @@ function build(){
   for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
     if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(head(v,38));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
-  rest.push(null,banner());flow(rest,P);
-  P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=INK;x.textBaseline='top';x.textAlign='right';x.fillText((i+1)+' / '+P.length,W-L,cv.height-55);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,cv.height-55)});
+  rest.push(null,banner(1000));flow(rest,P);
+  P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=cv.dark?'#f4d989':INK;x.textBaseline='top';x.textAlign='right';if(cv.dark)return;x.fillText((i+1)+' / '+P.length,W-L,cv.height-55);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,cv.height-55)});
   return P;
 }
 const dlBtn=fn=>{const t=document.createElement('button');t.type='button';t.className='dlb';t.textContent='⬇️ Download Report (PDF)';t.onclick=fn;return t};
@@ -1302,7 +1312,7 @@ const blocks=el=>[...el.children].flatMap(e=>{const t=e.textContent,T=e.tagName;
   if(e.className==='g')return[grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number)))];
   if(T==='SPAN')return[boxed(t)];return[para(t)]});
 $('mbb').addEventListener('click',()=>{const o=$('mbo'),pg=[...o.querySelectorAll('.pg')];if(!pg.length)return;
-  const mk=()=>{const d=document.createElement('div');d.className='brandc';card_().forEach((t,i)=>{const e=document.createElement(i?'p':'b');e.textContent=t;d.append(e)});return d};o.prepend(mk());o.append(mk());
+  const mk=()=>{const d=document.createElement('div');d.className='brandc';const im=new Image();im.src=LOGO.src;im.style.cssText='width:100%;display:block;border-radius:14px';d.append(im);return d};o.prepend(mk());o.append(mk());
   o.prepend(dlBtn(async()=>{await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
     save(pg.map((p,i)=>fitted([...(i?[]:[banner()]),...blocks(p),...(i===pg.length-1?[banner()]:[])])),'Mobile-'+$('mbn').value.replace(/\D/g,'').slice(-10)+'-Report.pdf')}))});
 const full=document.createElement('button');full.type='button';full.className='dlb';full.textContent='📄 Full Numerology Report';
