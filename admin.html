@@ -1025,11 +1025,12 @@ $('pdf').onclick=async()=>{
   $('msg').textContent='PDF बन रही है… · Making PDF…';
   const filename=($('name').value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')||'client')+'-Report.pdf';
   try{
-    const data=makePdf(pages());
-    if(downloads)await downloads.save({filename,data});
-    else{const url=URL.createObjectURL(data),a=el('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+    const list=window.PDFLIST;window.PDFLIST=null;const data=makePdf(list||pages());
+    const fn=list?filename.replace('-Report','-Short-Report'):filename;
+    if(downloads)await downloads.save({filename:fn,data});
+    else{const url=URL.createObjectURL(data),a=el('a');a.href=url;a.download=fn;document.body.append(a);a.click();a.remove();
       const box=$('dl');box.textContent='';
-      const link=el('a','⬇️ PDF यहाँ से डाउनलोड करें · Tap to download');link.href=url;link.download=filename;link.style.cssText='display:block;padding:14px;text-align:center';box.append(link);
+      const link=el('a','⬇️ PDF यहाँ से डाउनलोड करें · Tap to download');link.href=url;link.download=fn;link.style.cssText='display:block;padding:14px;text-align:center';box.append(link);
       const file=window.File&&new File([data],filename,{type:'application/pdf'});
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){const sh=el('button','📤 PDF शेयर / सेव करें · Share PDF');sh.type='button';sh.onclick=()=>navigator.share({files:[file]}).catch(()=>{});box.append(sh)}}
     $('msg').textContent='PDF तैयार · PDF ready: '+filename;
@@ -1387,12 +1388,12 @@ function premiumPages(P,d,m,name,mu,bh){
   t(x,'आपके लिए 3 ज़रूरी बातें',W/2,y,48,INK);y+=72;
   pts.slice(0,3).forEach((s,i)=>{box(x,90,y,W-180,112,'#e1ecff',G);t(x,String(i+1),150,y+22,52,G,60);t(x,s,210,y+32,36,INK,W-330,'left');y+=122});
   if(K&&K.sav)t(x,'अंक भाव के अष्टकवर्ग बिंदु और स्वामी की स्थिति से निकले हैं — यह ज्योतिष संकेत है, गारंटी नहीं।',W/2,y+2,24,'#1a71ff');
-  P.splice(1,0,s1,letterPage(name,mu,bh));
+  P.splice(1,0,s1,Object.assign(letterPage(name,mu,bh),{long:1}));
   // 2. साल का कैलेंडर
   const[s2,c]=page('शुभ कैलेंडर '+yr,'पर्सनल ईयर अंक '+pyn+' · अंक ज्योतिष के अनुसार');
   months.forEach((z,i)=>{const X=80+(i%3)*365,Y=265+Math.floor(i/3)*345;box(c,X,Y,350,325,z.col[0],z.col[1]);t(c,z.mn,X+175,Y+15,40,INK,320);t(c,String(z.n),X+175,Y+72,70,z.col[1],120);t(c,z.col[2],X+175,Y+160,30,z.col[1],320);
     c.font=FN(23);wrap(c,PM[z.n][0],310).slice(0,4).forEach((l,j)=>t(c,l,X+175,Y+202+j*29,23,INK,320))});
-  P.push(divider('आपका शुभ समय','महीने-दर-महीने मार्गदर्शन और आपका लकी कार्ड','✦'),s2);
+  P.push(Object.assign(divider('आपका शुभ समय','महीने-दर-महीने मार्गदर्शन और आपका लकी कार्ड','✦'),{long:1}),s2);
   // 3. लकी कार्ड (फ़ोन वॉलपेपर)
   const w=1080,h=1920,cv=document.createElement('canvas');cv.width=w;cv.height=h;const q=cv.getContext('2d'),gr=q.createRadialGradient(w/2,760,60,w/2,900,1200);gr.addColorStop(0,'#1a71ff');gr.addColorStop(1,'#00183e');q.fillStyle=gr;q.fillRect(0,0,w,h);
   for(let i=0;i<140;i++){q.fillStyle='rgba(160,196,255,'+(.2+(i%5)*.14)+')';q.beginPath();q.arc((i*397)%w,(i*911)%h,1+i%3,0,7);q.fill()}
@@ -1403,7 +1404,7 @@ function premiumPages(P,d,m,name,mu,bh){
   t(q,'Prepared by '+($('by').value||'Kommal N Aggarwal')+' · '+($('phone').value||'8373931251'),w/2,1760,34,'#ffffff',900);
   cv.dark=1;P.push(cv);window.LUCKY=cv;
 }
-function build(){
+function build(short){
   const d=+$('dd').value,m=+$('mm').value,y=+$('yy').value,name=$('name').value.trim(),parts=name.split(/\s+/),b=calc(y,m,d,+$('start').value),mu=b.mool,bh=b.bhag;
   const dmy=String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y,gen=$('gender').value.split(' · ').pop();
   const full=nameNum(name),first=nameNum(parts[0]),two=uniq([mu,bh]);
@@ -1418,10 +1419,10 @@ function build(){
   P.push(fitted([banner(),head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
   const lucky=uniq(two.flatMap(n=>[n,...FR[n]])).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
   const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(two.map(day)).join(', ')),kv('Lucky Direction',SHC[mu].r[1]),kv('Lucky Metal',SHC[mu].m[1])];
-  if(full)sm.push(kv('Name Number',String(root(full))),kv('Compound',String(full),{box:true}));P.push(fitted(sm));
+  if(full)sm.push(kv('Name Number',String(root(full))),kv('Compound',String(full),{box:true}));P.push(Object.assign(fitted(sm),{sh:1}));
   const core=[[para('Mulank',{center:true,bold:true,size:40}),para('(Birth Number)',{center:true}),boxed(String(mu),true),para('Shows your nature, personality and the way you act.',{center:true})],[para('Bhagyank',{center:true,bold:true,size:40}),para('(Destiny Number)',{center:true}),boxed(String(bh),true),para('Shows your destiny, life purpose and opportunities.',{center:true})]];
   core.push([para('Sunshine Number',{center:true,bold:true,size:40}),para('(Day + Month)',{center:true}),boxed(String(root(sum(d)+sum(m))),true),para('Shows how others see you and the energy you give out.',{center:true})]);
-  P.push(fitted([head('Core Numbers',62),cols(core)]));
+  P.push(Object.assign(fitted([head('Core Numbers',62),cols(core)]),{sh:1}));
   const cbox=(t,n)=>[para(t,{center:true,bold:true}),rule(),para('Double Digit : '+n,{center:true,size:38}),boxed(fav(n)),para('Single Digit : '+root(n),{center:true,size:38}),boxed(fav(root(n)))];
   const mbox=(t,n)=>[boxed(String(n),true),para(t,{center:true,bold:true}),...meaning(n).map(v=>para(v,{mark:'•'}))];
   if(full){P.push(fitted([head('Compatibility Analysis'),cols([cbox('First Name Compatibility',first),cbox('Full Name Compatibility',full)],{frame:true})]));
@@ -1432,14 +1433,19 @@ function build(){
   if(mu===bh)P.push(fitted(planet(mu)),fitted(combo));else P.push(fitted(planet(mu)),fitted([...planet(bh),rule(),...combo]));
   const star={mark:'★',size:31},side=(n,t)=>[para('Number '+n+' ('+t+')',{bold:true,size:36}),para('Represents: '+NUM[n][0],star),para('Strength: '+NUM[n][1],star),para('Challenge: '+NUM[n][2],star)];
   P.push(fitted([head(name.toUpperCase()),cols([[...side(mu,'Mulank'),...(mu===bh?[]:side(bh,'Bhagyank'))],[para('Combination '+mu+'/'+bh+' :',{bold:true,size:36,center:true}),para(REL[rel][1],star),para('Career: '+EN[mu][2],star),para('Be careful: avoid '+NUM[mu][2].toLowerCase().replace('.','')+'.',star)]]),rule(),head('Remedies :',48),
-    para('Wear '+SHC[mu].c.slice(0,3).map(c=>c[1].toLowerCase()).join(', ')+' colours regularly.',star),para('Keep a '+SHC[mu].m[1].toLowerCase()+' item with you, such as a ring, chain or coin.',star),para('Chant "'+LUCK[mu][2]+'" 108 times, especially on '+day(mu)+'.',star),para('Donate '+DON[mu]+'.',star),para(EN[mu][5],star),para('These are traditional beliefs, not scientific proof. Ask an expert before wearing any gem.',{size:25})]));
+    para('Wear '+SHC[mu].c.slice(0,3).map(c=>c[1].toLowerCase()).join(', ')+' colours regularly.',star),para('Keep a '+SHC[mu].m[1].toLowerCase()+' item with you, such as a ring, chain or coin.',star),para('Chant "'+LUCK[mu][2]+'" 108 times, especially on '+day(mu)+'.',star),para('Donate '+DON[mu]+'.',star),para(EN[mu][5],star),para('These are traditional beliefs, not scientific proof. Ask an expert before wearing any gem.',{size:25})]));P[P.length-1].sh=1;
   // बाकी रिपोर्ट: लोशु, कुंडली, साल, महीने आदि
   const rest=[];if($('lo').value==='1')rest.push(head('Lo Shu Grid'),grid(b.grid),para('Missing numbers: '+([1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n)).join(', ')||'None'),{center:true}),rule());
   const cards=[...$('out').children].filter(c=>c.dataset.l==='en'&&!c.dataset.skip).slice(1);
   for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details|Janam Kundli/.test(t))continue;rest.push(null);if(t.startsWith('कुंडली विश्लेषण'))rest.push({page:()=>divider('जन्म कुंडली','ग्रह, नक्षत्र, दशा और उपाय का पूरा विश्लेषण','☉')});if(t==='Year summary')rest.push({page:()=>divider('आने वाले साल','साल और महीनों का हाल','⏳')});for(const e of c.children){const v=e.textContent;
     if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(Object.assign(head(v,38),{keep:1}));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
-  flow(rest,P);premiumPages(P,d,m,name,mu,bh);flow([banner(1000)],P);{const t=goldPages(true);t.dark=1;P.push(t)}
+  if(short){const keep=[P[0],...P.filter(c=>c.sh)];P.length=0;P.push(...keep);
+    const c=[...$('out').children].find(c=>c.children[0].textContent.startsWith('कुंडली विश्लेषण')),sk=[];
+    if(c){const want=['ज्योतिष विवरण','लग्न कुंडली','क्या दिक्कत है','मज़बूत पक्ष','अभी का समय (दशा)','उपाय','सुझाव'];let on=false;sk.push(head('जन्म कुंडली',52));
+      for(const e of c.children){const v=e.textContent;if(e.tagName==='H3'){on=want.includes(v);if(on)sk.push(Object.assign(head(v,38),{keep:1}))}else if(on){const i=v.indexOf(': ');sk.push(e.tagName==='CANVAS'?image(e,520):i>0&&i<26&&!/^•/.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
+    flow(sk,P);premiumPages(P,d,m,name,mu,bh);const f=P.filter(c=>!c.long);P.length=0;P.push(...f)}
+  else{flow(rest,P);premiumPages(P,d,m,name,mu,bh);flow([banner(1000)],P)}{const t=goldPages(true);t.dark=1;P.push(t)}
   P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=cv.dark?'#ffffff':INK;x.textBaseline='top';x.textAlign='right';if(cv.dark)return;x.fillText((i+1)+' / '+P.length,W-L,cv.height-76);x.textAlign='left';x.fillText('Prepared by '+($('by').value||'Kommal N Aggarwal')+'  ·  '+($('phone').value||'8373931251'),L,cv.height-76)});
   return P;
 }
@@ -1450,7 +1456,7 @@ const clear=()=>{box.textContent=''};
 const orig=$('f').onsubmit;
 $('f').onsubmit=async e=>{e.preventDefault();clear();$('out').hidden=false;await orig(e);if($('pdf').hidden)return;
   await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
-  await LOGO.decode();window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';box.append(dlBtn(()=>$('pdf').click()),lk,...window.HP);$('out').hidden=true;box.scrollIntoView()};
+  await LOGO.decode();window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';const pb=dlBtn(()=>$('pdf').click()),sb=dlBtn(()=>{window.PDFLIST=build(true);$('pdf').click()});pb.textContent='⬇️ Premium Report (PDF)';sb.textContent='⚡ Short Report (PDF)';box.append(pb,sb,lk,...window.HP);$('out').hidden=true;box.scrollIntoView()};
 pages=()=>window.HP&&box.children.length?window.HP:build();
 $('rload').addEventListener('click',clear);
 const save=(list,fname)=>{const u=URL.createObjectURL(makePdf(list)),a=document.createElement('a');a.href=u;a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
@@ -1468,5 +1474,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v13</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v14</div>
 </body></html>
