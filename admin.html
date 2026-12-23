@@ -1413,7 +1413,7 @@ function build(){
   // बाकी रिपोर्ट: लोशु, कुंडली, साल, महीने आदि
   const rest=[];if($('lo').value==='1')rest.push(head('Lo Shu Grid'),grid(b.grid),para('Missing numbers: '+([1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n)).join(', ')||'None'),{center:true}),rule());
   const cards=[...$('out').children].filter(c=>c.dataset.l==='en'&&!c.dataset.skip).slice(1);
-  for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
+  for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details|Janam Kundli/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
     if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(Object.assign(head(v,38),{keep:1}));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
   flow(rest,P);premiumPages(P,d,m,name,mu,bh);flow([banner(1000)],P);{const t=goldPages(true);t.dark=1;P.push(t)}
