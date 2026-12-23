@@ -1200,7 +1200,7 @@ function build(){
   const good=[1,3,5,6],fav=n=>(n>9?FAV.includes(n):good.includes(n))?'Favourable':'Neutral';
   const comp=n=>{while(n>52)n=sum(n);return n},meaning=n=>n>9?CM[comp(n)].split('|'):NUM[n][0].replace('.','').split(', ');
   const P=[];
-  P.push(fitted([head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen)]));
+  P.push(fitted([head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
   const lucky=uniq(two.flatMap(n=>[n,...FR[n]])).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
   const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(two.map(day)).join(', ')),kv('Lucky Direction',SHC[mu].r[1]),kv('Lucky Metal',SHC[mu].m[1])];
   if(full)sm.push(kv('Name Number',String(root(full))),kv('Compound',String(full),{box:true}));P.push(fitted(sm));
@@ -1221,7 +1221,7 @@ function build(){
   // बाकी रिपोर्ट: लोशु, कुंडली, साल, महीने आदि
   const rest=[];if($('lo').value==='1')rest.push(head('Lo Shu Grid'),grid(b.grid),para('Missing numbers: '+([1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n)).join(', ')||'None'),{center:true}),rule());
   const cards=[...$('out').children].filter(c=>c.dataset.l==='en'&&!c.dataset.skip).slice(1);
-  for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
+  for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
     if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(head(v,38));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
   if(rest.length)flow(rest,P);
