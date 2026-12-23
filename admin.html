@@ -341,4 +341,563 @@ a)*b+7.37452E-14*b*b)};e.Ecliptic=Qa;e.GeoMoon=Y;e.EclipticGeoMoon=ib;e.GeoMoonS
 1.7533423831993E-4,6.9128485798076E-4]],[262800,[-29.184024803031,-7.371243995762,6.493275957928],[9.3581363109681E-4,-.0030610357109184,-.0012364201089345]],[292E3,[39.831980671753,-6.078405766765,-13.909815358656],[.0011117769689167,.0022362097830152,3.6230548231153E-4]],[321200,[20.294955108476,43.417190420251,7.450091985932],[-.0019742157451535,5.3102050468554E-4,7.5938408813008E-4]],[350400,[-30.66999230216,2.318743558955,9.973480913858],[4.5605107450676E-5,-.0031308219926928,-9.9066533301924E-4]],
 [379600,[35.626122155983,-12.897647509224,-14.777586508444],[.0016015684949743,.0021171931182284,1.8002516202204E-4]],[408800,[26.133186148561,41.232139187599,5.00640132622],[-.0017857704419579,8.6046232702817E-4,8.0614690298954E-4]],[438E3,[-29.57674022923,11.863535943587,12.631323039872],[-7.2292830060955E-4,-.0029587820140709,-7.08242964503E-4]],[467200,[29.910805787391,-19.159019294,-15.013363865194],[.0020871080437997,.0018848372554514,-3.8528655083926E-5]],[496400,[31.375957451819,38.050372720763,
 2.433138343754],[-.0015546055556611,.0011699815465629,8.3565439266001E-4]],[525600,[-26.360071336928,20.662505904952,14.414696258958],[-.0013142373118349,-.0026236647854842,-4.2542017598193E-4]],[554800,[22.599441488648,-24.508879898306,-14.484045731468],[.0025454108304806,.0014917058755191,-3.0243665086079E-4]],[584E3,[35.877864013014,33.894226366071,-.224524636277],[-.0012941245730845,.0014560427668319,8.4762160640137E-4]],[613200,[-21.538149762417,28.204068269761,15.321973799534],[-.001731211740901,
--.0021939631314577,-1.631691327518E-4]],[642400,[13.971521374415,-28.339941764789,-13.083792871886],[.0029334630526035,9.1860931752944E-4,-5.9939422488627E-4]],[671600,[39.526942044143,28.93989736011,-2.872799527539],[-.0010068481658095,.001702113288809,8.3578230511981E-4]],[700800,[-15.576200701394,34.399412961275,15.466033737854],[-.0020098814612884,-.0017191109825989,7.0414782780416E-5]],[73E4,[4.24325283709,-30.118201690825,-10
+-.0021939631314577,-1.631691327518E-4]],[642400,[13.971521374415,-28.339941764789,-13.083792871886],[.0029334630526035,9.1860931752944E-4,-5.9939422488627E-4]],[671600,[39.526942044143,28.93989736011,-2.872799527539],[-.0010068481658095,.001702113288809,8.3578230511981E-4]],[700800,[-15.576200701394,34.399412961275,15.466033737854],[-.0020098814612884,-.0017191109825989,7.0414782780416E-5]],[73E4,[4.24325283709,-30.118201690825,-10.707441231349],[.0031725847067411,1.609846120227E-4,-9.0672150593868E-4]]],
+B=function(a,b,c){this.x=a;this.y=b;this.z=c};B.prototype.clone=function(){return new B(this.x,this.y,this.z)};B.prototype.ToAstroVector=function(a){return new E(this.x,this.y,this.z,a)};B.zero=function(){return new B(0,0,0)};B.prototype.quadrature=function(){return this.x*this.x+this.y*this.y+this.z*this.z};B.prototype.add=function(a){return new B(this.x+a.x,this.y+a.y,this.z+a.z)};B.prototype.sub=function(a){return new B(this.x-a.x,this.y-a.y,this.z-a.z)};B.prototype.incr=function(a){this.x+=a.x;
+this.y+=a.y;this.z+=a.z};B.prototype.decr=function(a){this.x-=a.x;this.y-=a.y;this.z-=a.z};B.prototype.mul=function(a){return new B(a*this.x,a*this.y,a*this.z)};B.prototype.div=function(a){return new B(this.x/a,this.y/a,this.z/a)};B.prototype.mean=function(a){return new B((this.x+a.x)/2,(this.y+a.y)/2,(this.z+a.z)/2)};B.prototype.neg=function(){return new B(-this.x,-this.y,-this.z)};var X=function(a,b,c){this.tt=a;this.r=b;this.v=c};X.prototype.clone=function(){return new X(this.tt,this.r,this.v)};
+X.prototype.sub=function(a){return new X(this.tt,this.r.sub(a.r),this.v.sub(a.v))};var Da=function(a){var b=new X(a,new B(0,0,0),new B(0,0,0));this.Jupiter=R(b,a,m.Jupiter,2.825345909524226E-7);this.Saturn=R(b,a,m.Saturn,8.459715185680659E-8);this.Uranus=R(b,a,m.Uranus,1.292024916781969E-8);this.Neptune=R(b,a,m.Neptune,1.524358900784276E-8);this.Jupiter.r.decr(b.r);this.Jupiter.v.decr(b.v);this.Saturn.r.decr(b.r);this.Saturn.v.decr(b.v);this.Uranus.r.decr(b.r);this.Uranus.v.decr(b.v);this.Neptune.r.decr(b.r);
+this.Neptune.v.decr(b.v);this.Sun=new X(a,b.r.mul(-1),b.v.mul(-1))};Da.prototype.Acceleration=function(a){var b=Ta(a,2.959122082855911E-4,this.Sun.r);b.incr(Ta(a,2.825345909524226E-7,this.Jupiter.r));b.incr(Ta(a,8.459715185680659E-8,this.Saturn.r));b.incr(Ta(a,1.292024916781969E-8,this.Uranus.r));b.incr(Ta(a,1.524358900784276E-8,this.Neptune.r));return b};var Ua=function(a,b,c,d){this.tt=a;this.r=b;this.v=c;this.a=d};Ua.prototype.clone=function(){return new Ua(this.tt,this.r.clone(),this.v.clone(),
+this.a.clone())};var ic=function(a,b){this.bary=a;this.grav=b},Ib=[],rd=new J([[.999432765338654,-.0336771074697641,0],[.0303959428906285,.902057912352809,.430543388542295],[-.0144994559663353,-.430299169409101,.902569881273754]]),tb=[{mu:2.82489428433814E-7,al:[1.446213296021224,3.5515522861824],a:[[.0028210960212903,0,0]],l:[[-1.925258348666E-4,4.9369589722645,.01358483658305],[-9.70803596076E-5,4.3188796477322,.01303413843243],[-8.988174165E-5,1.9080016428617,.00305064867158],[-5.53101050262E-5,
+1.4936156681569,.01293892891155]],z:[[.0041510849668155,4.089939635545,-.01290686414666],[6.260521444113E-4,1.446188898627,3.5515522949802],[3.52747346169E-5,2.1256287034578,1.2727416567E-4]],zeta:[[3.142172466014E-4,2.7964219722923,-.002315096098],[9.04169207946E-5,1.0477061879627,-5.6920638196E-4]]},{mu:2.82483274392893E-7,al:[-.3735263437471362,1.76932271112347],a:[[.0044871037804314,0,0],[4.324367498E-7,1.819645606291,1.7822295777568]],l:[[8.576433172936E-4,4.3188693178264,.01303413830805],[4.549582875086E-4,
+1.4936531751079,.01293892881962],[3.248939825174E-4,1.8196494533458,1.7822295777568],[-3.074250079334E-4,4.9377037005911,.01358483286724],[1.982386144784E-4,1.907986905476,.00305101212869],[1.834063551804E-4,2.1402853388529,.00145009789338],[-1.434383188452E-4,5.622214036663,.89111478887838],[-7.71939140944E-5,4.300272437235,2.6733443704266]],z:[[-.0093589104136341,4.0899396509039,-.01290686414666],[2.988994545555E-4,5.9097265185595,1.7693227079462],[2.13903639035E-4,2.1256289300016,1.2727418407E-4],
+[1.980963564781E-4,2.743516829265,6.7797343009E-4],[1.210388158965E-4,5.5839943711203,3.20566149E-5],[8.37042048393E-5,1.6094538368039,-.90402165808846],[8.23525166369E-5,1.4461887708689,3.5515522949802]],zeta:[[.0040404917832303,1.0477063169425,-5.692064054E-4],[2.200421034564E-4,3.3368857864364,-1.2491307307E-4],[1.662544744719E-4,2.4134862374711,0],[5.90282470983E-5,5.9719930968366,-3.056160225E-5]]},{mu:2.82498184184723E-7,al:[.2874089391143348,.878207923589328],a:[[.0071566594572575,0,0],[1.393029911E-6,
+1.1586745884981,2.6733443704266]],l:[[2.310797886226E-4,2.1402987195942,.00145009784384],[-1.828635964118E-4,4.3188672736968,.01303413828263],[1.512378778204E-4,4.9373102372298,.01358483481252],[-1.163720969778E-4,4.300265986149,2.6733443704266],[-9.55478069846E-5,1.4936612842567,.01293892879857],[8.15246854464E-5,5.6222137132535,.89111478887838],[-8.01219679602E-5,1.2995922951532,1.0034433456729],[-6.07017260182E-5,.64978769669238,.50172167043264]],z:[[.0014289811307319,2.1256295942739,1.2727413029E-4],
+[7.71093122676E-4,5.5836330003496,3.20643411E-5],[5.925911780766E-4,4.0899396636448,-.01290686414666],[2.045597496146E-4,5.2713683670372,-.12523544076106],[1.785118648258E-4,.28743156721063,.8782079244252],[1.131999784893E-4,1.4462127277818,3.5515522949802],[-6.5877816921E-5,2.2702423990985,-1.7951364394537],[4.97058888328E-5,5.9096792204858,1.7693227129285]],zeta:[[.0015932721570848,3.3368862796665,-1.2491307058E-4],[8.533093128905E-4,2.4133881688166,0],[3.513347911037E-4,5.9720789850127,-3.056101771E-5],
+[-1.441929255483E-4,1.0477061764435,-5.6920632124E-4]]},{mu:2.82492144889909E-7,al:[-.3620341291375704,.376486233433828],a:[[.0125879701715314,0,0],[3.595204947E-6,.64965776007116,.50172168165034],[2.7580210652E-6,1.808423578151,3.1750660413359]],l:[[5.586040123824E-4,2.1404207189815,.00145009793231],[-3.805813868176E-4,2.7358844897853,2.972965062E-5],[2.205152863262E-4,.649796525964,.5017216724358],[1.877895151158E-4,1.8084787604005,3.1750660413359],[7.66916975242E-5,6.2720114319755,1.3928364636651],
+[7.47056855106E-5,1.2995916202344,1.0034433456729]],z:[[.0073755808467977,5.5836071576084,3.206509914E-5],[2.065924169942E-4,5.9209831565786,.37648624194703],[1.589869764021E-4,.28744006242623,.8782079244252],[-1.561131605348E-4,2.1257397865089,1.2727441285E-4],[1.486043380971E-4,1.4462134301023,3.5515522949802],[6.35073108731E-5,5.9096803285954,1.7693227129285],[5.99351698525E-5,4.1125517584798,-2.7985797954589],[5.40660842731E-5,5.5390350845569,.00286834082283],[-4.89596900866E-5,4.6218149483338,
+-.62695712529519]],zeta:[[.0038422977898495,2.4133922085557,0],[.0022453891791894,5.9721736773277,-3.056125525E-5],[-2.604479450559E-4,3.3368746306409,-1.2491309972E-4],[3.3211214323E-5,5.5604137742337,.00290037688507]]}],fd=function(a,b,c,d){this.io=a;this.europa=b;this.ganymede=c;this.callisto=d};e.JupiterMoonsInfo=fd;e.JupiterMoons=function(a){a=new O(a);return new fd(kb(a,tb[0]),kb(a,tb[1]),kb(a,tb[2]),kb(a,tb[3]))};e.HelioVector=Z;e.HelioDistance=oa;e.CorrectLightTravel=lc;var nc=function(a,
+b,c,d){this.observerBody=a;this.targetBody=b;this.aberration=c;this.observerPos=d};nc.prototype.Position=function(a){this.aberration&&(this.observerPos=Z(this.observerBody,a));var b=Z(this.targetBody,a);return new E(b.x-this.observerPos.x,b.y-this.observerPos.y,b.z-this.observerPos.z,a)};e.BackdatePosition=mc;e.GeoVector=W;e.BaryState=function(a,b){b=v(b);if(a===m.SSB)return new I(0,0,0,0,0,0,b);if(a===m.Pluto)return Hb(b,!1);var c=new Da(b.tt);switch(a){case m.Sun:return pa(c.Sun,b);case m.Jupiter:return pa(c.Jupiter,
+b);case m.Saturn:return pa(c.Saturn,b);case m.Uranus:return pa(c.Uranus,b);case m.Neptune:return pa(c.Neptune,b);case m.Moon:case m.EMB:var d=Sa(M[m.Earth],b.tt);a=a===m.Moon?Ra(b):Bb(b);return new I(a.x+c.Sun.r.x+d.r.x,a.y+c.Sun.r.y+d.r.y,a.z+c.Sun.r.z+d.r.z,a.vx+c.Sun.v.x+d.v.x,a.vy+c.Sun.v.y+d.v.y,a.vz+c.Sun.v.z+d.v.z,b)}if(a in M)return a=Sa(M[a],b.tt),new I(c.Sun.r.x+a.r.x,c.Sun.r.y+a.r.y,c.Sun.r.z+a.r.z,c.Sun.v.x+a.v.x,c.Sun.v.y+a.v.y,c.Sun.v.z+a.v.z,b);throw'BaryState: Unsupported body "'+
+a+'"';};e.HelioState=mb;e.Search=K;e.SearchSunLongitude=oc;e.PairLongitude=Jb;e.AngleFromSun=Ha;e.EclipticLongitude=qa;var pc=function(a,b,c,d,f,g,h,l){this.time=a;this.mag=b;this.phase_angle=c;this.helio_dist=d;this.geo_dist=f;this.gc=g;this.hc=h;this.ring_tilt=l;this.phase_fraction=(1+Math.cos(e.DEG2RAD*c))/2};e.IlluminationInfo=pc;e.Illumination=nb;e.SearchRelativeLongitude=Ia;e.MoonPhase=Kb;e.SearchMoonPhase=Wa;var rc=function(a,b){this.quarter=a;this.time=b};e.MoonQuarter=rc;e.SearchMoonQuarter=
+qc;e.NextMoonQuarter=function(a){a=new Date(a.time.date.getTime()+5184E5);return qc(a)};var tc=function(a,b,c){this.pressure=a;this.temperature=b;this.density=c};e.AtmosphereInfo=tc;e.Atmosphere=sc;e.SearchRiseSet=function(a,b,c,d,f,g){g=void 0===g?0:g;if(!Number.isFinite(g)||0>g)throw"Invalid value for metersAboveGround: "+g;a:switch(a){case m.Sun:var h=Nc;break a;case m.Moon:h=Dd;break a;default:h=0}var l=sc(b.height-g),k=b.latitude*e.DEG2RAD,n=Math.sin(k);k=Math.cos(k);var p=1/Math.hypot(k,.996647180302104*
+n),q=(b.height-g)/1E3,t=.175*Math.pow(1-.0065/283.15*(b.height-2/3*g),3.256);return uc(a,b,c,d,f,h,e.RAD2DEG*-(Math.sqrt(2*(1-t)*g/(1E3*Math.hypot((6378.1366*p+q)*k,(6335.438815127603*p+q)*n)))/(1-t))-Ed*l.density)};e.SearchAltitude=function(a,b,c,d,f,g){if(!Number.isFinite(g)||-90>g||90<g)throw"Invalid altitude angle: "+g;return uc(a,b,c,d,f,0,g)};var ud=function(a,b,c,d){this.tx=a;this.ty=b;this.ax=c;this.ay=d},gd=function(a,b){this.time=a;this.hor=b};e.HourAngleEvent=gd;e.SearchHourAngle=function(a,
+b,c,d,f){f=void 0===f?1:f;za(b);d=v(d);var g=0;if(a===m.Earth)throw"Cannot search for hour angle of the Earth.";w(c);if(0>c||24<=c)throw"Invalid hour angle "+c;w(f);if(0===f)throw"Direction must be positive or negative.";for(;;){++g;var h=ca(d),l=Pa(a,d,b,!0,!0);h=(c+l.ra-b.longitude/15-h)%24;1===g?0<f?0>h&&(h+=24):0<h&&(h-=24):-12>h?h+=24:12<h&&(h-=24);if(.1>3600*Math.abs(h))return a=hb(d,b,l.ra,l.dec,"normal"),new gd(d,a);d=d.AddDays(h/24*.9972695717592592)}};e.HourAngle=function(a,b,c){var d=v(b);
+b=bc(d);a=Pa(a,d,c,!0,!0);c=(c.longitude/15+b-a.ra)%24;0>c&&(c+=24);return c};var hd=function(a,b,c,d){this.mar_equinox=a;this.jun_solstice=b;this.sep_equinox=c;this.dec_solstice=d};e.SeasonInfo=hd;e.Seasons=function(a){function b(h,l,k){l=new Date(Date.UTC(a,l-1,k));h=oc(h,l,20);if(!h)throw"Cannot find season change near "+l.toISOString();return h}a instanceof Date&&Number.isFinite(a.getTime())&&(a=a.getUTCFullYear());if(!Number.isSafeInteger(a))throw"Cannot calculate seasons because year argument "+
+a+" is neither a Date nor a safe integer.";var c=b(0,3,10),d=b(90,6,10),f=b(180,9,10),g=b(270,12,10);return new hd(c,d,f,g)};var wc=function(a,b,c,d){this.time=a;this.visibility=b;this.elongation=c;this.ecliptic_separation=d};e.ElongationEvent=wc;e.Elongation=vc;e.SearchMaxElongation=function(a,b){function c(n){var p=n.AddDays(-.005);n=n.AddDays(.005);p=Ha(a,p);n=Ha(a,n);return(p-n)/.01}b=v(b);var d={Mercury:{s1:50,s2:85},Venus:{s1:40,s2:50}}[a];if(!d)throw"SearchMaxElongation works for Mercury and Venus only.";
+for(var f=0;2>=++f;){var g=qa(a,b),h=qa(m.Earth,b),l=Fa(g-h),k=g=h=void 0;l>=-d.s1&&l<+d.s1?(k=0,h=+d.s1,g=+d.s2):l>=+d.s2||l<-d.s2?(k=0,h=-d.s2,g=-d.s1):0<=l?(k=-Va(a)/4,h=+d.s1,g=+d.s2):(k=-Va(a)/4,h=-d.s2,g=-d.s1);l=b.AddDays(k);h=Ia(a,h,l);g=Ia(a,g,h);l=c(h);if(0<=l)throw"SearchMaxElongation: internal error: m1 = "+l;k=c(g);if(0>=k)throw"SearchMaxElongation: internal error: m2 = "+k;l=K(c,h,g,{init_f1:l,init_f2:k,dt_tolerance_seconds:10});if(!l)throw"SearchMaxElongation: failed search iter "+
+f+" (t1="+h.toString()+", t2="+g.toString()+")";if(l.tt>=b.tt)return vc(a,l);b=g.AddDays(1)}throw"SearchMaxElongation: failed to find event after 2 tries.";};e.SearchPeakMagnitude=function(a,b){function c(k){var n=k.AddDays(-.005);k=k.AddDays(.005);n=nb(a,n).mag;return(nb(a,k).mag-n)/.01}if(a!==m.Venus)throw"SearchPeakMagnitude currently works for Venus only.";b=v(b);for(var d=0;2>=++d;){var f=qa(a,b),g=qa(m.Earth,b),h=Fa(f-g),l=f=g=void 0;-10<=h&&10>h?(l=0,g=10,f=30):30<=h||-30>h?(l=0,g=-30,f=-10):
+0<=h?(l=-Va(a)/4,g=10,f=30):(l=-Va(a)/4,g=-30,f=-10);h=b.AddDays(l);g=Ia(a,g,h);f=Ia(a,f,g);h=c(g);if(0<=h)throw"SearchPeakMagnitude: internal error: m1 = "+h;l=c(f);if(0>=l)throw"SearchPeakMagnitude: internal error: m2 = "+l;h=K(c,g,f,{init_f1:h,init_f2:l,dt_tolerance_seconds:10});if(!h)throw"SearchPeakMagnitude: failed search iter "+d+" (t1="+g.toString()+", t2="+f.toString()+")";if(h.tt>=b.tt)return nb(a,h);b=f.AddDays(1)}throw"SearchPeakMagnitude: failed to find event after 2 tries.";};var Ja;
+(function(a){a[a.Pericenter=0]="Pericenter";a[a.Apocenter=1]="Apocenter"})(Ja=e.ApsisKind||(e.ApsisKind={}));var Xa=function(a,b,c){this.time=a;this.kind=b;this.dist_au=c;this.dist_km=c*e.KM_PER_AU};e.Apsis=Xa;e.SearchLunarApsis=xc;e.NextLunarApsis=function(a){var b=xc(a.time.AddDays(11));if(1!==b.kind+a.kind)throw"NextLunarApsis INTERNAL ERROR: did not find alternating apogee/perigee: prev="+a.kind+" @ "+a.time.toString()+", next="+b.kind+" @ "+b.time.toString();return b};e.SearchPlanetApsis=zc;
+e.NextPlanetApsis=function(a,b){if(b.kind!==Ja.Pericenter&&b.kind!==Ja.Apocenter)throw"Invalid apsis kind: "+b.kind;var c=b.time.AddDays(.25*aa[a].OrbitalPeriod);a=zc(a,c);if(1!==a.kind+b.kind)throw"Internal error: previous apsis was "+b.kind+", but found "+a.kind+" for next apsis.";return a};e.InverseRotation=Ka;e.CombineRotation=ja;e.IdentityMatrix=function(){return new J([[1,0,0],[0,1,0],[0,0,1]])};e.Pivot=function(a,b,c){if(0!==b&&1!==b&&2!==b)throw"Invalid axis "+b+". Must be [0, 1, 2].";var d=
+w(c)*e.DEG2RAD;c=Math.cos(d);d=Math.sin(d);var f=(b+1)%3,g=(b+2)%3,h=[[0,0,0],[0,0,0],[0,0,0]];h[f][f]=c*a.rot[f][f]-d*a.rot[f][g];h[f][g]=d*a.rot[f][f]+c*a.rot[f][g];h[f][b]=a.rot[f][b];h[g][f]=c*a.rot[g][f]-d*a.rot[g][g];h[g][g]=d*a.rot[g][f]+c*a.rot[g][g];h[g][b]=a.rot[g][b];h[b][f]=c*a.rot[b][f]-d*a.rot[b][g];h[b][g]=d*a.rot[b][f]+c*a.rot[b][g];h[b][b]=a.rot[b][b];return new J(h)};e.VectorFromSphere=lb;e.EquatorFromVector=Mb;e.SphereFromVector=Nb;e.HorizonFromVector=function(a,b){a=Nb(a);a.lon=
+Ac(a.lon);a.lat+=Oa(b,a.lat);return a};e.VectorFromHorizon=function(a,b,c){b=v(b);var d=Ac(a.lon);c=a.lat+Bc(c,a.lat);a=new Ba(c,d,a.dist);return lb(a,b)};e.Refraction=Oa;e.InverseRefraction=Bc;e.RotateVector=Ya;e.RotateState=Ea;e.Rotation_EQJ_ECL=Cc;e.Rotation_ECL_EQJ=function(){return new J([[1,0,0],[0,.9174821430670688,.3977769691083922],[0,-.3977769691083922,.9174821430670688]])};e.Rotation_EQJ_EQD=ob;e.Rotation_EQJ_ECT=function(a){var b=v(a);a=ob(b);b=Jc(b);return ja(a,b)};e.Rotation_ECT_EQJ=
+function(a){var b=v(a);a=Ic(b);b=pb(b);return ja(a,b)};e.Rotation_EQD_EQJ=pb;e.Rotation_EQD_HOR=Ob;e.Rotation_HOR_EQD=Dc;e.Rotation_HOR_EQJ=Ec;e.Rotation_EQJ_HOR=function(a,b){a=Ec(a,b);return Ka(a)};e.Rotation_EQD_ECL=Fc;e.Rotation_ECL_EQD=Gc;e.Rotation_ECL_HOR=Hc;e.Rotation_HOR_ECL=function(a,b){a=Hc(a,b);return Ka(a)};e.Rotation_EQJ_GAL=function(){return new J([[-.0548624779711344,.4941095946388765,-.8676668813529025],[-.8734572784246782,-.4447938112296831,-.1980677870294097],[-.483800052994852,
+.7470034631630423,.4559861124470794]])};e.Rotation_GAL_EQJ=function(){return new J([[-.0548624779711344,-.8734572784246782,-.483800052994852],[.4941095946388765,-.4447938112296831,.7470034631630423],[-.8676668813529025,-.1980677870294097,.4559861124470794]])};e.Rotation_ECT_EQD=Ic;e.Rotation_EQD_ECT=Jc;var Fd=[["And","Andromeda"],["Ant","Antila"],["Aps","Apus"],["Aql","Aquila"],["Aqr","Aquarius"],["Ara","Ara"],["Ari","Aries"],["Aur","Auriga"],["Boo","Bootes"],["Cae","Caelum"],["Cam","Camelopardis"],
+["Cap","Capricornus"],["Car","Carina"],["Cas","Cassiopeia"],["Cen","Centaurus"],["Cep","Cepheus"],["Cet","Cetus"],["Cha","Chamaeleon"],["Cir","Circinus"],["CMa","Canis Major"],["CMi","Canis Minor"],["Cnc","Cancer"],["Col","Columba"],["Com","Coma Berenices"],["CrA","Corona Australis"],["CrB","Corona Borealis"],["Crt","Crater"],["Cru","Crux"],["Crv","Corvus"],["CVn","Canes Venatici"],["Cyg","Cygnus"],["Del","Delphinus"],["Dor","Dorado"],["Dra","Draco"],["Equ","Equuleus"],["Eri","Eridanus"],["For","Fornax"],
+["Gem","Gemini"],["Gru","Grus"],["Her","Hercules"],["Hor","Horologium"],["Hya","Hydra"],["Hyi","Hydrus"],["Ind","Indus"],["Lac","Lacerta"],["Leo","Leo"],["Lep","Lepus"],["Lib","Libra"],["LMi","Leo Minor"],["Lup","Lupus"],["Lyn","Lynx"],["Lyr","Lyra"],["Men","Mensa"],["Mic","Microscopium"],["Mon","Monoceros"],["Mus","Musca"],["Nor","Norma"],["Oct","Octans"],["Oph","Ophiuchus"],["Ori","Orion"],["Pav","Pavo"],["Peg","Pegasus"],["Per","Perseus"],["Phe","Phoenix"],["Pic","Pictor"],["PsA","Pisces Austrinus"],
+["Psc","Pisces"],["Pup","Puppis"],["Pyx","Pyxis"],["Ret","Reticulum"],["Scl","Sculptor"],["Sco","Scorpius"],["Sct","Scutum"],["Ser","Serpens"],["Sex","Sextans"],["Sge","Sagitta"],["Sgr","Sagittarius"],["Tau","Taurus"],["Tel","Telescopium"],["TrA","Triangulum Australe"],["Tri","Triangulum"],["Tuc","Tucana"],["UMa","Ursa Major"],["UMi","Ursa Minor"],["Vel","Vela"],["Vir","Virgo"],["Vol","Volans"],["Vul","Vulpecula"]],Gd=[[83,0,8640,2112],[83,2880,5220,2076],[83,7560,8280,2068],[83,6480,7560,2064],[15,
+0,2880,2040],[10,3300,3840,1968],[15,0,1800,1920],[10,3840,5220,1920],[83,6300,6480,1920],[33,7260,7560,1920],[15,0,1263,1848],[10,4140,4890,1848],[83,5952,6300,1800],[15,7260,7440,1800],[10,2868,3300,1764],[33,3300,4080,1764],[83,4680,5952,1680],[13,1116,1230,1632],[33,7350,7440,1608],[33,4080,4320,1596],[15,0,120,1584],[83,5040,5640,1584],[15,8490,8640,1584],[33,4320,4860,1536],[33,4860,5190,1512],[15,8340,8490,1512],[10,2196,2520,1488],[33,7200,7350,1476],[15,7393.2,7416,1462],[10,2520,2868,1440],
+[82,2868,3030,1440],[33,7116,7200,1428],[15,7200,7393.2,1428],[15,8232,8340,1418],[13,0,876,1404],[33,6990,7116,1392],[13,612,687,1380],[13,876,1116,1368],[10,1116,1140,1368],[15,8034,8232,1350],[10,1800,2196,1344],[82,5052,5190,1332],[33,5190,6990,1332],[10,1140,1200,1320],[15,7968,8034,1320],[15,7416,7908,1316],[13,0,612,1296],[50,2196,2340,1296],[82,4350,4860,1272],[33,5490,5670,1272],[15,7908,7968,1266],[10,1200,1800,1260],[13,8232,8400,1260],[33,5670,6120,1236],[62,735,906,1212],[33,6120,6564,
+1212],[13,0,492,1200],[62,492,600,1200],[50,2340,2448,1200],[13,8400,8640,1200],[82,4860,5052,1164],[13,0,402,1152],[13,8490,8640,1152],[39,6543,6564,1140],[33,6564,6870,1140],[30,6870,6900,1140],[62,600,735,1128],[82,3030,3300,1128],[13,60,312,1104],[82,4320,4350,1080],[50,2448,2652,1068],[30,7887,7908,1056],[30,7875,7887,1050],[30,6900,6984,1044],[82,3300,3660,1008],[82,3660,3882,960],[8,5556,5670,960],[39,5670,5880,960],[50,3330,3450,954],[0,0,906,882],[62,906,924,882],[51,6969,6984,876],[62,1620,
+1689,864],[30,7824,7875,864],[44,7875,7920,864],[7,2352,2652,852],[50,2652,2790,852],[0,0,720,840],[44,7920,8214,840],[44,8214,8232,828],[0,8232,8460,828],[62,924,978,816],[82,3882,3960,816],[29,4320,4440,816],[50,2790,3330,804],[48,3330,3558,804],[0,258,507,792],[8,5466,5556,792],[0,8460,8550,770],[29,4440,4770,768],[0,8550,8640,752],[29,5025,5052,738],[80,870,978,736],[62,978,1620,736],[7,1620,1710,720],[51,6543,6969,720],[82,3960,4320,696],[30,7080,7530,696],[7,1710,2118,684],[48,3558,3780,684],
+[29,4770,5025,684],[0,0,24,672],[80,507,600,672],[7,2118,2352,672],[37,2838,2880,672],[30,7530,7824,672],[30,6933,7080,660],[80,690,870,654],[25,5820,5880,648],[8,5430,5466,624],[25,5466,5820,624],[51,6612,6792,624],[48,3870,3960,612],[51,6792,6933,612],[80,600,690,600],[66,258,306,570],[48,3780,3870,564],[87,7650,7710,564],[77,2052,2118,548],[0,24,51,528],[73,5730,5772,528],[37,2118,2238,516],[87,7140,7290,510],[87,6792,6930,506],[0,51,306,504],[87,7290,7404,492],[37,2811,2838,480],[87,7404,7650,
+468],[87,6930,7140,460],[6,1182,1212,456],[75,6792,6840,444],[59,2052,2076,432],[37,2238,2271,420],[75,6840,7140,388],[77,1788,1920,384],[39,5730,5790,384],[75,7140,7290,378],[77,1662,1788,372],[77,1920,2016,372],[23,4620,4860,360],[39,6210,6570,344],[23,4272,4620,336],[37,2700,2811,324],[39,6030,6210,308],[61,0,51,300],[77,2016,2076,300],[37,2520,2700,300],[61,7602,7680,300],[37,2271,2496,288],[39,6570,6792,288],[31,7515,7578,284],[61,7578,7602,284],[45,4146,4272,264],[59,2247,2271,240],[37,2496,
+2520,240],[21,2811,2853,240],[61,8580,8640,240],[6,600,1182,238],[31,7251,7308,204],[8,4860,5430,192],[61,8190,8580,180],[21,2853,3330,168],[45,3330,3870,168],[58,6570,6718.4,150],[3,6718.4,6792,150],[31,7500,7515,144],[20,2520,2526,132],[73,6570,6633,108],[39,5790,6030,96],[58,6570,6633,72],[61,7728,7800,66],[66,0,720,48],[73,6690,6792,48],[31,7308,7500,48],[34,7500,7680,48],[61,7680,7728,48],[61,7920,8190,48],[61,7800,7920,42],[20,2526,2592,36],[77,1290,1662,0],[59,1662,1680,0],[20,2592,2910,0],
+[85,5280,5430,0],[58,6420,6570,0],[16,954,1182,-42],[77,1182,1290,-42],[73,5430,5856,-78],[59,1680,1830,-96],[59,2100,2247,-96],[73,6420,6468,-96],[73,6570,6690,-96],[3,6690,6792,-96],[66,8190,8580,-96],[45,3870,4146,-144],[85,4146,4260,-144],[66,0,120,-168],[66,8580,8640,-168],[85,5130,5280,-192],[58,5730,5856,-192],[3,7200,7392,-216],[4,7680,7872,-216],[58,6180,6468,-240],[54,2100,2910,-264],[35,1770,1830,-264],[59,1830,2100,-264],[41,2910,3012,-264],[74,3450,3870,-264],[85,4260,4620,-264],[58,
+6330,6360,-280],[3,6792,7200,-288.8],[35,1740,1770,-348],[4,7392,7680,-360],[73,6180,6570,-384],[72,6570,6792,-384],[41,3012,3090,-408],[58,5856,5895,-438],[41,3090,3270,-456],[26,3870,3900,-456],[71,5856,5895,-462],[47,5640,5730,-480],[28,4530,4620,-528],[85,4620,5130,-528],[41,3270,3510,-576],[16,600,954,-585.2],[35,954,1350,-585.2],[26,3900,4260,-588],[28,4260,4530,-588],[47,5130,5370,-588],[58,5856,6030,-590],[16,0,600,-612],[11,7680,7872,-612],[4,7872,8580,-612],[16,8580,8640,-612],[41,3510,
+3690,-636],[35,1692,1740,-654],[46,1740,2202,-654],[11,7200,7680,-672],[41,3690,3810,-700],[41,4530,5370,-708],[47,5370,5640,-708],[71,5640,5760,-708],[35,1650,1692,-720],[58,6030,6336,-720],[76,6336,6420,-720],[41,3810,3900,-748],[19,2202,2652,-792],[41,4410,4530,-792],[41,3900,4410,-840],[36,1260,1350,-864],[68,3012,3372,-882],[35,1536,1650,-888],[76,6420,6900,-888],[65,7680,8280,-888],[70,8280,8400,-888],[36,1080,1260,-950],[1,3372,3960,-954],[70,0,600,-960],[36,600,1080,-960],[35,1392,1536,-960],
+[70,8400,8640,-960],[14,5100,5370,-1008],[49,5640,5760,-1008],[71,5760,5911.5,-1008],[9,1740,1800,-1032],[22,1800,2370,-1032],[67,2880,3012,-1032],[35,1230,1392,-1056],[71,5911.5,6420,-1092],[24,6420,6900,-1092],[76,6900,7320,-1092],[53,7320,7680,-1092],[35,1080,1230,-1104],[9,1620,1740,-1116],[49,5520,5640,-1152],[63,0,840,-1156],[35,960,1080,-1176],[40,1470,1536,-1176],[9,1536,1620,-1176],[38,7680,7920,-1200],[67,2160,2880,-1218],[84,2880,2940,-1218],[35,870,960,-1224],[40,1380,1470,-1224],[63,
+0,660,-1236],[12,2160,2220,-1260],[84,2940,3042,-1272],[40,1260,1380,-1276],[32,1380,1440,-1276],[63,0,570,-1284],[35,780,870,-1296],[64,1620,1800,-1296],[49,5418,5520,-1296],[84,3042,3180,-1308],[12,2220,2340,-1320],[14,4260,4620,-1320],[49,5100,5418,-1320],[56,5418,5520,-1320],[32,1440,1560,-1356],[84,3180,3960,-1356],[14,3960,4050,-1356],[5,6300,6480,-1368],[78,6480,7320,-1368],[38,7920,8400,-1368],[40,1152,1260,-1380],[64,1800,1980,-1380],[12,2340,2460,-1392],[63,0,480,-1404],[35,480,780,-1404],
+[63,8400,8640,-1404],[32,1560,1650,-1416],[56,5520,5911.5,-1440],[43,7320,7680,-1440],[64,1980,2160,-1464],[18,5460,5520,-1464],[5,5911.5,5970,-1464],[18,5370,5460,-1526],[5,5970,6030,-1526],[64,2160,2460,-1536],[12,2460,3252,-1536],[14,4050,4260,-1536],[27,4260,4620,-1536],[14,4620,5232,-1536],[18,4860,4920,-1560],[5,6030,6060,-1560],[40,780,1152,-1620],[69,1152,1650,-1620],[18,5310,5370,-1620],[5,6060,6300,-1620],[60,6300,6480,-1620],[81,7920,8400,-1620],[32,1650,2370,-1680],[18,4920,5310,-1680],
+[79,5310,6120,-1680],[81,0,480,-1800],[42,1260,1650,-1800],[86,2370,3252,-1800],[12,3252,4050,-1800],[55,4050,4920,-1800],[60,6480,7680,-1800],[43,7680,8400,-1800],[81,8400,8640,-1800],[81,270,480,-1824],[42,0,1260,-1980],[17,2760,4920,-1980],[2,4920,6480,-1980],[52,1260,2760,-2040],[57,0,8640,-2160]],Tb,id,jd=function(a,b,c,d){this.symbol=a;this.name=b;this.ra1875=c;this.dec1875=d};e.ConstellationInfo=jd;e.Constellation=function(a,b){w(a);w(b);if(-90>b||90<b)throw"Invalid declination angle. Must be -90..+90.";
+a%=24;0>a&&(a+=24);Tb||(Tb=ob(new O(-45655.74141261017)),id=new O(0));a=new Ba(b,15*a,1);a=lb(a,id);a=Ya(Tb,a);a=Mb(a);b=10/240;for(var c=b/15,d=$jscomp.makeIterator(Gd),f=d.next();!f.done;f=d.next()){f=f.value;var g=f[1]*c,h=f[2]*c;if(f[3]*b<=a.dec&&g<=a.ra&&a.ra<h)return b=Fd[f[0]],new jd(b[0],b[1],a.ra,a.dec)}throw"Unable to find constellation for given coordinates.";};var S;(function(a){a.Penumbral="penumbral";a.Partial="partial";a.Annular="annular";a.Total="total"})(S=e.EclipseKind||(e.EclipseKind=
+{}));var Pc=function(a,b,c,d,f,g){this.kind=a;this.obscuration=b;this.peak=c;this.sd_penum=d;this.sd_partial=f;this.sd_total=g};e.LunarEclipseInfo=Pc;var xd=function(a,b,c,d,f,g,h){this.time=a;this.u=b;this.r=c;this.k=d;this.p=f;this.target=g;this.dir=h};e.SearchLunarEclipse=Oc;var Rc=function(a,b,c,d,f,g){this.kind=a;this.obscuration=b;this.peak=c;this.distance=d;this.latitude=f;this.longitude=g};e.GlobalSolarEclipseInfo=Rc;e.NextLunarEclipse=function(a){a=v(a);a=a.AddDays(10);return Oc(a)};e.SearchGlobalSolarEclipse=
+Qc;e.NextGlobalSolarEclipse=function(a){a=v(a);a=a.AddDays(10);return Qc(a)};var Vc=function(a,b){this.time=a;this.altitude=b};e.EclipseEvent=Vc;var Xc=function(a,b,c,d,f,g,h){this.kind=a;this.obscuration=b;this.partial_begin=c;this.total_begin=d;this.peak=f;this.total_end=g;this.partial_end=h};e.LocalSolarEclipseInfo=Xc;e.SearchLocalSolarEclipse=Wc;e.NextLocalSolarEclipse=function(a,b){a=v(a);a=a.AddDays(10);return Wc(a,b)};var $c=function(a,b,c,d){this.start=a;this.peak=b;this.finish=c;this.separation=
+d};e.TransitInfo=$c;e.SearchTransit=Zc;e.NextTransit=function(a,b){b=v(b);b=b.AddDays(100);return Zc(a,b)};var ra;(function(a){a[a.Invalid=0]="Invalid";a[a.Ascending=1]="Ascending";a[a.Descending=-1]="Descending"})(ra=e.NodeEventKind||(e.NodeEventKind={}));var bd=function(a,b){this.kind=a;this.time=b};e.NodeEventInfo=bd;e.SearchMoonNode=ad;e.NextMoonNode=function(a){var b=a.time.AddDays(10);b=ad(b);switch(a.kind){case ra.Ascending:if(b.kind!==ra.Descending)throw"Internal error: previous node was ascending, but this node was: "+
+b.kind;break;case ra.Descending:if(b.kind!==ra.Ascending)throw"Internal error: previous node was descending, but this node was: "+b.kind;break;default:throw"Previous node has an invalid node kind: "+a.kind;}return b};var Ub=function(a,b,c,d){this.ra=a;this.dec=b;this.spin=c;this.north=d};e.AxisInfo=Ub;e.RotationAxis=function(a,b){b=v(b);var c=b.tt,d=c/36525;switch(a){case m.Sun:a=286.13;var f=63.87;c=84.176+14.1844*c;break;case m.Mercury:a=281.0103-.0328*d;f=61.4155-.0049*d;c=329.5988+6.1385108*c+
+.01067257*Math.sin(e.DEG2RAD*(174.7910857+4.092335*c))-.00112309*Math.sin(e.DEG2RAD*(349.5821714+8.18467*c))-1.104E-4*Math.sin(e.DEG2RAD*(164.3732571+12.277005*c))-2.539E-5*Math.sin(e.DEG2RAD*(339.1643429+16.36934*c))-5.71E-6*Math.sin(e.DEG2RAD*(153.9554286+20.461675*c));break;case m.Venus:a=272.76;f=67.16;c=160.2-1.4813688*c;break;case m.Earth:return a=xa([0,0,1],b,F.Into2000),a=wa(a,b,F.Into2000),a=new E(a[0],a[1],a[2],b),c=Mb(a),new Ub(c.ra,c.dec,190.41375788700253+360.9856122880876*b.ut,a);case m.Moon:var g=
+e.DEG2RAD*(125.045-.0529921*c),h=e.DEG2RAD*(250.089-.1059842*c),l=e.DEG2RAD*(260.008+13.0120009*c),k=e.DEG2RAD*(176.625+13.3407154*c),n=e.DEG2RAD*(357.529+.9856003*c),p=e.DEG2RAD*(311.589+26.4057084*c),q=e.DEG2RAD*(134.963+13.064993*c),t=e.DEG2RAD*(276.617+.3287146*c),y=e.DEG2RAD*(34.226+1.7484877*c),x=e.DEG2RAD*(15.134-.1589763*c),z=e.DEG2RAD*(119.743+.0036096*c),ab=e.DEG2RAD*(239.961+.1643573*c),va=e.DEG2RAD*(25.053+12.9590088*c);a=269.9949+.0031*d-3.8787*Math.sin(g)-.1204*Math.sin(h)+.07*Math.sin(l)-
+.0172*Math.sin(k)+.0072*Math.sin(p)-.0052*Math.sin(x)+.0043*Math.sin(va);f=66.5392+.013*d+1.5419*Math.cos(g)+.0239*Math.cos(h)-.0278*Math.cos(l)+.0068*Math.cos(k)-.0029*Math.cos(p)+9E-4*Math.cos(q)+8E-4*Math.cos(x)-9E-4*Math.cos(va);c=38.3213+(13.17635815-1.4E-12*c)*c+3.561*Math.sin(g)+.1208*Math.sin(h)-.0642*Math.sin(l)+.0158*Math.sin(k)+.0252*Math.sin(n)-.0066*Math.sin(p)-.0047*Math.sin(q)-.0046*Math.sin(t)+.0028*Math.sin(y)+.0052*Math.sin(x)+.004*Math.sin(z)+.0019*Math.sin(ab)-.0044*Math.sin(va);
+break;case m.Mars:a=317.269202-.10927547*d+6.8E-5*Math.sin(e.DEG2RAD*(198.991226+19139.4819985*d))+2.38E-4*Math.sin(e.DEG2RAD*(226.292679+38280.8511281*d))+5.2E-5*Math.sin(e.DEG2RAD*(249.663391+57420.7251593*d))+9E-6*Math.sin(e.DEG2RAD*(266.18351+76560.636795*d))+.419057*Math.sin(e.DEG2RAD*(79.398797+.5042615*d));f=54.432516-.05827105*d+5.1E-5*Math.cos(e.DEG2RAD*(122.433576+19139.9407476*d))+1.41E-4*Math.cos(e.DEG2RAD*(43.058401+38280.8753272*d))+3.1E-5*Math.cos(e.DEG2RAD*(57.663379+57420.7517205*
+d))+5E-6*Math.cos(e.DEG2RAD*(79.476401+76560.6495004*d))+1.591274*Math.cos(e.DEG2RAD*(166.325722+.5042615*d));c=176.049863+350.891982443297*c+1.45E-4*Math.sin(e.DEG2RAD*(129.071773+19140.0328244*d))+1.57E-4*Math.sin(e.DEG2RAD*(36.352167+38281.0473591*d))+4E-5*Math.sin(e.DEG2RAD*(56.668646+57420.929536*d))+1E-6*Math.sin(e.DEG2RAD*(67.364003+76560.2552215*d))+1E-6*Math.sin(e.DEG2RAD*(104.79268+95700.4387578*d))+.584542*Math.sin(e.DEG2RAD*(95.391654+.5042615*d));break;case m.Jupiter:f=e.DEG2RAD*(99.360714+
+4850.4046*d);g=e.DEG2RAD*(175.895369+1191.9605*d);h=e.DEG2RAD*(300.323162+262.5475*d);l=e.DEG2RAD*(114.012305+6070.2476*d);k=e.DEG2RAD*(49.511251+64.3*d);a=268.056595-.006499*d+1.17E-4*Math.sin(f)+9.38E-4*Math.sin(g)+.001432*Math.sin(h)+3E-5*Math.sin(l)+.00215*Math.sin(k);f=64.495303+.002413*d+5E-5*Math.cos(f)+4.04E-4*Math.cos(g)+6.17E-4*Math.cos(h)-1.3E-5*Math.cos(l)+9.26E-4*Math.cos(k);c=284.95+870.536*c;break;case m.Saturn:a=40.589-.036*d;f=83.537-.004*d;c=38.9+810.7939024*c;break;case m.Uranus:a=
+257.311;f=-15.175;c=203.81-501.1600928*c;break;case m.Neptune:d=e.DEG2RAD*(357.85+52.316*d);a=299.36+.7*Math.sin(d);f=43.46-.51*Math.cos(d);c=249.978+541.1397757*c-.48*Math.sin(d);break;case m.Pluto:a=132.993;f=-6.163;c=302.695+56.3625225*c;break;default:throw"Invalid body: "+a;}d=f*e.DEG2RAD;g=a*e.DEG2RAD;h=Math.cos(d);b=new E(h*Math.cos(g),h*Math.sin(g),Math.sin(d),b);return new Ub(a/15,f,c,b)};e.LagrangePoint=function(a,b,c,d){var f=v(b);b=C(c);var g=C(d);c===m.Earth&&d===m.Moon?(c=new I(0,0,0,
+0,0,0,f),d=Ra(f)):(c=mb(c,f),d=mb(d,f));return cd(a,c,b,d,g)};e.LagrangePointFast=cd;var H=function(a,b,c){b=v(b);this.originBody=a;for(var d=$jscomp.makeIterator(c),f=d.next();!f.done;f=d.next())if(f.value.t.tt!==b.tt)throw"Inconsistent times in bodyStates";d=[];f=H.CalcSolarSystem(b);this.curr=new kd(b,f,d);a=this.InternalBodyState(a);c=$jscomp.makeIterator(c);for(f=c.next();!f.done;f=c.next()){var g=f.value;f=new B(g.x+a.r.x,g.y+a.r.y,g.z+a.r.z);g=new B(g.vx+a.v.x,g.vy+a.v.y,g.vz+a.v.z);var h=
+B.zero();d.push(new Ua(b.tt,f,g,h))}this.CalcBodyAccelerations();this.prev=this.Duplicate()};H.prototype.Update=function(a){a=v(a);var b=a.tt-this.curr.time.tt;if(0===b)this.prev=this.Duplicate();else{this.Swap();this.curr.time=a;this.curr.gravitators=H.CalcSolarSystem(a);for(var c=0;c<this.curr.bodies.length;++c){var d=this.prev.bodies[c];this.curr.bodies[c].r=Ca(b,d.r,d.v,d.a)}this.CalcBodyAccelerations();for(c=0;c<this.curr.bodies.length;++c){d=this.prev.bodies[c];var f=this.curr.bodies[c],g=d.a.mean(f.a);
+f.tt=a.tt;f.r=Ca(b,d.r,d.v,g);f.v=Eb(b,d.v,g)}this.CalcBodyAccelerations()}b=[];c=this.InternalBodyState(this.originBody);d=$jscomp.makeIterator(this.curr.bodies);for(f=d.next();!f.done;f=d.next())f=f.value,b.push(new I(f.r.x-c.r.x,f.r.y-c.r.y,f.r.z-c.r.z,f.v.x-c.v.x,f.v.y-c.v.y,f.v.z-c.v.z,a));return b};H.prototype.Swap=function(){var a=this.curr;this.curr=this.prev;this.prev=a};H.prototype.SolarSystemBodyState=function(a){a=this.InternalBodyState(a);var b=this.InternalBodyState(this.originBody);
+return pa(a.sub(b),this.curr.time)};H.prototype.InternalBodyState=function(a){if(a===m.SSB)return new X(this.curr.time.tt,B.zero(),B.zero());var b=this.curr.gravitators[a];if(b)return b;throw"Invalid body: "+a;};H.CalcSolarSystem=function(a){var b={},c=new X(a.tt,B.zero(),B.zero());b[m.Mercury]=R(c,a.tt,m.Mercury,4.912547451450812E-11);b[m.Venus]=R(c,a.tt,m.Venus,7.243452486162703E-10);b[m.Earth]=R(c,a.tt,m.Earth,8.997011346712498E-10);b[m.Mars]=R(c,a.tt,m.Mars,9.549535105779258E-11);b[m.Jupiter]=
+R(c,a.tt,m.Jupiter,2.825345909524226E-7);b[m.Saturn]=R(c,a.tt,m.Saturn,8.459715185680659E-8);b[m.Uranus]=R(c,a.tt,m.Uranus,1.292024916781969E-8);b[m.Neptune]=R(c,a.tt,m.Neptune,1.524358900784276E-8);for(var d in b)b[d].r.decr(c.r),b[d].v.decr(c.v);b[m.Sun]=new X(a.tt,c.r.neg(),c.v.neg());return b};H.prototype.CalcBodyAccelerations=function(){for(var a=$jscomp.makeIterator(this.curr.bodies),b=a.next();!b.done;b=a.next())b=b.value,b.a=B.zero(),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Sun].r,
+2.959122082855911E-4),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Mercury].r,4.912547451450812E-11),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Venus].r,7.243452486162703E-10),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Earth].r,8.997011346712498E-10),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Mars].r,9.549535105779258E-11),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Jupiter].r,2.825345909524226E-7),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Saturn].r,8.459715185680659E-8),
+H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Uranus].r,1.292024916781969E-8),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Neptune].r,1.524358900784276E-8)};H.AddAcceleration=function(a,b,c,d){var f=c.x-b.x,g=c.y-b.y;b=c.z-b.z;c=f*f+g*g+b*b;d/=c*Math.sqrt(c);a.x+=f*d;a.y+=g*d;a.z+=b*d};H.prototype.Duplicate=function(){var a={};for(b in this.curr.gravitators)a[b]=this.curr.gravitators[b].clone();var b=[];for(var c=$jscomp.makeIterator(this.curr.bodies),d=c.next();!d.done;d=c.next())b.push(d.value.clone());
+return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prototype,{OriginBody:{configurable:!0,enumerable:!0,get:function(){return this.originBody}},Time:{configurable:!0,enumerable:!0,get:function(){return this.curr.time}}});e.GravitySimulator=H;var kd=function(a,b,c){this.time=a;this.gravitators=b;this.bodies=c}},{}]},{},[1])(1)});
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const PL=[,'सूर्य Sun','चंद्र Moon','गुरु Jupiter','राहु Rahu','बुध Mercury','शुक्र Venus','केतु Ketu','शनि Saturn','मंगल Mars'];
+const WD=[1,2,9,5,3,6,8]; // Sunday..Saturday
+const root=n=>n?1+(n-1)%9:0;
+const sum=s=>[...String(s)].reduce((a,c)=>a+(+c||0),0);
+function calc(y,m,d,year){
+  const p=n=>String(n).padStart(2,'0');
+  const mool=root(sum(d)),bhag=root(sum(''+p(d)+p(m)+y));
+  const grid=[...(p(d)+p(m)+p(y%100))].map(Number).filter(Boolean);
+  grid.push(bhag);
+  if(!(d<=10||d===20||d===30))grid.push(mool);
+  let maha=mool,from=y;
+  while(year>=from+maha){from+=maha;maha=maha%9+1}
+  const day=new Date(Date.UTC(year,m-1,d)).getUTCDay();
+  const antar=root(sum(p(d)+p(m)+p(year%100))+WD[day]);
+  return{mool,bhag,grid,maha,from,to:from+maha,antar};
+}
+// [स्वभाव, धन, करियर, रिश्ते, सेहत की आदत, उपाय/सावधानी]
+const INFO=[,
+['आत्मविश्वास, नेतृत्व और स्वतंत्र सोच। कभी अहंकार या जल्दी गुस्सा।','कमाई अपने प्रयास से बढ़ती है; दिखावे का खर्च रोकें।','ज़िम्मेदारी और आगे रहकर काम करने से पहचान।','अपनी बात थोपने के बजाय सामने वाले को सुनें।','नियमित धूप, व्यायाम और आँखों की जाँच।','सुबह सूर्य को जल दें; बड़ों का सम्मान करें।'],
+['भावुक, कल्पनाशील और सहयोगी। मन जल्दी बदल सकता है।','भावना या घबराहट में पैसे का फ़ैसला न लें।','टीम, कला और लोगों से जुड़े काम अच्छे।','अपेक्षा और शक कम रखें; खुलकर बात करें।','पूरी नींद और पानी; मन भारी रहे तो किसी से बात करें।','ध्यान करें; माँ या बुज़ुर्ग महिलाओं का आदर करें।'],
+['ज्ञान, अनुशासन और सलाह देने का गुण। कभी उपदेश ज़्यादा।','सोची-समझी बचत से स्थिर लाभ।','पढ़ाई, सलाह और प्रबंधन में तरक्की।','परिवार को समय दें।','संतुलित भोजन और वज़न पर ध्यान।','गुरु और शिक्षकों का सम्मान; नई चीज़ सीखें।'],
+['अलग सोच, मेहनती, अचानक बदलाव वाला जीवन।','अचानक खर्च के लिए बचत रखें; सट्टे से दूर रहें।','तकनीक और नए तरीकों वाले काम; काग़ज़ पक्के रखें।','बिना पूरी बात जाने प्रतिक्रिया न दें।','तय दिनचर्या और नशे से दूरी।','घर और काम की जगह साफ़ रखें; वादे लिखकर करें।'],
+['तेज़ बुद्धि, बातचीत और व्यापार का गुण। बेचैनी हो सकती है।','लेन-देन लिखित रखें; जल्दबाज़ी का निवेश न करें।','व्यापार, लेखन, बिक्री और संचार में अवसर।','वाणी मधुर रखें और वादा निभाएँ।','स्क्रीन से विराम और गहरी साँस का अभ्यास।','पौधे लगाएँ; बोलने से पहले सोचें।'],
+['सुंदरता, आराम, कला और परिवार से लगाव।','शौक और विलासिता के खर्च की सीमा तय करें।','कला, डिज़ाइन, सेवा और सौंदर्य के काम।','कठोर शब्दों और बेकार बहस से बचें।','मीठा-तला कम; साफ़-सफ़ाई रखें।','जीवनसाथी और महिलाओं का सम्मान करें।'],
+['अंतर्ज्ञान, खोज और आध्यात्मिक झुकाव। अधिक सोचने की आदत।','भरोसे से पहले जाँच करें।','शोध, विश्लेषण और विदेश से जुड़े काम।','अकेले न कटें; मन की बात बताएँ।','योग, टहलना और समय पर आराम।','ध्यान करें; कुत्तों को भोजन दे सकते हैं।'],
+['धैर्य, न्याय और संगठन। परिणाम देर से मिल सकते हैं।','लंबी अवधि की योजना; कर्ज़ सीमित रखें।','लगातार मेहनत से स्थायी पद।','रूखापन कम करें, समय दें।','हड्डियों और जोड़ों के लिए हल्का व्यायाम।','ज़रूरतमंद और श्रमिकों की मदद करें।'],
+['ऊर्जा, साहस और कर्म। गुस्सा और उतावलापन संभव।','आवेग में ख़रीद या उधार न दें।','लक्ष्य वाले काम में तेज़ प्रगति।','गुस्से में फ़ैसला न करें।','खेल या व्यायाम; वाहन सावधानी से चलाएँ।','ऊर्जा को मेहनत में लगाएँ; रक्तदान कर सकें तो करें।']];
+// [ज़रूरी अंक, अनुपस्थित अंक, नाम, असर, सावधानी]
+const COMBO=[
+[[5,4],9,'बुध-राहु (बंधन योग)','पैसों में रुकावट या विवाद और बेचैनी की संभावना।','हर समझौता और भुगतान लिखकर रखें।'],
+[[6,2],3,'शुक्र-चंद्र','भावुक और कलात्मक स्वभाव; बहस जल्दी हो सकती है।','प्रतिक्रिया से पहले रुकें।'],
+[[1,7],8,'सूर्य-केतु','भाग्य का साथ और अच्छा अंतर्ज्ञान।','मेहनत न छोड़ें।'],
+[[6,7,5],0,'शुक्र-केतु-बुध (भौतिक तल)','आराम, व्यापार और कला में रुचि।','इच्छाओं और बचत में संतुलन रखें।'],
+[[1,9],3,'सूर्य-मंगल (अंगारक योग)','तेज़ ऊर्जा और गुस्सा।','व्यायाम करें और धैर्य रखें।'],
+[[3,1,9],0,'गुरु-सूर्य-मंगल','महत्वाकांक्षा और पक्के फ़ैसले।','दूसरों की राय भी सुनें।'],
+[[3,7,9],0,'गुरु-केतु-मंगल (आध्यात्मिक तल)','सेवा, शोध और अध्यात्म की ओर झुकाव।','अच्छी वाणी बनाए रखें।']];
+const EN=[,
+['Confident, independent and a natural leader. Ego or a quick temper may show.','Income grows through your own effort; avoid spending to show off.','Recognition through responsibility and leading from the front.','Listen instead of pushing your view.','Regular sunlight, exercise and eye check-ups.','Offer water to the Sun in the morning; respect elders.'],
+['Emotional, imaginative and cooperative. Mood may change quickly.','Do not take money decisions out of emotion or worry.','Good for teamwork, art and people-facing work.','Expect less, doubt less and talk openly.','Sleep and drink enough water; if your mind feels heavy, talk to someone.','Meditate; respect your mother and elderly women.'],
+['Knowledgeable, disciplined and a good adviser. May preach too much.','Steady gains through planned saving.','Growth in study, advisory and management work.','Give time to family.','Eat a balanced diet and watch your weight.','Respect teachers; keep learning.'],
+['Original thinker and hard worker; life may bring sudden changes.','Keep savings for sudden expenses; avoid speculation.','Technology and new methods suit you; keep paperwork in order.','Do not react before knowing the full matter.','Keep a fixed routine and stay away from intoxicants.','Keep home and workplace clean; put promises in writing.'],
+['Sharp mind, good talker, business sense. Restlessness is possible.','Keep dealings in writing; no hasty investments.','Chances in business, writing, sales and communication.','Speak gently and keep your word.','Take screen breaks and practise deep breathing.','Plant trees; think before you speak.'],
+['Loves beauty, comfort, art and family.','Set a limit on hobby and luxury spending.','Art, design, service and beauty-related work.','Avoid harsh words and pointless arguments.','Eat less sweet and fried food; keep clean.','Respect your life partner and women.'],
+['Intuitive, a seeker, spiritually inclined. Tends to overthink.','Verify before you trust.','Research, analysis and overseas-linked work.','Do not isolate yourself; share what you feel.','Yoga, walking and timely rest.','Meditate; you may feed dogs.'],
+['Patient, fair and organised. Results may come late.','Plan long term; keep loans limited.','A lasting position through steady work.','Be less dry and give time.','Light exercise for bones and joints.','Help the needy and workers.'],
+['Energetic, brave and action-oriented. Anger and haste are possible.','Do not buy or lend on impulse.','Fast progress in goal-based work.','Do not decide in anger.','Play a sport or exercise; drive carefully.','Put your energy into work; donate blood if you can.']];
+const CEN=[
+['Mercury-Rahu (Bandhan Yoga)','Money may get stuck or disputed; restlessness.','Put every agreement and payment in writing.'],
+['Venus-Moon','Emotional and artistic; arguments may start quickly.','Pause before reacting.'],
+['Sun-Ketu','Support of luck and good intuition.','Do not stop working hard.'],
+['Venus-Ketu-Mercury (Material Plane)','Interest in comfort, business and art.','Balance desires with savings.'],
+['Sun-Mars (Angarak Yoga)','Intense energy and anger.','Exercise and stay patient.'],
+['Jupiter-Sun-Mars','Ambition and firm decisions.','Hear other opinions too.'],
+['Jupiter-Ketu-Mars (Spiritual Plane)','Leaning towards service, research and spirituality.','Keep your speech kind.']];
+const AEN=['Money','Career','Relationships','Health habit','Remedy / Caution'];
+// [दिन, रंग, मंत्र]
+const LUCK=[,['रविवार Sunday','सुनहरा, नारंगी · Gold, Orange','ॐ सूर्याय नमः'],['सोमवार Monday','सफ़ेद, क्रीम · White, Cream','ॐ सोमाय नमः'],['गुरुवार Thursday','पीला · Yellow','ॐ बृहस्पतये नमः'],['शनिवार Saturday','नीला, स्लेटी · Blue, Grey','ॐ राहवे नमः'],['बुधवार Wednesday','हरा · Green','ॐ बुधाय नमः'],['शुक्रवार Friday','सफ़ेद, गुलाबी · White, Pink','ॐ शुक्राय नमः'],['मंगलवार Tuesday','धुआँ, हल्का भूरा · Smoky, Light brown','ॐ केतवे नमः'],['शनिवार Saturday','गहरा नीला, काला · Dark blue, Black','ॐ शनैश्चराय नमः'],['मंगलवार Tuesday','लाल · Red','ॐ भौमाय नमः']];
+const CH={1:'AIJQY',2:'BKR',3:'CGLS',4:'DMT',5:'EHNX',6:'UVW',7:'OZ',8:'FP'};
+const nameNum=t=>[...t.toUpperCase()].reduce((a,c)=>a+(+Object.keys(CH).find(k=>CH[k].includes(c))||0),0);
+const combos=g=>COMBO.filter(x=>x[0].every(n=>g.includes(n))&&!g.includes(x[1]));
+const showCombos=(c,list,title)=>{c.append(el('h3',title));if(!list.length)c.append(el('p','कोई नहीं · None'));for(const x of list){const e=CEN[COMBO.indexOf(x)];c.append(el('p','• '+x[2]+': '+x[3]+' सावधानी: '+x[4]),el('p',e[0]+': '+e[1]+' Caution: '+e[2],'en'))}};
+const AREA=['धन','करियर','रिश्ते','सेहत की आदत','उपाय / सावधानी'];
+// मूलांक + भाग्यांक का मेल (ग्रह-मित्रता पारंपरिक सामान्य तालिका; चाहें तो यहीं बदलें)
+const FR={1:[2,3,9],2:[1,5],3:[1,2,9],4:[5,6,8],5:[1,4,6],6:[4,5,8],7:[1,2,6],8:[4,5,6],9:[1,2,3]},EN_={1:[6,8],2:[4,8],3:[5,6],4:[1,2,9],5:[2,3],6:[1,2,3],7:[],8:[1,2,9],9:[4,5]};
+const relOf=(a,b)=>a===b?'same':(EN_[a].includes(b)||EN_[b].includes(a))?'hard':(FR[a].includes(b)||FR[b].includes(a))?'good':'mid';
+const REL={
+ same:['दोनों अंक एक ही हैं, इसलिए इस अंक के गुण बहुत मज़बूत होते हैं। अच्छाइयाँ भी दोगुनी और कमज़ोरियाँ भी दोगुनी; संतुलन रखना सबसे ज़रूरी है।','Both numbers are the same, so the qualities of this number are very strong. Strengths and weaknesses are both doubled; keeping balance matters most.'],
+ good:['दोनों अंकों के ग्रह आपस में मित्र हैं। आपका स्वभाव और आपका भाग्य एक-दूसरे का साथ देते हैं, इसलिए मेहनत का फल अपेक्षाकृत आसानी से मिलता है।','The planets of both numbers are friendly. Your nature and your fortune support each other, so effort tends to bring results more easily.'],
+ mid:['दोनों अंकों के बीच सामान्य संबंध है: न बहुत मदद, न बड़ी रुकावट। नतीजे आपकी मेहनत और निरंतरता पर ज़्यादा निर्भर करते हैं।','The two numbers have a neutral relation: neither much help nor a big obstacle. Results depend more on your effort and consistency.'],
+ hard:['दोनों अंकों के ग्रहों में आपस में तनाव रहता है। स्वभाव (मूलांक) और भाग्य (भाग्यांक) कभी अलग दिशा में खींच सकते हैं; बड़े फ़ैसले सोचकर लें और उपाय नियमित करें।','The planets of the two numbers are in some tension. Nature (Moolank) and fortune (Bhagyank) can pull in different directions; think before big decisions and follow the remedies regularly.']};
+const mulBhag=(c,m,g)=>{
+  c.append(el('h3','मूलांक '+m+' + भाग्यांक '+g+' का मेल · Moolank '+m+' + Bhagyank '+g+' combination'));
+  c.append(el('p','आपका मूलांक '+m+' ('+PL[m]+') जन्म की तारीख से बनता है और आपका स्वभाव बताता है। आपका भाग्यांक '+g+' ('+PL[g]+') पूरी जन्म तारीख से बनता है और जीवन की दिशा व भाग्य बताता है।'),
+    el('p','Your Moolank '+m+' ('+PL[m]+') comes from your birth day and shows your nature. Your Bhagyank '+g+' ('+PL[g]+') comes from your full date of birth and shows your life direction and fortune.','en'));
+  const r=relOf(m,g);c.append(el('p',REL[r][0]),el('p',REL[r][1],'en'));
+  const sa=m===g;
+  AREA.forEach((a,i)=>{
+    c.append(el('p',a+(sa?': ':' — मूलांक '+m+': ')+INFO[m][i+1]+(sa?'':' / भाग्यांक '+g+': '+INFO[g][i+1])),
+      el('p',AEN[i]+(sa?': ':' — Moolank '+m+': ')+EN[m][i+1]+(sa?'':' / Bhagyank '+g+': '+EN[g][i+1]),'en'))});
+  c.append(el('p','सुझाव: जहाँ दोनों अंकों की सलाह मिलती हो उसे पक्का अपनाएँ; जहाँ अलग हो वहाँ पहले मूलांक की आदतें सुधारें, फिर भाग्यांक का उपाय करें।'),
+    el('p','Tip: follow firmly whatever both numbers agree on; where they differ, first fix the habits of your Moolank, then follow the remedy of your Bhagyank.','en'));
+};
+// शुभ-अशुभ तालिका (पारंपरिक अंक-ज्योतिष की सामान्य मान्यता; चाहें तो यहीं बदलें)
+const SHC=[,
+ {c:[['सुनहरा','Gold'],['नारंगी','Orange'],['लाल','Red'],['पीला','Yellow']],a:[['काला','Black'],['गहरा नीला','Dark blue']],g:['माणिक्य (रूबी)','Ruby'],r:['पूर्व','East'],m:['सोना, तांबा','Gold, Copper']},
+ {c:[['सफ़ेद','White'],['क्रीम','Cream'],['हल्का हरा','Light green'],['चाँदी जैसा','Silver']],a:[['लाल','Red'],['काला','Black']],g:['मोती','Pearl'],r:['उत्तर-पश्चिम','North-West'],m:['चाँदी','Silver']},
+ {c:[['पीला','Yellow'],['सुनहरा','Gold'],['केसरिया','Saffron']],a:[['काला','Black'],['गहरा हरा','Dark green']],g:['पुखराज','Yellow sapphire'],r:['उत्तर-पूर्व','North-East'],m:['सोना','Gold']},
+ {c:[['नीला','Blue'],['स्लेटी','Grey'],['इलेक्ट्रिक नीला','Electric blue']],a:[['लाल','Red'],['सुनहरा','Gold']],g:['गोमेद','Hessonite'],r:['दक्षिण-पश्चिम','South-West'],m:['लोहा, मिश्र धातु','Iron, Mixed metal']},
+ {c:[['हरा','Green'],['हल्का हरा','Light green'],['सफ़ेद','White']],a:[['लाल','Red'],['गहरा काला','Deep black']],g:['पन्ना','Emerald'],r:['उत्तर','North'],m:['काँसा','Bronze']},
+ {c:[['सफ़ेद','White'],['गुलाबी','Pink'],['हल्का नीला','Light blue'],['क्रीम','Cream']],a:[['गहरा लाल','Dark red'],['काला','Black']],g:['हीरा या ओपल','Diamond or Opal'],r:['दक्षिण-पूर्व','South-East'],m:['चाँदी, प्लेटिनम','Silver, Platinum']},
+ {c:[['धुआँ-सा','Smoky'],['हल्का भूरा','Light brown'],['स्लेटी','Grey']],a:[['गहरा काला','Deep black'],['गहरा लाल','Dark red']],g:['लहसुनिया','Cat\'s eye'],r:['दक्षिण-पश्चिम','South-West'],m:['मिश्र धातु','Mixed metal']},
+ {c:[['नीला','Blue'],['काला','Black'],['गहरा स्लेटी','Dark grey']],a:[['लाल','Red'],['सुनहरा','Gold']],g:['नीलम (सोच-समझकर, सलाह से)','Blue sapphire (only with expert advice)'],r:['पश्चिम','West'],m:['लोहा','Iron']},
+ {c:[['लाल','Red'],['मैरून','Maroon'],['मूँगिया','Coral']],a:[['काला','Black'],['गहरा नीला','Dark blue']],g:['लाल मूँगा','Red coral'],r:['दक्षिण','South'],m:['तांबा','Copper']}];
+const nm=l=>l.map(x=>x[0]).join(', '),ne=l=>l.map(x=>x[1]).join(', ');
+const shubh=(c,m,g)=>{
+  c.append(el('h3','शुभ-अशुभ: रंग, दिन, अंक, रत्न · Lucky and unlucky: colours, days, numbers, gem'));
+  const row=(n,lh,le,vh,ve)=>c.append(el('p',lh+': '+vh),el('p',le+': '+ve,'en'));
+  for(const n of new Set([m,g])){const s=SHC[n],good=[n,...FR[n]].sort((a,b)=>a-b).join(', '),bad=EN_[n].join(', ')||'—';
+    c.append(el('p','अंक '+n+' — '+PL[n]+':'),el('p','Number '+n+' — '+PL[n]+':','en'));
+    row(n,'🟢 शुभ रंग','🟢 Lucky colours',nm(s.c),ne(s.c));
+    row(n,'🔴 इन रंगों से बचें','🔴 Colours to avoid',nm(s.a),ne(s.a));
+    row(n,'शुभ दिन','Lucky day',LUCK[n][0],LUCK[n][0]);
+    row(n,'🟢 शुभ अंक','🟢 Lucky numbers',good,good);
+    row(n,'🔴 सावधानी वाले अंक','🔴 Numbers needing care',bad,bad);
+    row(n,'रत्न','Gem',s.g[0],s.g[1]);
+    row(n,'शुभ दिशा','Lucky direction',s.r[0],s.r[1]);
+    row(n,'धातु','Metal',s.m[0],s.m[1]);
+    row(n,'मंत्र','Mantra',LUCK[n][2],LUCK[n][2])}
+  if(m!==g){const ce=SHC[m].c.filter(x=>SHC[g].c.some(y=>y[1]===x[1]));
+    if(ce.length)c.append(el('p','🟢 दोनों अंकों के लिए साझा शुभ रंग: '+nm(ce)),el('p','🟢 Colours lucky for both numbers: '+ne(ce),'en'));
+    else c.append(el('p','दोनों के रंग अलग हैं: रोज़ मूलांक का रंग और ख़ास मौकों या पूजा में भाग्यांक का रंग इस्तेमाल करें।'),el('p','The colours differ: use your Moolank colour daily, and your Bhagyank colour on special occasions or during prayer.','en'))}
+  c.append(el('p','ध्यान दें: रत्न या धातु पहनने से पहले किसी जानकार ज्योतिषी से सलाह ज़रूर लें। यह पारंपरिक मान्यता है, कोई गारंटी नहीं।'),el('p','Note: please consult a knowledgeable astrologer before wearing any gem or metal. This is traditional belief, not a guarantee.','en'))
+};
+const detail=(c,n)=>{c.append(el('h3',n+' — '+PL[n]),el('p',INFO[n][0]),el('p',EN[n][0],'en'));AREA.forEach((a,i)=>c.append(el('p',a+': '+INFO[n][i+1]),el('p',AEN[i]+': '+EN[n][i+1],'en')))};
+const el0=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+// ===== जन्म कुंडली (वैदिक, लाहिरी अयनांश, राशि-आधारित भाव) =====
+const RASHI=[['मेष','Aries'],['वृषभ','Taurus'],['मिथुन','Gemini'],['कर्क','Cancer'],['सिंह','Leo'],['कन्या','Virgo'],['तुला','Libra'],['वृश्चिक','Scorpio'],['धनु','Sagittarius'],['मकर','Capricorn'],['कुंभ','Aquarius'],['मीन','Pisces']];
+const NAKS=[['अश्विनी','Ashwini'],['भरणी','Bharani'],['कृत्तिका','Krittika'],['रोहिणी','Rohini'],['मृगशिरा','Mrigashira'],['आर्द्रा','Ardra'],['पुनर्वसु','Punarvasu'],['पुष्य','Pushya'],['आश्लेषा','Ashlesha'],['मघा','Magha'],['पूर्वा फाल्गुनी','Purva Phalguni'],['उत्तरा फाल्गुनी','Uttara Phalguni'],['हस्त','Hasta'],['चित्रा','Chitra'],['स्वाति','Swati'],['विशाखा','Vishakha'],['अनुराधा','Anuradha'],['ज्येष्ठा','Jyeshtha'],['मूल','Mula'],['पूर्वाषाढ़ा','Purva Ashadha'],['उत्तराषाढ़ा','Uttara Ashadha'],['श्रवण','Shravana'],['धनिष्ठा','Dhanishta'],['शतभिषा','Shatabhisha'],['पूर्वा भाद्रपद','Purva Bhadrapada'],['उत्तरा भाद्रपद','Uttara Bhadrapada'],['रेवती','Revati']];
+const GR=[['सूर्य','Sun','सू','Su'],['चंद्र','Moon','चं','Mo'],['मंगल','Mars','मं','Ma'],['बुध','Mercury','बु','Me'],['गुरु','Jupiter','गु','Ju'],['शुक्र','Venus','शु','Ve'],['शनि','Saturn','श','Sa'],['राहु','Rahu','रा','Ra'],['केतु','Ketu','के','Ke']];
+const DASHA=[[8,7],[5,20],[0,6],[1,10],[2,7],[7,18],[4,16],[6,19],[3,17]]; // [ग्रह index, वर्ष] — केतु, शुक्र, सूर्य, चंद्र, मंगल, राहु, गुरु, शनि, बुध
+const LAGNA_TXT=['साहसी, ऊर्जावान और पहल करने वाला स्वभाव।|Bold, energetic and a natural initiator.','स्थिर, व्यावहारिक और सुख-सुविधा पसंद स्वभाव।|Steady, practical and fond of comfort.','जिज्ञासु, बातचीत में कुशल और बहुमुखी स्वभाव।|Curious, communicative and versatile.','भावुक, देखभाल करने वाला और परिवार से जुड़ा स्वभाव।|Emotional, caring and family-oriented.','आत्मविश्वासी, उदार और नेतृत्व करने वाला स्वभाव।|Confident, generous and a natural leader.','विश्लेषण करने वाला, व्यवस्थित और सेवा-भाव वाला स्वभाव।|Analytical, orderly and service-minded.','संतुलित, न्यायप्रिय और कला से प्रेम करने वाला स्वभाव।|Balanced, fair-minded and artistic.','गहरा, दृढ़ और रहस्यमय स्वभाव।|Intense, determined and private.','आशावादी, ज्ञान-प्रेमी और स्वतंत्र स्वभाव।|Optimistic, wisdom-loving and independent.','अनुशासित, मेहनती और लक्ष्य पर टिका स्वभाव।|Disciplined, hardworking and goal-driven.','स्वतंत्र सोच वाला, मानवीय और अलग दृष्टि वाला स्वभाव।|Independent, humanitarian and original in thinking.','संवेदनशील, कल्पनाशील और आध्यात्मिक स्वभाव।|Sensitive, imaginative and spiritual.'];
+const CITIES=[['Jodhpur (जोधपुर)',26.2389,73.0243],['Jaipur (जयपुर)',26.9124,75.7873],['Udaipur (उदयपुर)',24.5854,73.7125],['Bikaner (बीकानेर)',28.0229,73.3119],['Ajmer (अजमेर)',26.4499,74.6399],['Kota (कोटा)',25.2138,75.8648],['Barmer (बाड़मेर)',25.7463,71.3935],['Jaisalmer (जैसलमेर)',26.9157,70.9083],['Pali (पाली)',25.7711,73.3234],['Nagaur (नागौर)',27.2020,73.7339],['Delhi (दिल्ली)',28.6139,77.2090],['Mumbai (मुंबई)',19.0760,72.8777],['Kolkata (कोलकाता)',22.5726,88.3639],['Chennai (चेन्नई)',13.0827,80.2707],['Bengaluru (बेंगलुरु)',12.9716,77.5946],['Hyderabad (हैदराबाद)',17.3850,78.4867],['Ahmedabad (अहमदाबाद)',23.0225,72.5714],['Surat (सूरत)',21.1702,72.8311],['Pune (पुणे)',18.5204,73.8567],['Lucknow (लखनऊ)',26.8467,80.9462],['Kanpur (कानपुर)',26.4499,80.3319],['Varanasi (वाराणसी)',25.3176,82.9739],['Patna (पटना)',25.5941,85.1376],['Bhopal (भोपाल)',23.2599,77.4126],['Indore (इंदौर)',22.7196,75.8577],['Nagpur (नागपुर)',21.1458,79.0882],['Chandigarh (चंडीगढ़)',30.7333,76.7794],['Amritsar (अमृतसर)',31.6340,74.8723],['Dehradun (देहरादून)',30.3165,78.0322],['Ranchi (रांची)',23.3441,85.3096],['Raipur (रायपुर)',21.2514,81.6296],['Guwahati (गुवाहाटी)',26.1445,91.7362],['Bhubaneswar (भुवनेश्वर)',20.2961,85.8245],['Thiruvananthapuram (तिरुवनंतपुरम)',8.5241,76.9366],['Kochi (कोच्चि)',9.9312,76.2673],['Visakhapatnam (विशाखापत्तनम)',17.6868,83.2185],['Agra (आगरा)',27.1767,78.0081],['Gurugram (गुरुग्राम)',28.4595,77.0266],['Noida (नोएडा)',28.5355,77.3910],['Sri Ganganagar (श्रीगंगानगर)',29.9038,73.8772]];
+function kundli(y,mo,d,hh,mi,lat,lon,tz){
+  const utc=new Date(Date.UTC(y,mo-1,d,hh,mi)-tz*3600000),t=Astronomy.MakeTime(utc),T=(utc.getTime()/86400000+2440587.5-2451545)/36525,ay=23.8531+1.397*T,n360=v=>((v%360)+360)%360;
+  const trop=b=>n360(Astronomy.Ecliptic(Astronomy.GeoVector(b,t,true)).elon),om=n360(125.04452-1934.136261*T);
+  const tr=[trop('Sun'),trop('Moon'),trop('Mars'),trop('Mercury'),trop('Jupiter'),trop('Venus'),trop('Saturn'),om,n360(om+180)];
+  const R=Math.PI/180,ramc=(Astronomy.SiderealTime(t)*15+lon)*R,eps=(23.4392911-0.0130042*T)*R;
+  const asc=n360(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(lat*R)*Math.sin(eps)))/R);
+  const lg=Math.floor(n360(asc-ay)/30);
+  const pl=tr.map((v,i)=>{const s=n360(v-ay),sign=Math.floor(s/30),nk=Math.floor(s/(360/27));return{i,lon:s,sign,deg:s-sign*30,nk,pada:Math.floor((s%(360/27))/(360/108))+1,house:(sign-lg+12)%12+1}});
+  const mo_=pl[1],li=mo_.nk%9,frac=(mo_.lon%(360/27))/(360/27),bal=DASHA[li][1]*(1-frac);
+  let ds=[],st=new Date(utc.getTime()),first=true;
+  for(let k=0;k<9;k++){const j=(li+k)%9,yrs=first?bal:DASHA[j][1],en=new Date(st.getTime()+yrs*365.25*864e5);ds.push({j,s:st.getTime()-(first?(DASHA[j][1]-bal)*365.25*864e5:0),g:DASHA[j][0],from:st.getUTCFullYear(),to:en.getUTCFullYear(),bal:first?bal:null});st=en;first=false}
+  return{lg,asc:n360(asc-ay),pl,ds,ay}
+}
+
+$('city').onchange=()=>{const c=CITIES[$('city').value];if(c){$('lat').value=c[1];$('lon').value=c[2]}};
+const tzOff=(zone,y,m,d,hh,mi)=>{const f=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}),u=Date.UTC(y,m-1,d,hh,mi),off=t=>{const p=Object.fromEntries(f.formatToParts(new Date(t)).map(o=>[o.type,+o.value]));return(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-t)/36e5};let o=off(u);o=off(u-o*36e5);return o};
+$('pfind').onclick=async()=>{const q=$('place').value.trim(),f=$('found');if(!q)return;f.hidden=false;f.innerHTML='<option value="">खोज रहे हैं… · Searching…</option>';
+  try{const u=l=>'https://geocoding-api.open-meteo.com/v1/search?count=6&format=json&name='+encodeURIComponent(q)+'&language='+l,
+    [en,hi]=await Promise.all([fetch(u('en')).then(r=>r.json()),fetch(u('hi')).then(r=>r.json())]),H={};(hi.results||[]).forEach(r=>H[r.id]=r.name);
+    const R=en.results||[];if(!R.length){f.innerHTML='<option value="">नहीं मिला · Not found</option>';return}
+    window.FOUND=R.map(r=>({pe:[r.name,r.admin1,r.country].filter(Boolean).join(', '),ph:H[r.id]||'',lat:r.latitude,lon:r.longitude,tz:r.timezone}));
+    f.innerHTML=window.FOUND.map((r,i)=>'<option value="'+i+'">'+r.pe+'</option>').join('');f.value='0';f.onchange()}
+  catch(e){f.innerHTML='<option value="">खोज नहीं हो सकी · Search failed: use the list or enter lat/lon</option>'}};
+$('found').onchange=()=>{const r=(window.FOUND||[])[$('found').value];if(r){$('lat').value=r.lat;$('lon').value=r.lon;window.PTZ=r.tz;window.PNAME=r;$('city').value=''}};
+$('city').addEventListener('change',()=>{window.PTZ=null;window.PNAME=null;if($('city').value!==''){$('place').value='';$('found').hidden=true}});
+const kdOn=()=>{$('kd').value='1'};$('tm').addEventListener('input',kdOn);$('city').addEventListener('change',kdOn);$('place').addEventListener('input',kdOn);
+$('place').addEventListener('input',()=>{window.PTZ=null;window.PNAME=null;$('city').value='';$('lat').value='';$('lon').value='';$('found').hidden=true});
+$('place').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pfind').click()}});
+async function fillPlace(){
+  const q=$('place').value.trim();if(!q||($('lat').value&&$('lon').value))return;
+  const i=CITIES.findIndex(c=>{const n=c[0].toLowerCase(),x=q.toLowerCase();return n===x||n.split(' (')[0]===x||n.includes('('+x+')')});
+  if(i>=0){$('city').value=String(i);$('lat').value=CITIES[i][1];$('lon').value=CITIES[i][2];window.PTZ=null;window.PNAME=null}else await $('pfind').onclick()}
+['lat','lon'].forEach(i=>$(i).addEventListener('input',()=>{window.PTZ=null;window.PNAME=null}));
+const dg=p=>{let m=Math.round((p.deg%1)*60),d=Math.floor(p.deg);if(m===60){m=0;d++}return d+'°'+String(m).padStart(2,'0')+'′'};
+function drawChart(x,S,k,L){
+  const P=30,Z=S-2*P,X=a=>P+a*Z;
+  x.fillStyle='#fffdf8';x.fillRect(0,0,S,S);x.strokeStyle='#c9a227';x.lineWidth=5;x.strokeRect(P,P,Z,Z);x.lineWidth=3;
+  const ln=(a,b,c,d)=>{x.beginPath();x.moveTo(X(a),X(b));x.lineTo(X(c),X(d));x.stroke()};
+  ln(0,0,1,1);ln(1,0,0,1);ln(.5,0,1,.5);ln(1,.5,.5,1);ln(.5,1,0,.5);ln(0,.5,.5,0);
+  const SP=[,[.5,.40],[.25,.19],[.19,.25],[.40,.5],[.19,.75],[.25,.81],[.5,.60],[.75,.81],[.81,.75],[.60,.5],[.81,.25],[.75,.19]],
+    PC=[,[.5,.19],[.25,.085],[.085,.25],[.19,.5],[.085,.75],[.25,.915],[.5,.81],[.75,.915],[.915,.75],[.81,.5],[.915,.25],[.75,.085]],side=h=>h===3||h===5||h===9||h===11;
+  x.textAlign='center';x.textBaseline='middle';
+  for(let h=1;h<=12;h++){const sign=(k.lg+h-1)%12,ps=k.pl.filter(p=>p.house===h).map(p=>GR[p.i][L==='hi'?2:3]);
+    x.font='bold 24px sans-serif';x.fillStyle='#8a6a10';x.fillText(String(sign+1),X(SP[h][0]),X(SP[h][1]));
+    const rows=[];if(!side(h)&&ps.length>2){for(let i=0;i<ps.length;i+=2)rows.push(ps.slice(i,i+2).join(' '))}else ps.forEach(q=>rows.push(q));
+    x.font='bold 28px sans-serif';x.fillStyle='#0b2234';rows.forEach((r,i)=>x.fillText(r,X(PC[h][0]),X(PC[h][1])+(i-(rows.length-1)/2)*32))}
+  x.textAlign='left'}
+function astroExtra(c,k){
+  const two=(h,e)=>c.append(el('p',h),el('p',e,'en')),Y=365.25*864e5,now=Date.now();
+  const md=k.ds.find(q=>now>=q.s&&now<q.s+DASHA[q.j][1]*Y);
+  if(md){c.append(el('h3','अंतर्दशा · Antardasha'));let t=md.s;
+    for(let n=0;n<9;n++){const a=DASHA[(md.j+n)%9],e=t+DASHA[md.j][1]*a[1]/120*Y,f=v=>new Date(v).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+      if(e>now){const on=t<=now?' ◀':'';two(GR[md.g][0]+'–'+GR[a[0]][0]+': '+f(t)+' – '+f(e)+on,GR[md.g][1]+'–'+GR[a[0]][1]+': '+f(t)+' – '+f(e)+on)}t=e}}
+  const mars=k.pl[2],moon=k.pl[1],H=[1,4,7,8,12],a=H.includes(mars.house),b=H.includes((mars.sign-moon.sign+12)%12+1);
+  c.append(el('h3','मांगलिक जाँच · Manglik check'));
+  two('लग्न से: '+(a?'मंगल दोष है':'नहीं')+' — चंद्र से: '+(b?'मंगल दोष है':'नहीं')+' (दोष भंग के नियम नहीं जाँचे गए)','From Lagna: '+(a?'Manglik':'No')+' — From Moon: '+(b?'Manglik':'No')+' (cancellation rules not checked)');
+  const d=new Date(),T=(d.getTime()/86400000+2440587.5-2451545)/36525,sat=Astronomy.Ecliptic(Astronomy.GeoVector('Saturn',Astronomy.MakeTime(d),true)).elon,sg=Math.floor((((sat-23.8531-1.397*T)%360+360)%360)/30),x=(sg-moon.sign+12)%12,ph={11:['पहला चरण','first phase'],0:['दूसरा चरण','second phase'],1:['तीसरा चरण','third phase']}[x];
+  c.append(el('h3','साढ़े साती · Sade Sati (आज · today)'));
+  if(ph)two('साढ़े साती चल रही है — '+ph[0],'Sade Sati is running — '+ph[1]);
+  else if(x===3||x===7)two('शनि की ढैय्या चल रही है','Shani Dhaiya is running');
+  else two('अभी साढ़े साती या ढैय्या नहीं है','No Sade Sati or Dhaiya now');
+  const nv=v=>Math.floor(v*9/30)%12,lg=nv(k.asc),cv=document.createElement('canvas');cv.width=cv.height=900;cv.className='kc';
+  drawChart(cv.getContext('2d'),900,{lg,pl:k.pl.map(p=>({i:p.i,house:(nv(p.lon)-lg+12)%12+1}))},LG);
+  c.append(el('h3','नवांश कुंडली · Navamsa (D9)'),cv);
+  const P=k.pl,head=h=>c.append(el('h3',h)),norm=v=>((v%360)+360)%360;
+  head('ग्रह योग · Yogas');let found=0;const y=(ok,h,e)=>{if(ok){found++;two(h,e)}};
+  y([0,3,6,9].includes((P[4].sign-P[1].sign+12)%12),'गजकेसरी योग: गुरु चंद्र से केंद्र में','Gajakesari Yoga: Jupiter in a kendra from the Moon');
+  y(P[0].sign===P[3].sign,'बुधादित्य योग: सूर्य और बुध एक राशि में','Budhaditya Yoga: Sun and Mercury in one sign');
+  y(P[1].sign===P[2].sign,'चंद्र-मंगल योग: चंद्र और मंगल एक राशि में','Chandra-Mangal Yoga: Moon and Mars in one sign');
+  const side=P.slice(0,7).map(q=>norm(q.lon-P[7].lon)<180);
+  y(side.every(v=>v===side[0]),'कालसर्प योग: सभी ग्रह राहु-केतु के एक ओर','Kaal Sarp Yoga: all planets on one side of the Rahu-Ketu axis');
+  if(!found)two('इन चार योगों में से कोई नहीं बना','None of these four yogas is formed');
+  head('आज का गोचर · Transits today');const tm=Astronomy.MakeTime(d);
+  for(const [b,i] of [['Jupiter',4],['Saturn',6]]){const g=Math.floor(norm(Astronomy.Ecliptic(Astronomy.GeoVector(b,tm,true)).elon-23.8531-1.397*T)/30),h=(g-moon.sign+12)%12+1;
+    two(GR[i][0]+': '+RASHI[g][0]+' राशि — चंद्र से भाव '+h,GR[i][1]+': '+RASHI[g][1]+' — house '+h+' from the Moon')}
+  const lord=[2,5,3,1,0,3,5,2,4,6,6,4][k.lg],gem=[['माणिक','Ruby'],['मोती','Pearl'],['मूंगा','Red Coral'],['पन्ना','Emerald'],['पुखराज','Yellow Sapphire'],['हीरा','Diamond'],['नीलम','Blue Sapphire']][lord];
+  head('लग्नेश रत्न · Lagna lord gemstone');
+  two('लग्न स्वामी '+GR[lord][0]+' — पारंपरिक रत्न: '+gem[0]+' (पहनने से पहले ज्योतिषी से पूरी कुंडली दिखाएँ)','Lagna lord '+GR[lord][1]+' — traditional gemstone: '+gem[1]+' (have the full chart checked before wearing)');
+}
+function kundliCard(k){
+  const c=card('जन्म कुंडली · Janam Kundli');c.dataset.sep=1;const L=LG,cv=document.createElement('canvas');cv.width=cv.height=900;cv.className='kc';drawChart(cv.getContext('2d'),900,k,L);c.append(cv);
+  const mo=k.pl[1],R=i=>RASHI[i],N=i=>NAKS[i],lt=LAGNA_TXT[k.lg].split('|');
+  c.append(el('p','जन्म समय: '+k.tm+(k.ph?' — स्थान: '+k.ph:'')),el('p','Birth time: '+k.tm+(k.pe?' — Place: '+k.pe:''),'en'),
+    el('p','लग्न: '+R(k.lg)[0]+' — चंद्र राशि: '+R(mo.sign)[0]+' — नक्षत्र: '+N(mo.nk)[0]+' (पद '+mo.pada+')'),
+    el('p','Lagna (Ascendant): '+R(k.lg)[1]+' — Moon sign: '+R(mo.sign)[1]+' — Nakshatra: '+N(mo.nk)[1]+' (pada '+mo.pada+')','en'),
+    el('p',lt[0]),el('p',lt[1],'en'));
+  c.append(el('h3','ग्रह स्थिति · Planetary positions'));
+  for(const p of k.pl)c.append(el('p',GR[p.i][0]+' — '+R(p.sign)[0]+' '+dg(p)+' — '+N(p.nk)[0]+' (पद '+p.pada+') — भाव '+p.house),el('p',GR[p.i][1]+' — '+R(p.sign)[1]+' '+dg(p)+' — '+N(p.nk)[1]+' (pada '+p.pada+') — House '+p.house,'en'));
+  c.append(el('h3','विंशोत्तरी महादशा · Vimshottari Mahadasha'));
+  for(const q of k.ds)c.append(el('p',GR[q.g][0]+' महादशा: '+q.from+' – '+q.to+(q.bal!=null?' (जन्म के समय शेष '+q.bal.toFixed(1)+' वर्ष)':'')),el('p',GR[q.g][1]+' Mahadasha: '+q.from+' – '+q.to+(q.bal!=null?' (balance at birth '+q.bal.toFixed(1)+' years)':''),'en'));
+  astroExtra(c,k);
+  c.append(el('p','ध्यान दें: सही जन्म समय और स्थान ज़रूरी है। गणना लाहिरी अयनांश और राशि-आधारित भावों पर है; यह सामान्य मार्गदर्शन है, पूरे फल के लिए किसी जानकार ज्योतिषी से मिलें।'),el('p','Note: an accurate birth time and place are essential. Calculated with the Lahiri ayanamsa and sign-based houses; this is general guidance, so please consult a knowledgeable astrologer for a full reading.','en'));
+}
+
+let LG=null;
+const DV=/[\u0900-\u097F]/,LT=/[A-Za-z]/,DICT=[];
+[...PL.slice(1),'मूलांक Moolank','भाग्यांक Bhagyank','अनुपस्थित Missing','दोहराए Repeated','महादशा Mahadasha','अंतर्दशा Antardasha','नामांक Name number (Chaldean)','अनुकूल Favourable','सावधानी Caution','मिश्रित Mixed','वर्ष Years',...LUCK.slice(1).map(a=>a[0])].forEach(s=>{const i=s.search(/[A-Za-z]/);DICT.push([s,s.slice(0,i).trim(),s.slice(i)])});
+DICT.sort((a,b)=>b[0].length-a[0].length);
+function conv(t,tag,cls){
+  if(cls==='en'&&LG==='hi'&&tag!=='h2')return null;
+  if(tag!=='h2'&&LG==='en'&&DV.test(t)&&!LT.test(t)&&cls!=='n')return null;
+  for(const[s,h,e]of DICT)t=t.split(s).join(LG==='hi'?h:e);
+  if(cls==='n')return t;
+  const segs=t.split(/\s+·\s+|\s+\|\s+/),hasD=segs.some(s=>DV.test(s));
+  let out;
+  if(LG==='en'){out=segs.filter(s=>!DV.test(s)||s.includes('ॐ'));if(!out.length)return tag==='h2'?t:null}
+  else{out=hasD?segs.filter(s=>DV.test(s)?!/^[A-Za-z]/.test(s):!LT.test(s)):segs}
+  let r=out.join(' · ');const em=t.match(/^[🟢🔴🟡]/u);if(em&&!r.startsWith(em[0]))r=em[0]+' '+r;
+  return r}
+const el=(t,text,cls)=>{if(LG&&text!=null&&(t==='p'||t==='h2'||t==='h3')){const r=conv(text,t,cls);if(r==null||r==='')return document.createDocumentFragment();text=r}return el0(t,text,cls)};
+const card=title=>{const c=el('div',null,'c');c.dataset.l=LG;c.append(el('h2',title));$('out').append(c);return c};
+function gridEl(nums){const g=el('div',null,'g');for(const n of[3,1,9,6,7,5,2,8,4]){const k=nums.filter(x=>x===n).length;g.append(el('div',String(n).repeat(k||1),k?'':'x'))};return g}
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+for(let i=1;i<=9;i++){const t=el('textarea');t.id='n'+i;t.rows=3;t.value=store.get('note'+i);t.oninput=()=>store.set('note'+i,t.value);$('notes').append(el('label',i+' — '+PL[i]),t)}
+$('brand').value=store.get('brand')||'Viraat Numerology';if(!store.get('phone'))store.set('phone','8373931251');for(const k of['by','phone']){$(k).value=store.get(k);$(k).oninput=e=>store.set(k,e.target.value)}
+$('brand').oninput=e=>store.set('brand',e.target.value);
+$('start').value=new Date().getFullYear()+1;
+const note=(c,n)=>{const v=$('n'+n).value.trim();if(v)c.append(el('p',n+' — '+PL[n]+': '+v,'n'))};
+$('f').onsubmit=async e=>{
+  e.preventDefault();if($('kd').value==='1')await fillPlace();$('out').textContent='';$('msg').textContent='';$('dl').textContent='';
+  const d=+$('dd').value,m=+$('mm').value,y=+$('yy').value,start=+$('start').value,count=Math.min(20,+$('count').value);
+  const t=new Date(Date.UTC(y,m-1,d));
+  if(y<1900||y>new Date().getFullYear()||t.getUTCMonth()!==m-1||t.getUTCDate()!==d){$('msg').textContent='जन्म तारीख सही नहीं है · Invalid date of birth (e.g. 25 / 7 / 1961)';$('pdf').hidden=true;$('msg').scrollIntoView();return}
+  if(start<y){$('msg').textContent='पहला साल जन्म साल से पहले नहीं हो सकता। · Start year cannot be before birth year.';$('pdf').hidden=true;return}
+  const KD=$('kd').value==='1',LO=$('lo').value==='1';let K=null;window.LOSHU=LO;window.KUND=null;
+  const cc=$('city').value!==''?CITIES[$('city').value][0]:'',PN=window.PNAME,typed=$('place').value.trim();
+  const PE=PN?PN.pe:cc?cc.split(' (')[0]:typed,PH=PN?(PN.ph||PN.pe):cc?((cc.match(/\((.*)\)/)||[])[1]||cc):typed;
+  if(KD){const[hh,mi]=($('tm').value||'').split(':').map(Number),la=parseFloat($('lat').value),lo=parseFloat($('lon').value),tzv=parseFloat($('tz').value);
+    if(!$('tm').value||isNaN(la)||isNaN(lo)||isNaN(tzv)||Math.abs(la)>66||Math.abs(lo)>180){$('msg').textContent='कुंडली नहीं जुड़ी: जन्म समय और जन्म स्थान भरकर दोबारा बनाएँ। · Kundli not added: enter birth time and place, then make the report again.';alert($('msg').textContent)}else{
+    let tz2=tzv;if(window.PTZ){try{tz2=tzOff(window.PTZ,y,m,d,hh,mi);$('tz').value=tz2}catch(e){}}
+    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=(hh%12||12)+':'+String(mi).padStart(2,'0')+(hh<12?' AM':' PM');K.pe=PE;K.ph=PH;window.KUND=K}}
+  const build=L_=>{LG=L_;
+  const b=calc(y,m,d,start),c=card($('name').value);if(LG==='hi')c.dataset.new=1;
+  c.append(el('p',$('gender').value+' · '+d+'/'+m+'/'+y),el('p','मूलांक Moolank: '+b.mool+' — '+PL[b.mool]),el('p','भाग्यांक Bhagyank: '+b.bhag+' — '+PL[b.bhag]));
+  if(PE){const h=el0('p','जन्म स्थान: '+PH),g=el0('p','Birth place: '+PE,'en');if(L_==='en')c.append(g);else if(L_==='hi')c.append(h);else c.append(h,g)}
+  const all=[1,2,3,4,5,6,7,8,9],miss=all.filter(n=>!b.grid.includes(n)),rep=all.filter(n=>b.grid.filter(x=>x===n).length>1);
+  const nn=nameNum($('name').value);
+  if(nn)c.append(el('p','नामांक Name number (Chaldean): '+nn+' → '+root(nn)+' — '+PL[root(nn)]),el('p',INFO[root(nn)][0]),el('p',EN[root(nn)][0],'en'));
+  const cm=$('cm').value.replace(/\D/g,'').slice(-10);
+  if(cm.length===10){const t=root(sum(cm));c.append(el('h3','मोबाइल नंबर अंक · Mobile number: '+t+' — '+PL[t]),el('p',INFO[t][0]),el('p',EN[t][0],'en'))}
+  c.append(el('h3','शुभ दिन, रंग और मंत्र · Lucky day, colour and mantra'));
+  for(const n of new Set([b.mool,b.bhag]))c.append(el('p',n+' — '+PL[n]+': '+LUCK[n].join(' | ')));
+  if(K)kundliCard(K);
+  const sm=card('सालों का सार · Year summary');
+  for(let yr=start;yr<start+count;yr++){const r=calc(y,m,d,yr),a=r.antar,all=[...r.grid,r.maha,a];
+    const v=!r.grid.includes(a)&&a!==r.maha?'🟢 अनुकूल Favourable':all.filter(n=>n===a).length>2?'🔴 सावधानी Caution':'🟡 मिश्रित Mixed';
+    sm.append(el('p',yr+'  ·  महादशा Mahadasha '+r.maha+'  ·  अंतर्दशा Antardasha '+a+'  ·  '+v))}
+  if(LO)c.append(gridEl(b.grid),el('p','आपकी जन्म कुंडली में ये अंक नहीं हैं: '+(miss.join(', ')||'—')+' · These numbers are not in your birth chart: '+(miss.join(', ')||'—')),el('p','दोहराए Repeated: '+(rep.join(', ')||'—')));
+  for(const n of new Set([b.mool,b.bhag])){detail(c,n);note(c,n)}
+  mulBhag(c,b.mool,b.bhag);shubh(c,b.mool,b.bhag);
+  if(LO)showCombos(c,combos(b.grid),'जन्म कुंडली के योग · Birth grid combinations');
+  if(LO&&miss.length){c.append(el('h3','अनुपस्थित अंक · Missing numbers: qualities to work on'));for(const n of miss)c.append(el('p','• '+n+': '+INFO[n][0]+' '+INFO[n][5]),el('p','• '+n+': '+EN[n][0]+' '+EN[n][5],'en'))}
+  for(let yr=start;yr<start+count;yr++){
+    const r=calc(y,m,d,yr),k=card(String(yr));
+    k.append(el('p','महादशा Mahadasha: '+r.maha+' — '+PL[r.maha]+' ('+r.from+'–'+r.to+')'),el('p','अंतर्दशा Antardasha: '+r.antar+' — '+PL[r.antar]),LO?gridEl([...r.grid,r.maha,r.antar]):document.createDocumentFragment());if(LO){const have=[...r.grid,r.maha,r.antar],ms=[1,2,3,4,5,6,7,8,9].filter(n=>!have.includes(n));k.append(el('p','इस साल आपकी कुंडली में ये अंक नहीं हैं: '+(ms.join(', ')||'—')+' · These numbers are not in your chart this year: '+(ms.join(', ')||'—')))}
+    const count_=(g,n)=>g.filter(x=>x===n).length,a=r.antar;
+    const verdict=!r.grid.includes(a)&&a!==r.maha?'🟢 अनुकूल: अंक '+a+' इस साल नया जुड़ता है। · Favourable: number '+a+' is newly added this year.':count_([...r.grid,r.maha,a],a)>2?'🔴 सावधानी: अंक '+a+' दोहराया जाता है, इसलिए फ़ैसले सोचकर लें। · Caution: number '+a+' repeats, so decide carefully.':'🟡 मिश्रित साल। · Mixed year.';
+    k.append(el('p',verdict));
+    detail(k,a);
+    k.append(el('p','महादशा का प्रभाव: '+INFO[r.maha][0]),el('p','Mahadasha effect: '+EN[r.maha][0],'en'));
+    const all_=[...r.grid,r.maha,a],now=combos(all_),base=combos(r.grid);
+    showCombos(k,now,'इस साल सक्रिय योग · Active this year');
+    const off=base.filter(x=>!now.includes(x));
+    if(off.length)k.append(el('p','इस साल रुके हुए योग · Paused this year: '+off.map(x=>LG==='en'?CEN[COMBO.indexOf(x)][0]:x[2]).join(', ')));
+    for(const n of new Set([r.maha,a]))note(k,n);
+  }
+  extra(d,m,y,start,count);
+  card('ध्यान दें · Please note').append(el('p','हर साल की गणना उस साल के जन्मदिन से अगले जन्मदिन तक है। अंक ज्योतिष का कोई वैज्ञानिक प्रमाण नहीं है; पैसे या सेहत के फ़ैसले सिर्फ़ इस पर न लें।'),el('p','Each year runs from that year\'s birthday to the next. Numerology has no scientific proof; do not base money or health decisions on it alone.','en'));
+  };const top=card($('brand').value||'Viraat Numerology');top.dataset.skip=1;top.append(el('p','अंक ज्योतिष प्रीमियम रिपोर्ट · Premium Numerology Report'));
+  build('en');build('hi');LG=null;
+  const fin=card('धन्यवाद · Thank You');fin.dataset.skip=1;fin.append(el('p',$('brand').value||'Viraat Numerology'));if($('by').value)fin.append(el('p','Prepared by: '+$('by').value));if($('phone').value)fin.append(el('p','📞 '+$('phone').value));
+  $('pdf').hidden=false;$('out').scrollIntoView();
+};
+
+// ===== अतिरिक्त भाग: पूरी जानकारी, नंबर, जोड़ी मिलान, महीने =====
+const MON=[['जनवरी','January'],['फ़रवरी','February'],['मार्च','March'],['अप्रैल','April'],['मई','May'],['जून','June'],['जुलाई','July'],['अगस्त','August'],['सितंबर','September'],['अक्टूबर','October'],['नवंबर','November'],['दिसंबर','December']];
+const PM=[,['नई शुरुआत और पहल का महीना।','New beginnings and initiative.'],['धैर्य और सहयोग रखें; साझेदारी पर ध्यान दें।','Be patient and cooperative; focus on partnerships.'],['सीखने, बोलने और रचनात्मक काम का महीना।','Learning, communication and creative work.'],['मेहनत और व्यवस्था का महीना; जल्दबाज़ी न करें।','Hard work and order; do not rush.'],['बदलाव और यात्रा के मौके; सोचकर चुनें।','Chances for change and travel; choose with care.'],['परिवार और ज़िम्मेदारी पर ध्यान दें।','Focus on family and responsibility.'],['सोच-विचार और पढ़ाई का महीना; बड़े जोखिम टालें।','Reflection and study; avoid big risks.'],['काम, पैसे और लक्ष्य पर ज़ोर; हिसाब साफ़ रखें।','Work, money and goals; keep accounts clear.'],['अधूरे काम पूरे करें और पुरानी बातें छोड़ें।','Finish pending work and let go of the old.']];
+const py=(d,m,yr)=>root(sum(d)+sum(m)+sum(yr));
+const partner=()=>{const v=$('pdob').value;if(!v)return null;const[y,m,d]=v.split('-').map(Number);return{y,m,d,b:calc(y,m,d,+$('start').value),n:$('pn').value.trim()||'Partner'}};
+function extra(d,m,y,start,count){
+  const b=calc(y,m,d,start),get=i=>$(i).value.trim();
+  const F=[['fa','पिता',"Father"],['mo_n','माता','Mother'],['addr','पता','Address'],['email','ईमेल','Email'],['job','व्यवसाय','Occupation'],['ms','वैवाहिक स्थिति','Marital status'],['cm','मोबाइल','Mobile'],['veh','गाड़ी नंबर','Vehicle no.'],['house','घर नंबर','House no.']].filter(f=>get(f[0]));
+  if(F.length){const c=card('क्लाइंट की जानकारी · Client details');for(const[i,h,e]of F)c.append(el0('p',(LG==='hi'?h:e)+': '+(i==='ms'?get(i).split(' · ')[LG==='hi'?0:1]:get(i))))}
+  const nums=[['veh','गाड़ी नंबर','Vehicle number'],['house','घर नंबर','House number']].map(([i,h,e])=>[h,e,root(i==='veh'?sum(get(i).replace(/\D/g,'').slice(-4)):nameNum(get(i))+sum(get(i)))]).filter(a=>a[2]);
+  if(nums.length){const c=card('गाड़ी और घर का अंक · Vehicle and house number');
+    for(const[h,e,n]of nums){const r=relOf(b.mool,n),v=r==='hard'?['🔴 आपके मूलांक से मेल कम है।','🔴 Weak match with your Moolank.']:r==='mid'?['🟡 सामान्य मेल।','🟡 Neutral match.']:['🟢 आपके मूलांक से अच्छा मेल।','🟢 Good match with your Moolank.'];
+      c.append(el('h3',h+' '+n+' · '+e+' '+n),el('p',v[0]),el('p',v[1],'en'))}}
+  const P=partner();
+  if(P){const c=card('जोड़ी मिलान · Compatibility');
+    c.append(el0('p',$('name').value+'  +  '+P.n));
+    const pts={same:4,good:5,mid:3,hard:1};let total=0;
+    for(const[h,e,a,z]of[['मूलांक','Moolank',b.mool,P.b.mool],['भाग्यांक','Bhagyank',b.bhag,P.b.bhag]]){const r=relOf(a,z);total+=pts[r];
+      const t={same:['एक जैसे स्वभाव; आपसी समझ अच्छी, पर अहं का टकराव संभव।','Similar natures; good understanding, though egos may clash.'],good:['अंक आपस में मित्र हैं।','The numbers are friendly.'],mid:['सामान्य मेल; बातचीत से रिश्ता मज़बूत होगा।','Neutral match; talking openly will strengthen it.'],hard:['मतभेद हो सकते हैं; धैर्य और सम्मान ज़रूरी।','Differences are possible; patience and respect are needed.']}[r];
+      c.append(el('h3',h+' '+a+' + '+z+' · '+e+' '+a+' + '+z),el('p',t[0]),el('p',t[1],'en'))}
+    c.append(el('p','अंक मेल: '+total+' / 10'),el('p','Number match: '+total+' / 10','en'),el('p','रिश्ते का फ़ैसला सिर्फ़ अंकों से न करें।'),el('p','Do not decide a relationship by numbers alone.','en'))}
+  if($('mw').value==='1')for(let yr=start;yr<start+count;yr++){const p=py(d,m,yr),c=card('महीने '+yr+' · Months '+yr);c.dataset.sep=1;
+    c.append(el('p','पर्सनल ईयर अंक: '+p),el('p','Personal year number: '+p,'en'));
+    MON.forEach((mn,i)=>{const n=root(p+i+1);c.append(el('p',mn[0]+' ('+n+'): '+PM[n][0]),el('p',mn[1]+' ('+n+'): '+PM[n][1],'en'))});
+    c.append(el('p','महीने कैलेंडर के अनुसार हैं (जनवरी से दिसंबर)।'),el('p','Months follow the calendar year (January to December).','en'))}
+}
+// ===== क्लाइंट रिकॉर्ड =====
+const FIELDS=['name','gender','dd','mm','yy','kd','tm','city','place','lat','lon','tz','lo','start','count','cm','fa','mo_n','addr','email','job','ms','veh','house','pn','pdob','mw'];
+const readR=()=>{try{const a=JSON.parse(localStorage.getItem('clients')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const writeR=a=>{try{localStorage.setItem('clients',JSON.stringify(a));return true}catch(e){$('rmsg').textContent='सेव नहीं हो सका · Could not save';return false}};
+const keyR=r=>[r.name,r.dd,r.mm,r.yy].join('|').toLowerCase();
+function listR(){const q=$('q').value.trim().toLowerCase(),s=$('recs');s.textContent='';
+  for(const r of readR().filter(r=>((r.name||'')+' '+(r.cm||'')).toLowerCase().includes(q))){const o=el0('option',r.name+' · '+r.dd+'/'+r.mm+'/'+r.yy+(r.cm?' · '+r.cm:''));o.value=keyR(r);s.append(o)}}
+$('q').oninput=listR;
+$('rsave').onclick=()=>{const r={};FIELDS.forEach(i=>r[i]=$(i).value);
+  if(!r.name.trim()||!r.dd||!r.mm||!r.yy){$('rmsg').textContent='पहले नाम और जन्म तारीख भरें · Enter name and date of birth first';return}
+  if(writeR([r,...readR().filter(x=>keyR(x)!==keyR(r))])){$('rmsg').textContent='सेव हो गया · Saved';listR()}};
+$('rload').onclick=()=>{const r=readR().find(x=>keyR(x)===$('recs').value);if(!r){$('rmsg').textContent='पहले सूची से नाम चुनें · Select a name first';return}
+  FIELDS.forEach(i=>{if(r[i]!=null)$(i).value=r[i]});window.PTZ=null;window.PNAME=null;$('found').hidden=true;$('out').textContent='';$('dl').textContent='';$('pdf').hidden=true;$('rmsg').textContent='फ़ॉर्म भर गया · Form filled'};
+$('rdel').onclick=()=>{const k=$('recs').value;if(k&&confirm('यह रिकॉर्ड हटाएँ? · Delete this record?')){writeR(readR().filter(x=>keyR(x)!==k));listR()}};
+$('rexp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(readR())],{type:'application/json'})),a=el0('a');a.href=u;a.download='viraat-clients-backup.json';document.body.append(a);a.click();a.remove()};
+$('rimp').onclick=()=>$('rfile').click();
+$('rfile').onchange=async()=>{const f=$('rfile').files[0];if(!f)return;try{const n=JSON.parse(await f.text()).filter(r=>r&&r.name),k=new Set(n.map(keyR));
+  if(writeR([...n,...readR().filter(r=>!k.has(keyR(r)))])){listR();$('rmsg').textContent=n.length+' रिकॉर्ड आ गए · restored'}}catch(e){$('rmsg').textContent='यह बैकअप फ़ाइल सही नहीं है · Invalid backup file'}$('rfile').value=''};
+listR();
+for(const[a,b]of[['dd','mm'],['mm','yy']])$(a).oninput=()=>{if($(a).value.length===2)$(b).focus()};
+let downloads=null;
+// रिपोर्ट को canvas पर बनाकर PDF फ़ाइल तैयार करता है
+function pages(){
+  const W=1240,H=1754,M=110,list=[],kinds=[];let cv,x,y;
+  const DARK='#3d2c00',NAVY='#ffe35c',NAVY2='#fff6c2',GOLD='#c9a227',GL='#6b4e00',GD='#8a6a10',IVORY='#fbf7ee',INK='#1d2b33',MUT='#5f6b70';
+  const SER='Georgia,"Times New Roman","Noto Serif Devanagari",serif',SAN='sans-serif';
+  const brand=$('brand').value||'';
+  const gold=(a,b)=>{const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,'#7a5600');g.addColorStop(.3,'#a87800');g.addColorStop(.55,'#8a6400');g.addColorStop(1,'#6e4d00');return g};
+  const box=(bx,by,bw,bh,fill,r=16,line,lw=2)=>{x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,r):x.rect(bx,by,bw,bh);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=lw;x.stroke()}};
+  const circle=(cx,cy,r,fill,line,w=3)=>{x.beginPath();x.arc(cx,cy,r,0,7);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=w;x.stroke()}};
+  const orn=(cx,cy,c=GOLD)=>{x.fillStyle=c;x.beginPath();x.moveTo(cx,cy-11);x.lineTo(cx+11,cy);x.lineTo(cx,cy+11);x.lineTo(cx-11,cy);x.closePath();x.fill();for(const d of[-28,28]){x.beginPath();x.arc(cx+d,cy,4,0,7);x.fill()}};
+  const rule=(cy,half=300)=>{x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-half,cy);x.lineTo(W/2-50,cy);x.moveTo(W/2+50,cy);x.lineTo(W/2+half,cy);x.stroke();orn(W/2,cy)};
+  const mid=(t,cx,cy,size,color,max=W-240,font=SER,wt='bold')=>{if(!t)return;x.textAlign='center';x.textBaseline='middle';const f=s=>wt+' '+s+'px '+font;x.font=f(size);while(x.measureText(t).width>max&&size>16){size-=2;x.font=f(size)}const w=x.measureText(t).width;x.fillStyle=color==='gold'?gold(cx-w/2,cx+w/2):color;x.fillText(t,cx,cy);x.textAlign='left'};
+  const sheet=kind=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');
+    if(kind==='dark'){const g=x.createRadialGradient(W/2,H*.38,80,W/2,H/2,1250);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#fffbe6');g.addColorStop(1,'#ffee99');x.fillStyle=g;x.fillRect(0,0,W,H);
+      let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){x.fillStyle='rgba(224,172,0,'+(.15+rnd()*.45)+')';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*2.2+.4,0,7);x.fill()}}
+    else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fffdf8');g.addColorStop(1,'#f6efde');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    x.strokeStyle=GOLD;x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1.5;x.strokeRect(54,54,W-108,H-108);
+    for(const[cx,cy]of[[54,54],[W-54,54],[54,H-54],[W-54,H-54]]){circle(cx,cy,17,kind==='dark'?NAVY:IVORY,GOLD,3);circle(cx,cy,6,GOLD)}
+    list.push(cv);kinds.push(kind);y=110;
+    if(kind==='ivory'){mid(brand.toUpperCase(),W/2,104,22,GD,640,SER,'bold');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,104);x.lineTo(W/2-340,104);x.moveTo(W/2+340,104);x.lineTo(W-M,104);x.stroke();y=170}};
+  const room=h=>{if(y+h>H-150)sheet('ivory')};
+  const wrap=(t,font,max)=>{x.font=font;const out=[];for(const part of t.split('\n')){let line='';for(const w of part.split(' ')){const n=line?line+' '+w:w;if(line&&x.measureText(n).width>max){out.push(line);line=w}else line=n}out.push(line)}return out};
+  const text=(t,size,color,font,wt)=>{const f=(wt||'')+' '+size+'px '+font;
+    for(const l of wrap(t,f,W-2*M)){room(size*1.6);x.font=f;x.fillStyle=color;x.textBaseline='top';x.fillText(l,M,y);y+=size*1.6}y+=8};
+  const pair=s=>{const i=s.search(/[A-Za-z]/);return[s.slice(0,i).trim(),s.slice(i)]};
+  const HEX={Gold:'#d4af37',Orange:'#f28c28',Red:'#c0392b',Yellow:'#f4d03f',White:'#f7f7f2',Cream:'#f3e9d2','Light green':'#b9e0b0',Silver:'#c0c0c0',Saffron:'#f4841f',Blue:'#2e6bb0',Grey:'#8e949a','Electric blue':'#1e90ff',Green:'#2e8b57',Pink:'#f4a6c0','Light blue':'#a9d6f5',Smoky:'#7f8588','Light brown':'#b08968','Dark grey':'#4b5257',Black:'#1b1b1b',Maroon:'#800000',Coral:'#ff6f61'};
+  const [d,m,yr]=['dd','mm','yy'].map(k=>+$(k).value),start=+$('start').value,end=start+Math.min(20,+$('count').value)-1,b=calc(yr,m,d,start);
+  const divider=(a,s)=>{sheet('dark');rule(640,320);mid(a,W/2,760,92,'gold');mid(s,W/2,860,34,GL,W-300,SAN,'normal');rule(950,320);mid('✦',W/2,1060,50,GOLD)};
+  // ===== कवर =====
+  sheet('dark');
+  mid('॥ श्री गणेशाय नमः ॥',W/2,150,38,'gold');mid(brand,W/2,262,86,'gold',W-200);mid('NUMEROLOGY  ·  VASTU  ·  JYOTISH',W/2,340,26,GL,W-300,SAN,'normal');rule(395,330);
+  const cx=W/2,cy=700;for(const[r,w]of[[262,3],[238,1.5],[140,2]])circle(cx,cy,r,null,GOLD,w);
+  for(let i=0;i<36;i++){const a=i*Math.PI/18;circle(cx+250*Math.cos(a),cy+250*Math.sin(a),3,GOLD)}
+  for(let i=0;i<9;i++){const a=i*2*Math.PI/9-Math.PI/2,px=cx+190*Math.cos(a),py=cy+190*Math.sin(a),on=i+1===b.mool||i+1===b.bhag;circle(px,py,38,on?GOLD:NAVY2,GOLD,3);mid(String(i+1),px,py+2,36,on?DARK:GL)}
+  circle(cx,cy,100,NAVY2,GOLD,4);circle(cx,cy,88,null,GOLD,1.5);mid('ॐ',cx,cy+6,104,'gold');
+  mid('अंक ज्योतिष प्रीमियम रिपोर्ट',W/2,1030,58,DARK,W-200);mid('PREMIUM NUMEROLOGY REPORT',W/2,1098,28,GL,W-300,SAN,'normal');
+  mid($('name').value,W/2,1195,86,'gold',W-200);mid('जन्म तारीख · DOB   '+d+' / '+m+' / '+yr,W/2,1275,32,DARK,W-240,SAN,'normal');
+  [['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['वर्ष · Years',start+'–'+end]].forEach(([k,v],i)=>{const bx=110+i*350,bw=320;box(bx,1345,bw,170,'#fff3b0',20,GOLD,2.5);mid(k,bx+bw/2,1390,24,GL,bw-30,SAN,'normal');mid(String(v),bx+bw/2,1458,64,'gold',bw-30)});
+  if($('by').value)mid('Prepared by  '+$('by').value,W/2,1610,34,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1665,32,'gold');
+  // ===== एक नज़र में =====
+  sheet('ivory');
+  mid('आपकी कुंडली एक नज़र में',W/2,y+30,56,DARK,W-220);mid('YOUR CHART AT A GLANCE',W/2,y+90,24,GD,W-300,SAN,'normal');rule(y+135,300);y+=175;
+  box(M,y,W-2*M,124,NAVY,22,GOLD,3);mid($('name').value,W/2,y+44,52,'gold',W-300);mid('जन्म तारीख · DOB  '+d+'/'+m+'/'+yr+'   ·   '+$('gender').value,W/2,y+94,26,DARK,W-300,SAN,'normal');y+=156;
+  const nnv=nameNum($('name').value),cmv=$('cm').value.replace(/\D/g,'').slice(-10),vals=[['मूलांक · Moolank',b.mool],['भाग्यांक · Bhagyank',b.bhag],['नामांक · Name no.',nnv?root(nnv):null],['मोबाइल अंक · Mobile',cmv.length===10?root(sum(cmv)):null]];
+  const tw=(W-2*M-66)/4;vals.forEach(([k,v],i)=>{const bx=M+i*(tw+22);const g=x.createLinearGradient(bx,y,bx,y+196);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(bx,y,tw,196,g,20,GOLD,2.5);mid(k,bx+tw/2,y+34,20,GL,tw-20,SAN,'normal');mid(v?String(v):'—',bx+tw/2,y+100,84,'gold',tw-20);mid(v?PL[v]:'',bx+tw/2,y+166,22,DARK,tw-20,SAN,'normal')});y+=232;
+  const LO=window.LOSHU,gy0=y;if(LO)mid('लोशु ग्रिड · Lo Shu Grid',M+239,y+10,30,DARK,470);
+  if(LO)[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=b.grid.filter(z=>z===n).length,px=M+(i%3)*164,py=y+52+Math.floor(i/3)*164;
+    if(k){const g=x.createLinearGradient(px,py,px,py+150);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(px,py,150,150,g,22,GOLD,2.5);mid(String(n).repeat(k),px+75,py+75,64,'gold',130)}
+    else{box(px,py,150,150,'#fff7f4',22);x.setLineDash([10,8]);box(px,py,150,150,null,22,'#c0392b',3);x.setLineDash([]);mid(String(n),px+75,py+62,60,'#c0392b',130);mid('गायब · Missing',px+75,py+118,17,'#c0392b',130,SAN,'normal')}});
+  const px0=LO?M+540:(W-590)/2;mid('शुभ रंग · Lucky colours',px0+295,gy0+10,30,DARK,580);
+  let ry=gy0+60;for(const n of new Set([b.mool,b.bhag])){mid('अंक '+n+' · '+PL[n],px0+295,ry+8,22,GD,580,SAN,'bold');SHC[n].c.slice(0,4).forEach((c,i)=>{const ccx=px0+58+i*122;circle(ccx,ry+80,38,HEX[c[1]]||'#999',GOLD,3.5);mid(c[1],ccx,ry+142,19,INK,118,SAN,'normal')});ry+=190}
+  y=LO?gy0+52+3*164+14:ry+10;
+  const ms=[1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n));if(LO){box(M,y,W-2*M,96,'#fff7f4',18,'#e8b9b0',2);mid('आपकी जन्म कुंडली में ये अंक नहीं हैं · Missing numbers',W/2,y+30,24,'#a82a22',W-2*M-40,SAN,'bold');mid(ms.join('   ·   ')||'—',W/2,y+68,34,'#c0392b',W-2*M-40,SER,'bold');y+=128}
+  const fact=[['शुभ दिन · Lucky day',...pair(LUCK[b.mool][0])],['रत्न · Gem',SHC[b.mool].g[0],SHC[b.mool].g[1]],['शुभ दिशा · Direction',SHC[b.mool].r[0],SHC[b.mool].r[1]],['धातु · Metal',SHC[b.mool].m[0],SHC[b.mool].m[1]]],fw=(W-2*M-66)/4;
+  fact.forEach(([k,h,e],i)=>{const bx=M+i*(fw+22);box(bx,y,fw,150,'#ffffff',18,GOLD,2);mid(k,bx+fw/2,y+30,19,GD,fw-16,SAN,'bold');mid(h,bx+fw/2,y+78,27,DARK,fw-16);mid(e,bx+fw/2,y+118,21,MUT,fw-16,SAN,'normal')});y+=180;
+  mid('पारंपरिक अंक ज्योतिष पर आधारित · Based on traditional numerology',W/2,y+10,21,MUT,W-240,SAN,'normal');
+  // ===== अंदर के पन्ने =====
+  divider('English Edition','अंग्रेज़ी संस्करण');sheet('ivory');
+  let prevSep=false;
+  [...$('out').children].filter(c=>!c.dataset.skip).forEach((card,n)=>{
+    const head=card.children[0].textContent,isYear=/^\d{4}$/.test(head);
+    if(card.dataset.new){divider('हिंदी संस्करण','HINDI EDITION');sheet('ivory')}
+    else if(n&&(isYear||card.dataset.sep||prevSep||y>H-650))sheet('ivory');prevSep=!!card.dataset.sep;
+    for(const e of card.children){
+      const t=e.textContent;
+      if(e.tagName==='CANVAS'){room(640);x.drawImage(e,W/2-290,y,580,580);y+=612}
+      else if(e.className==='g'){room(560);
+        [...e.children].forEach((c,i)=>{const px=W/2-239+(i%3)*164,py=y+(Math.floor(i/3))*164,empty=c.className==='x';
+          if(!empty){const g=x.createLinearGradient(px,py,px,py+150);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(px,py,150,150,g,22,GOLD,2.5);mid(c.textContent,px+75,py+75,64,'gold',130)}
+          else{box(px,py,150,150,'#fff7f4',22);x.setLineDash([10,8]);box(px,py,150,150,null,22,'#c0392b',3);x.setLineDash([]);mid(c.textContent,px+75,py+62,60,'#c0392b',130);mid('गायब · Missing',px+75,py+118,17,'#c0392b',130,SAN,'normal')}});
+        y+=3*164+14}
+      else if(e.tagName==='H2'){
+        if(isYear){room(300);const g=x.createLinearGradient(M-20,y,M-20,y+132);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(M-20,y,W-2*M+40,132,g,24,GOLD,3);mid(card.dataset.l==='en'?'YEAR':'वर्ष',W/2,y+30,22,GL,300,SAN,'bold');mid(t,W/2,y+86,66,'gold',500);y+=164}
+        else{room(300);const g=x.createLinearGradient(M-20,y,M-20,y+104);g.addColorStop(0,NAVY2);g.addColorStop(1,NAVY);box(M-20,y,W-2*M+40,104,g,22,GOLD,3);mid(t,W/2,y+54,44,'gold',W-2*M);y+=134}}
+      else if(e.tagName==='H3'){room(260);y+=10;const f='bold 31px '+SER,ls=wrap(t,f,W-2*M-50),h=ls.length*46;
+        x.fillStyle=GOLD;x.beginPath();x.moveTo(M,y+20);x.lineTo(M+12,y+32);x.lineTo(M,y+44);x.lineTo(M-12,y+32);x.closePath();x.fill();
+        ls.forEach((l,i)=>{x.font=f;x.fillStyle=DARK;x.textBaseline='top';x.fillText(l,M+34,y+10+i*46)});y+=h+16;x.strokeStyle='#e3cc85';x.lineWidth=1.5;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=18}
+      else if(/^[🟢🔴🟡]/u.test(t)){const col=t.startsWith('🟢')?['#eaf6ec','#1f7a3a']:t.startsWith('🔴')?['#fdeceb','#a82a22']:['#fff6dc','#8a6100'],tt=t.replace(/^[🟢🔴🟡]\s*/u,''),f='bold 27px '+SAN,ls=wrap(tt,f,W-2*M-70),h=ls.length*42+30;room(h+16);
+        box(M-20,y,W-2*M+40,h,col[0],16,col[1]+'55',2);box(M-20,y,12,h,col[1],6);circle(M+14,y+h/2,9,col[1]);ls.forEach((l,i)=>{x.font=f;x.fillStyle=col[1];x.textBaseline='top';x.fillText(l,M+42,y+16+i*42)});y+=h+16}
+      else if(e.className==='en')text(t,24,MUT,SER,'italic');
+      else text(t,27,INK,SAN,'');
+    }
+    y+=34;
+  });
+  // ===== आख़िरी पन्ना =====
+  sheet('dark');rule(440,320);mid('ॐ',W/2,560,140,'gold');mid('धन्यवाद · Thank You',W/2,740,80,'gold');mid($('name').value,W/2,840,46,DARK,W-240,SER,'normal');rule(920,320);
+  mid('परामर्श के लिए संपर्क करें · For consultation',W/2,1010,34,GL,W-240,SAN,'normal');mid(brand,W/2,1100,64,'gold',W-200);mid($('by').value,W/2,1180,36,DARK,W-240,SER,'normal');mid($('phone').value,W/2,1250,50,'gold');mid('viraatnumerologymagics.money',W/2,1330,30,GL,W-240,SAN,'normal');
+  list.forEach((c,i)=>{if(kinds[i]!=='ivory')return;x=c.getContext('2d');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,H-112);x.lineTo(W-M,H-112);x.stroke();x.font='22px '+SER;x.fillStyle=GD;x.textBaseline='middle';x.textAlign='left';x.fillText([brand,$('phone').value].filter(Boolean).join('  ·  '),M,H-82);x.textAlign='right';x.fillText('Page '+(i+1)+' / '+list.length,W-M,H-82);x.textAlign='left'});
+  return list;
+}
+
+function makePdf(list){
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length};
+  const obj=(n,body,stream)=>{off[n]=len;add(n+' 0 obj\n'+body);if(stream){add('\nstream\n');add(stream);add('\nendstream')}add('\nendobj\n')};
+  add('%PDF-1.4\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Count '+list.length+'/Kids['+list.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>');
+  list.forEach((cv,i)=>{
+    const n=3+i*3,jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',0.85).split(',')[1]),c=>c.charCodeAt(0));
+    const draw='q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>');
+    obj(n+1,'<</Length '+draw.length+'>>',draw);
+    obj(n+2,'<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
+  });
+  const total=3+list.length*3,xref=len;
+  add('xref\n0 '+total+'\n0000000000 65535 f \n');
+  for(let n=1;n<total;n++)add(String(off[n]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<</Size '+total+'/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+$('pdf').onclick=async()=>{
+  $('msg').textContent='PDF बन रही है… · Making PDF…';
+  const filename=($('name').value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')||'client')+'-Report.pdf';
+  try{
+    const data=makePdf(pages());
+    if(downloads)await downloads.save({filename,data});
+    else{const url=URL.createObjectURL(data),a=el('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+      const box=$('dl');box.textContent='';
+      const link=el('a','⬇️ PDF यहाँ से डाउनलोड करें · Tap to download');link.href=url;link.download=filename;link.style.cssText='display:block;padding:14px;text-align:center';box.append(link);
+      const file=window.File&&new File([data],filename,{type:'application/pdf'});
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){const sh=el('button','📤 PDF शेयर / सेव करें · Share PDF');sh.type='button';sh.onclick=()=>navigator.share({files:[file]}).catch(()=>{});box.append(sh)}}
+    $('msg').textContent='PDF तैयार · PDF ready: '+filename;
+  }catch(e){$('msg').textContent='PDF सेव नहीं हुई · Not saved ('+(e.code||e.message)+')'}
+};
+</script><div id="prog"></div>
+<nav id="bar"><button type="button" data-a="form">📝 फॉर्म</button><button type="button" data-a="make">✨ रिपोर्ट</button><button type="button" data-a="rec">📁 रिकॉर्ड</button><button type="button" data-a="new">🧹 नया</button></nav>
+<script>addEventListener('load',()=>{
+const f=document.getElementById('f'),K='vaDraft',els=[...f.querySelectorAll('input[id],select[id]')].filter(e=>e.id!=='found');
+try{const d=JSON.parse(localStorage.getItem(K)||'{}');els.forEach(e=>{if(d[e.id])e.value=d[e.id]})}catch(x){}
+const prog=()=>{const r=[...f.querySelectorAll('[required]')];document.getElementById('prog').style.width=100*r.filter(e=>e.value).length/r.length+'%'};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(els.map(e=>[e.id,e.value]))))}catch(x){}prog()};
+f.addEventListener('input',save);f.addEventListener('change',save);prog();
+const go=e=>e.scrollIntoView({behavior:'smooth'});
+document.getElementById('bar').onclick=e=>{const a=e.target.dataset.a;
+if(a==='form')go(f);
+if(a==='make')f.requestSubmit();
+if(a==='rec')go(document.getElementById('recs').closest('.c'));
+if(a==='new'){if(e.target.dataset.sure){try{localStorage.removeItem(K)}catch(x){}location.reload()}else{e.target.dataset.sure=1;e.target.textContent='पक्का? दबाएँ';setTimeout(()=>{delete e.target.dataset.sure;e.target.textContent='🧹 नया'},3000)}}};
+});</script>
+<script>(()=>{const w=document.createElement('div');w.id='wheel';w.setAttribute('aria-hidden','true');
+[...'♈♉♊♋♌♍♎♏♐♑♒♓'].forEach((z,i)=>{const e=document.createElement('span');e.textContent=z+'\uFE0E';e.style.transform=`translate(-50%,-50%) rotate(${i*30}deg) translateY(-60px)`;w.append(e)});
+document.querySelector('main').prepend(w)})();</script>
+<style media="print">#wheel{display:none}</style>
+</body></html>
