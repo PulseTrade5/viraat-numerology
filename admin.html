@@ -1096,10 +1096,23 @@ const miss=[1,2,3,4,5,6,7,8,9].filter(i=>!c(i));
 kv(p,'Missing',miss.join(', ')||'None');kv(p,'Zero',c(0)+' time(s)');
 sub(p,'Lo Shu Grid');p.append(gridEl(n.filter(x=>x)));
 
-p=page('Digit Pairs');let gp=0,bp=0;
+// [useful for, watch out for]
+const U=[['pause and reset','delay, weak results'],['leadership, government work, getting noticed','ego and deciding alone'],['teamwork, art, public dealing','mood swings and overthinking'],['study, advice, teaching, management','over-confidence and preaching'],['technology, research, new methods','confusion and sudden changes'],['business, sales, communication','restlessness and haste'],['beauty, comfort, family, creative work','overspending'],['research, spirituality, analysis','doubt and loneliness'],['discipline, long-term work, administration','delays and pressure'],['energy, sports, property, action','anger and quarrels']];
+let gp=0,bp=0;
 for(let i=0;i<9;i++){const a=n[i],b=n[i+1],k=''+a+b;if(P[k])GOOD.includes(k)?gp++:bp++;
-kv(p,k,P[k]?(GOOD.includes(k)?'✅ ':'⚠️ ')+P[k]:(!a||!b?'With 0: weak effect':a===b?K[a]+', doubled':K[a]+' + '+K[b]))}
-
+if(i%3===0)p=page('Pair Details '+(i/3+1)+' of 3');
+sub(p,'Pair '+(i+1)+':  '+k);
+const rel=!a||!b?'mid':P[k]?(GOOD.includes(k)?'good':'hard'):relOf(a,b);
+kv(p,'Planets',(PL_[a]||'Zero')+' + '+(PL_[b]||'Zero'));
+kv(p,'Result',rel==='good'?'✅ Supportive':rel==='same'?'🟡 Double strength':rel==='hard'?'⚠️ Needs care':'🟡 Neutral');
+if(P[k])kv(p,'Known For',P[k]);
+if(!a||!b){const x=a||b;kv(p,'Effect',x?'Zero can weaken the strength of '+x+' ('+PL_[x]+').':'Double zero: a pause, results come slowly.')}
+else{kv(p,'Useful For',a===b?U[a][0]:U[a][0]+'; '+U[b][0]);kv(p,'Watch Out',a===b?U[a][1]+' (doubled)':U[a][1]+'; '+U[b][1])}}
+p=page('Each Digit Explained');
+for(let x=0;x<=9;x++){if(!c(x))continue;sub(p,(x?x+' – '+PL_[x]:'0 – Zero')+'  ('+c(x)+' time'+(c(x)>1?'s':'')+')');kv(p,'Useful For',U[x][0]);kv(p,'Watch Out',U[x][1])}
+p=page('What This Number Is Good For');
+kv(p,'Best For',F[r][1]);kv(p,'Also Helps',U[r][0]);kv(p,'Money',EN[r][1]);kv(p,'Career',EN[r][2]);kv(p,'Relationships',EN[r][3]);kv(p,'Health Habit',EN[r][4]);kv(p,'Remedy',EN[r][5]);
+sub(p,'Daily Use Tips');stars(p,['Lucky day: '+F[r][4]+'. A good day for important calls.','A '+F[r][5].toLowerCase()+' phone cover or wallpaper can be used.','Be careful of: '+U[r][1]+'.']);
 p=page('Last Digits');kv(p,'Last Digit',n[9]?n[9]+' — '+ME[n[9]]:'0 — stillness, emptiness');kv(p,'Last 4 Digits',d.slice(6)+' = '+root(add(d.slice(6))));
 const h1=root(add(d.slice(0,5))),h2=root(add(d.slice(5)));kv(p,'First Half',h1+' ('+K[h1]+')');kv(p,'Second Half',h2+' ('+K[h2]+')');
 
@@ -1156,7 +1169,7 @@ main>.c[data-g="mob"] .g div.x{color:#c0392b;border-style:dashed}
 body:has(main[data-v="mob"]) #bar{display:none}
 body:has(main[data-v="mob"]) main{padding-bottom:30px}
 </style>
-<style>main>.c[data-g="mob"] .dlb,#hp .dlb{display:block;width:100%;margin:14px 0}#hp canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #d3d3e4;box-shadow:0 6px 16px #14207e1f}</style>
+<style>main>.c[data-g="mob"] .dlb,#hp .dlb{display:block;width:100%;margin:14px 0}main>.c[data-g="mob"] .brandc{background:linear-gradient(135deg,#1f8b43,#46a75c);border-radius:16px;padding:18px 8px;margin:14px 0;text-align:center}main>.c[data-g="mob"] .brandc :is(b,p){display:block;margin:2px 0;color:#fff!important;font-family:system-ui,sans-serif!important;font-size:18px;border:0!important}main>.c[data-g="mob"] .brandc b{font-size:26px}#hp canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #d3d3e4;box-shadow:0 6px 16px #14207e1f}</style>
 <script>
 (()=>{
 const W=1240,H=1754,INK='#14207e',FN=s=>'400 '+s+'px KalamH, cursive';
@@ -1179,6 +1192,9 @@ const cols=(groups,o={})=>(x,l,y,w,s,draw)=>{const gap=30*s,cw=(w-gap*(groups.le
 const boxed=(t,circle)=>(x,l,y,w,s,draw)=>{const size=(circle?64:36)*s;x.font=FN(size,1);const cx=l+w/2,bw=circle?130*s:x.measureText(t).width+50*s,bh=circle?130*s:size*1.65;if(draw){x.strokeStyle=INK;x.lineWidth=3;x.beginPath();if(circle)x.arc(cx,y+bh/2,bh/2,0,7);else x.rect(cx-bw/2,y,bw,bh);x.stroke()}put(x,t,cx,y+(bh-size)/2,draw,'center');return bh+20*s};
 const image=(img,max=640)=>(x,l,y,w,s,draw)=>{const d=Math.min(max*s,w);if(draw)x.drawImage(img,l+(w-d)/2,y,d,d);return d+20*s};
 const grid=nums=>(x,l,y,w,s,draw)=>{const c=130*s,gx=l+(w-3*c)/2;[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=nums.filter(z=>z===n).length,px=gx+(i%3)*c,py=y+Math.floor(i/3)*c;if(!draw)return;x.strokeStyle=k?INK:'#c0392b';x.lineWidth=3;x.setLineDash(k?[]:[10,8]);x.strokeRect(px,py,c,c);x.setLineDash([]);x.font=FN(48*s,1);x.fillStyle=k?INK:'#c0392b';put(x,String(n).repeat(k||1),px+c/2,py+c/2-32*s,true,'center');x.fillStyle=INK});return 3*c+20*s};
+const card_=()=>[$('by').value||'Kommal N Aggarwal',$('brand').value||'Viraat Numerology',$('phone').value||'8373931251'];
+const banner=()=>(x,l,y,w,s,draw)=>{const H_=330;if(draw){const[a,b,c]=card_(),g=x.createLinearGradient(l,y,l+w,y+H_);g.addColorStop(0,'#1f8b43');g.addColorStop(1,'#46a75c');x.save();x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(l,y,w,H_,32):x.rect(l,y,w,H_);x.fill();x.textAlign='center';x.textBaseline='middle';
+ [[a,700,84,'#fff',95],[b,700,52,'#fff',195],[c,400,44,'#d9f2dd',268]].forEach(([t,wt,z,col,dy])=>{do{x.font=wt+' '+z+'px system-ui,sans-serif';z-=2}while(x.measureText(t).width>w-60&&z>20);x.fillStyle=col;x.fillText(t,l+w/2,y+dy)});x.restore()}return H_+40};
 const sheet=(h=1754)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=h;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,W,h);g.addColorStop(0,'#f4f4fa');g.addColorStop(1,'#e9e9f3');x.fillStyle=g;x.fillRect(0,0,W,h);
  let r=11;for(let i=0;i<W*h/220;i++){r=(r*16807)%2147483647;const px=r%W;r=(r*16807)%2147483647;x.fillStyle=i%2?'rgba(120,120,160,.07)':'rgba(255,255,255,.6)';x.fillRect(px,r%h,2,2)}x.fillStyle=INK;x.textBaseline='top';return[cv,x]};
 const L=80,TOP=60,CW=W-2*L,FOOT=100;
@@ -1200,7 +1216,7 @@ function build(){
   const good=[1,3,5,6],fav=n=>(n>9?FAV.includes(n):good.includes(n))?'Favourable':'Neutral';
   const comp=n=>{while(n>52)n=sum(n);return n},meaning=n=>n>9?CM[comp(n)].split('|'):NUM[n][0].replace('.','').split(', ');
   const P=[];
-  P.push(fitted([head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
+  P.push(fitted([banner(),head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
   const lucky=uniq(two.flatMap(n=>[n,...FR[n]])).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
   const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(two.map(day)).join(', ')),kv('Lucky Direction',SHC[mu].r[1]),kv('Lucky Metal',SHC[mu].m[1])];
   if(full)sm.push(kv('Name Number',String(root(full))),kv('Compound',String(full),{box:true}));P.push(fitted(sm));
@@ -1224,7 +1240,7 @@ function build(){
   for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान|Client details/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
     if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(head(v,38));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
     else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
-  if(rest.length)flow(rest,P);
+  rest.push(null,banner());flow(rest,P);
   P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=INK;x.textBaseline='top';x.textAlign='right';x.fillText((i+1)+' / '+P.length,W-L,cv.height-55);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,cv.height-55)});
   return P;
 }
@@ -1245,8 +1261,9 @@ const blocks=el=>[...el.children].flatMap(e=>{const t=e.textContent,T=e.tagName;
   if(e.className==='g')return[grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number)))];
   if(T==='SPAN')return[boxed(t)];return[para(t)]});
 $('mbb').addEventListener('click',()=>{const o=$('mbo'),pg=[...o.querySelectorAll('.pg')];if(!pg.length)return;
+  const mk=()=>{const d=document.createElement('div');d.className='brandc';card_().forEach((t,i)=>{const e=document.createElement(i?'p':'b');e.textContent=t;d.append(e)});return d};o.prepend(mk());o.append(mk());
   o.prepend(dlBtn(async()=>{await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
-    save(pg.map(p=>fitted(blocks(p))),'Mobile-'+$('mbn').value.replace(/\D/g,'').slice(-10)+'-Report.pdf')}))});
+    save(pg.map((p,i)=>fitted([...(i?[]:[banner()]),...blocks(p),...(i===pg.length-1?[banner()]:[])])),'Mobile-'+$('mbn').value.replace(/\D/g,'').slice(-10)+'-Report.pdf')}))});
 const full=document.createElement('button');full.type='button';full.className='dlb';full.textContent='📄 Full Numerology Report';
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
