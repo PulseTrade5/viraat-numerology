@@ -1156,4 +1156,95 @@ main>.c[data-g="mob"] .g div.x{color:#c0392b;border-style:dashed}
 body:has(main[data-v="mob"]) #bar{display:none}
 body:has(main[data-v="mob"]) main{padding-bottom:30px}
 </style>
+<style>main>.c[data-g="mob"] .dlb,#hp .dlb{display:block;width:100%;margin:14px 0}#hp canvas{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid #d3d3e4;box-shadow:0 6px 16px #14207e1f}</style>
+<script>
+(()=>{
+const W=1240,H=1754,INK='#14207e',FN=(s,b)=>(b?'700 ':'400 ')+s+'px KalamH, cursive';
+const meas=document.createElement('canvas').getContext('2d');
+const wrap=(x,t,max)=>{const out=[];let line='';for(let w of String(t).split(/\s+/)){const n=line?line+' '+w:w;if(line&&x.measureText(n).width>max){out.push(line);line=w}else line=n}out.push(line);return out};
+const line=(x,a,b,c,d,w=3)=>{x.strokeStyle=INK;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+// हर block: (x,left,y,width,scale,draw) → ऊँचाई
+const put=(x,t,px,py,draw,align)=>{if(!draw)return;x.textAlign=align||'left';x.fillText(t,px,py);x.textAlign='left'};
+const head=(t,size=58)=>(x,l,y,w,s,draw)=>{x.font=FN(size*s,1);const ls=wrap(x,t,w),lh=size*s*1.45;ls.forEach((v,i)=>{const tw=x.measureText(v).width,cx=l+w/2;put(x,v,cx,y+i*lh,draw,'center');if(draw)line(x,cx-tw/2,y+i*lh+size*s*1.18,cx+tw/2,y+i*lh+size*s*1.18,3)});return ls.length*lh+22*s};
+const para=(t,o={})=>(x,l,y,w,s,draw)=>{const size=(o.size||33)*s,ind=o.mark?42*s:0;x.font=FN(size,o.bold);const ls=wrap(x,t,w-ind),lh=size*1.55;if(o.mark)put(x,o.mark,l,y,draw);ls.forEach((v,i)=>put(x,v,o.center?l+w/2:l+ind,y+i*lh,draw,o.center?'center':'left'));return ls.length*lh+8*s};
+const kv=(k,v,o={})=>(x,l,y,w,s,draw)=>{const size=(o.size||35)*s,lw=w*(o.split||.38),lh=size*1.55;x.font=FN(size,1);const ks=wrap(x,k,lw-10);ks.forEach((t,i)=>{put(x,t,l,y+i*lh,draw);if(draw)line(x,l,y+i*lh+size*1.2,l+x.measureText(t).width,y+i*lh+size*1.2,2)});put(x,':',l+lw,y,draw);x.font=FN(size);const vx=l+lw+30*s;
+ if(o.box){const bw=x.measureText(v).width+50*s;if(draw){x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(vx,y-4*s,bw,size*1.6)}put(x,v,vx+25*s,y+9*s,draw);return size*1.8+8*s}
+ const vs=wrap(x,v,l+w-vx);vs.forEach((t,i)=>put(x,t,vx,y+i*lh,draw));return Math.max(ks.length,vs.length)*lh+6*s};
+const rule=()=>(x,l,y,w,s,draw)=>{if(draw)line(x,l,y+12*s,l+w,y+12*s,3);return 30*s};
+const stack=(list,x,l,y,w,s,draw)=>list.reduce((h,b)=>h+b(x,l,y+h,w,s,draw),0);
+const cols=(groups,o={})=>(x,l,y,w,s,draw)=>{const gap=30*s,cw=(w-gap*(groups.length-1))/groups.length,pad=o.frame?18*s:0;const h=Math.max(...groups.map(g=>stack(g,x,0,0,cw-pad*2,s,false)))+pad*2;
+ groups.forEach((g,i)=>{const cx=l+i*(cw+gap);stack(g,x,cx+pad,y+pad,cw-pad*2,s,draw);if(!draw)return;if(o.frame){x.strokeStyle=INK;x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(cx,y,cw,h,18):x.rect(cx,y,cw,h);x.stroke()}else if(i)line(x,cx-gap/2,y,cx-gap/2,y+h,3)});return h+10*s};
+const boxed=(t,circle)=>(x,l,y,w,s,draw)=>{const size=(circle?64:36)*s;x.font=FN(size,1);const cx=l+w/2,bw=circle?130*s:x.measureText(t).width+50*s,bh=circle?130*s:size*1.65;if(draw){x.strokeStyle=INK;x.lineWidth=3;x.beginPath();if(circle)x.arc(cx,y+bh/2,bh/2,0,7);else x.rect(cx-bw/2,y,bw,bh);x.stroke()}put(x,t,cx,y+(bh-size)/2,draw,'center');return bh+20*s};
+const image=(img,max=640)=>(x,l,y,w,s,draw)=>{const d=Math.min(max*s,w);if(draw)x.drawImage(img,l+(w-d)/2,y,d,d);return d+20*s};
+const grid=nums=>(x,l,y,w,s,draw)=>{const c=130*s,gx=l+(w-3*c)/2;[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=nums.filter(z=>z===n).length,px=gx+(i%3)*c,py=y+Math.floor(i/3)*c;if(!draw)return;x.strokeStyle=k?INK:'#c0392b';x.lineWidth=3;x.setLineDash(k?[]:[10,8]);x.strokeRect(px,py,c,c);x.setLineDash([]);x.font=FN(48*s,1);x.fillStyle=k?INK:'#c0392b';put(x,String(n).repeat(k||1),px+c/2,py+c/2-32*s,true,'center');x.fillStyle=INK});return 3*c+20*s};
+const sheet=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fdfdff');g.addColorStop(1,'#eeeef8');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle=INK;x.textBaseline='top';return[cv,x]};
+const L=80,TOP=90,CW=W-2*L,CH=H-TOP-110;
+const fitted=blocks=>{let s=1.5;while(s>.6&&stack(blocks,meas,0,0,CW,s,false)>CH)s-=.03;const[cv,x]=sheet();stack(blocks,x,L,TOP,CW,s,true);return cv};
+const flow=(blocks,list)=>{let cv,x,y=0;const open=()=>{[cv,x]=sheet();list.push(cv);y=TOP};open();for(const b of blocks){if(!b){if(y>TOP)open();continue}const h=b(meas,0,0,CW,1,false);if(y+h>TOP+CH&&y>TOP)open();y+=b(x,L,y,CW,1,true)}};
+
+const NUM=[,['Leadership, Independence, Confidence and Will Power.','Bold, Original, Self-made.','Ego, Anger, Impatience.'],['Sensitivity, Cooperation, Peace and Emotional Balance.','Caring, Diplomatic, Helpful.','Overthinking, Mood Swings.'],['Creativity, Communication, Optimism and Growth.','Expressive, Social, Positive.','Scattered Mind, Lack of Focus.'],['Hard Work, Original Thinking and Change.','Practical, Determined, Inventive.','Stubbornness, Sudden Ups and Downs.'],['Intelligence, Communication, Business and Freedom.','Quick, Adaptable, Friendly.','Restlessness, Haste.'],['Love, Beauty, Family and Comfort.','Charming, Responsible, Artistic.','Overspending, Possessiveness.'],['Intuition, Research and Spirituality.','Analytical, Deep, Observant.','Doubt, Loneliness.'],['Discipline, Justice and Responsibility.','Patient, Organised, Hard Working.','Delays, Seriousness.'],['Energy, Courage and Action.','Brave, Driven, Protective.','Anger, Impulsiveness.']];
+const DON=[,'wheat or jaggery on Sunday','rice, milk or sweets on Monday','yellow sweets or gram dal on Thursday','a blanket or food to the needy on Saturday','green moong on Wednesday','white sweets or curd on Friday','food to dogs on Tuesday','sesame or oil on Saturday','red lentils or jaggery on Tuesday'];
+const CM={10:'Self-confidence|Rise through own will|Name and honour',11:'Hidden difficulties|Be careful whom you trust|Patience is needed',12:'Sacrifice and worry|Others may take advantage|Plan carefully',13:'Change and upheaval|Power if used wisely|Adapt and rebuild',14:'Movement and trade|Gains through people|Avoid risky decisions',15:'Charm and eloquence|Gifts and favours|Good for money matters',16:'Sudden setbacks|Check plans twice|Stay humble',17:'Star of hope|Rises above troubles|Lasting name',18:'Conflicts and tension|Beware of deception|Act calmly',19:'Success and happiness|Honour and respect|Very favourable',20:'Awakening and new purpose|Delays possible|Patience pays',21:'Advancement and honour|Success after effort|Very favourable',22:'Illusion and false trust|Stay alert|Verify before acting',23:'Strong support|Royal nature|Gets success',24:'Help from influential people|Gains through partnership|Favourable',25:'Strength through experience|Success after trials|Good judgement',26:'Risk from bad advice|Careful with partnerships|Save for the future',27:'Command and intellect|Reward for good ideas|Favourable',28:'Promise but losses possible|Trust carefully|Plan for the future',29:'Uncertainty and tests|Unreliable friends|Stay steady',30:'Thoughtful and mental power|Success by own choice|Independent',31:'Self-contained nature|Likes solitude|Work with others',32:'Good communication|Support of people|Follow your own judgement',33:'Help and good fortune|Gains through partnership|Favourable',34:'Strength through experience|Success after trials|Good judgement',35:'Risk from bad advice|Careful with partnerships|Save for the future',36:'Command and intellect|Reward for good ideas|Favourable',37:'Good friendships|Success in partnership|Favourable',38:'Uncertainty and tests|Unreliable friends|Stay steady',39:'Thoughtful and mental power|Success by own choice|Independent',40:'Self-contained nature|Likes solitude|Work with others',41:'Good communication|Support of people|Follow your own judgement',42:'Help and good fortune|Gains through partnership|Favourable',43:'Struggle and upheaval|Act with care|Stay patient',44:'Risk from bad advice|Careful with partnerships|Save for the future',45:'Command and intellect|Reward for good ideas|Favourable',46:'Good friendships|Success in partnership|Favourable',47:'Uncertainty and tests|Unreliable friends|Stay steady',48:'Thoughtful and mental power|Success by own choice|Independent',49:'Self-contained nature|Likes solitude|Work with others',50:'Good communication|Support of people|Follow your own judgement',51:'Warrior strength|Sudden advancement|Guard against rivals',52:'Struggle and upheaval|Act with care|Stay patient'};
+const FAV=[10,14,15,17,19,21,23,24,27,32,33,36,37,41,42,45,46,50,51];
+const PN=n=>PL[n].split(' ').slice(1).join(' '),uniq=a=>[...new Set(a)],day=n=>LUCK[n][0].split(' ').slice(1).join(' ');
+function build(){
+  const d=+$('dd').value,m=+$('mm').value,y=+$('yy').value,name=$('name').value.trim(),parts=name.split(/\s+/),b=calc(y,m,d,+$('start').value),mu=b.mool,bh=b.bhag;
+  const dmy=String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y,gen=$('gender').value.split(' · ').pop();
+  const full=nameNum(name),first=nameNum(parts[0]),two=uniq([mu,bh]);
+  const gy=(m===1||(m===2&&d<4))?y-1:y,yr=root(sum(gy)),male=/^Male/.test(gen),female=/^Female/.test(gen);
+  let kua=male?root(((gy<2000?11:9)-yr+9)%9||9):female?root(yr+(gy<2000?4:6)):0;if(kua===5)kua=male?2:8;
+  const good=[1,3,5,6],fav=n=>(n>9?FAV.includes(n):good.includes(n))?'Favourable':'Neutral';
+  const comp=n=>{while(n>52)n=sum(n);return n},meaning=n=>n>9?CM[comp(n)].split('|'):NUM[n][0].replace('.','').split(', ');
+  const P=[];
+  P.push(fitted([head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen)]));
+  const lucky=uniq(two.flatMap(n=>[n,...FR[n]])).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
+  const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(two.map(day)).join(', ')),kv('Lucky Direction',SHC[mu].r[1]),kv('Lucky Metal',SHC[mu].m[1])];
+  if(full)sm.push(kv('Name Number',String(root(full))),kv('Compound',String(full),{box:true}));P.push(fitted(sm));
+  const core=[[para('Mulank',{center:true,bold:true,size:40}),para('(Birth Number)',{center:true}),boxed(String(mu),true),para('Shows your nature, personality and the way you act.',{center:true})],[para('Bhagyank',{center:true,bold:true,size:40}),para('(Destiny Number)',{center:true}),boxed(String(bh),true),para('Shows your destiny, life purpose and opportunities.',{center:true})]];
+  if(kua)core.push([para('Kua Number',{center:true,bold:true,size:40}),para('(Direction)',{center:true}),boxed(String(kua),true),para('Used to find favourable directions and energy flow.',{center:true})]);
+  P.push(fitted([head('Core Numbers',62),cols(core)]));
+  const cbox=(t,n)=>[para(t,{center:true,bold:true}),rule(),para('Double Digit : '+n,{center:true,size:38}),boxed(fav(n)),para('Single Digit : '+root(n),{center:true,size:38}),boxed(fav(root(n)))];
+  const mbox=(t,n)=>[boxed(String(n),true),para(t,{center:true,bold:true}),...meaning(n).map(v=>para(v,{mark:'•'}))];
+  if(full){P.push(fitted([head('Compatibility Analysis'),cols([cbox('First Name Compatibility',first),cbox('Full Name Compatibility',full)],{frame:true})]));
+    P.push(fitted([head('Compound Number Meanings'),cols([mbox('First Name Compound',first),mbox('Full Name Compound',full)],{frame:true})]))}
+  P.push(fitted([cols(two.map(n=>{const s=SHC[n],o={mark:'•',size:31};return[head('Number '+n+' – '+PN(n),44),para('Lucky colours: '+s.c.map(c=>c[1]).join(', '),o),para('Colours to avoid: '+s.a.map(c=>c[1]).join(', '),o),para('Lucky day: '+day(n),o),para('Lucky numbers: '+[n,...FR[n]].sort((a,c)=>a-c).join(', '),o),para('Numbers needing care: '+(EN_[n].join(', ')||'None'),o),para('Gem: '+s.g[1],o),para('Lucky direction: '+s.r[1],o),para('Metal: '+s.m[1],o),para('Mantra: '+LUCK[n][2],o)]}))]));
+  const planet=n=>[head(n+' – '+PN(n)),para(EN[n][0]),...AEN.map((a,i)=>kv(a,EN[n][i+1],{split:.34,size:33}))];
+  const rel=relOf(mu,bh),combo=[head('Moolank '+mu+' + Bhagyank '+bh+' combination',46),para('Your Moolank '+mu+' ('+PN(mu)+') comes from your birth day and shows your nature. Your Bhagyank '+bh+' ('+PN(bh)+') comes from your full date of birth and shows your life direction and fortune.'),para(REL[rel][1]),...AEN.map((a,i)=>kv(a,mu===bh?EN[mu][i+1]:'Moolank '+mu+': '+EN[mu][i+1]+' / Bhagyank '+bh+': '+EN[bh][i+1],{split:.3,size:31})),kv('Tip','Follow what both numbers agree on. Where they differ, first fix the habits of your Moolank.',{split:.3,size:31})];
+  if(mu===bh)P.push(fitted(planet(mu)),fitted(combo));else P.push(fitted(planet(mu)),fitted([...planet(bh),rule(),...combo]));
+  const star={mark:'★',size:31},side=(n,t)=>[para('Number '+n+' ('+t+')',{bold:true,size:36}),para('Represents: '+NUM[n][0],star),para('Strength: '+NUM[n][1],star),para('Challenge: '+NUM[n][2],star)];
+  P.push(fitted([head(name.toUpperCase()),cols([[...side(mu,'Mulank'),...(mu===bh?[]:side(bh,'Bhagyank'))],[para('Combination '+mu+'/'+bh+' :',{bold:true,size:36,center:true}),para(REL[rel][1],star),para('Career: '+EN[mu][2],star),para('Be careful: avoid '+NUM[mu][2].toLowerCase().replace('.','')+'.',star)]]),rule(),head('Remedies :',48),
+    para('Wear '+SHC[mu].c.slice(0,3).map(c=>c[1].toLowerCase()).join(', ')+' colours regularly.',star),para('Keep a '+SHC[mu].m[1].toLowerCase()+' item with you, such as a ring, chain or coin.',star),para('Chant "'+LUCK[mu][2]+'" 108 times, especially on '+day(mu)+'.',star),para('Donate '+DON[mu]+'.',star),para(EN[mu][5],star),para('These are traditional beliefs, not scientific proof. Ask an expert before wearing any gem.',{size:25})]));
+  // बाकी रिपोर्ट: लोशु, कुंडली, साल, महीने आदि
+  const rest=[];if($('lo').value==='1')rest.push(head('Lo Shu Grid'),grid(b.grid),para('Missing numbers: '+([1,2,3,4,5,6,7,8,9].filter(n=>!b.grid.includes(n)).join(', ')||'None'),{center:true}),rule());
+  const cards=[...$('out').children].filter(c=>c.dataset.l==='en'&&!c.dataset.skip).slice(1);
+  for(const c of cards){const t=c.children[0].textContent;if(/Please note|ध्यान/.test(t))continue;rest.push(null);for(const e of c.children){const v=e.textContent;
+    if(e.tagName==='H2')rest.push(head(v,52));else if(e.tagName==='H3')rest.push(head(v,38));else if(e.tagName==='CANVAS')rest.push(image(e));else if(e.className==='g')rest.push(grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number))));
+    else if(e.tagName==='P'&&v){const i=v.indexOf(': ');rest.push(i>0&&i<26&&!/^[🟢🔴🟡•]/u.test(v)?kv(v.slice(0,i),v.slice(i+2),{size:30}):para(v,{size:30}))}}}
+  if(rest.length)flow(rest,P);
+  P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=INK;x.textBaseline='top';x.textAlign='right';x.fillText((i+1)+' / '+P.length,W-L,H-65);x.textAlign='left';x.fillText([$('brand').value,$('phone').value].filter(Boolean).join('  ·  '),L,H-65)});
+  return P;
+}
+const dlBtn=fn=>{const t=document.createElement('button');t.type='button';t.className='dlb';t.textContent='⬇️ Download Report (PDF)';t.onclick=fn;return t};
+const box=document.createElement('div');box.id='hp';$('out').before(box);
+const clear=()=>{box.textContent=''};
+const orig=$('f').onsubmit;
+$('f').onsubmit=async e=>{e.preventDefault();clear();$('out').hidden=false;await orig(e);if($('pdf').hidden)return;
+  await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
+  window.HP=build();box.append(dlBtn(()=>$('pdf').click()),...window.HP);$('out').hidden=true;box.scrollIntoView()};
+pages=()=>window.HP&&box.children.length?window.HP:build();
+$('rload').addEventListener('click',clear);
+const save=(list,fname)=>{const u=URL.createObjectURL(makePdf(list)),a=document.createElement('a');a.href=u;a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+const blocks=el=>[...el.children].flatMap(e=>{const t=e.textContent,T=e.tagName;
+  if(T==='H3')return[head(t)];if(T==='H4')return[head(t,40)];if(e.matches('p.kv')){const[k,,v]=e.children;return[kv(k.textContent,v.textContent,{box:v.className==='bx'})]}
+  if(T==='UL')return[...e.children].map(li=>para(li.textContent,{mark:'★'}));if(e.className==='cols')return[cols([...e.children].map(c=>[...c.children].flatMap(z=>z.tagName==='B'?[boxed(z.textContent,true)]:[para(z.textContent,{center:true,bold:z.tagName==='H4'})])))];
+  if(e.className==='two')return[...e.children].map(c=>cols([[...c.children].map(z=>z.className==='bx'?boxed(z.textContent):para(z.textContent,{center:true,bold:z.tagName==='H4'}))],{frame:true}));
+  if(e.className==='g')return[grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number)))];
+  if(T==='SPAN')return[boxed(t)];return[para(t)]});
+$('mbb').addEventListener('click',()=>{const o=$('mbo'),pg=[...o.querySelectorAll('.pg')];if(!pg.length)return;
+  o.prepend(dlBtn(async()=>{await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
+    save(pg.map(p=>fitted(blocks(p))),'Mobile-'+$('mbn').value.replace(/\D/g,'').slice(-10)+'-Report.pdf')}))});
+const full=document.createElement('button');full.type='button';full.className='dlb';full.textContent='📄 Full Numerology Report';
+full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
+})();
+</script>
 </body></html>
