@@ -1717,6 +1717,8 @@ g('jh').onclick=()=>{window.JL='hi';show()};g('je').onclick=()=>{window.JL='en';
 })();
 function bookViewer(){
   const D=window.BOOK,P=D.pages,$=i=>document.getElementById(i),E=D.en,T=(h,e)=>E?e:h;
+  const au=document.querySelector('.mu audio'),mb=document.createElement('button');au.controls=false;au.volume=.6;mb.textContent='🎵';document.querySelector('.mu').append(mb);let chose=false;
+  mb.onclick=()=>{chose=true;au.paused?au.play():au.pause();mb.textContent=au.paused?'🔇':'🎵'};
   const st=$('stage'),under=$('under'),leaf=$('leaf'),face=$('face'),shade=$('shade'),cast=$('cast');
   let n=0,snd=1,ac,busy=false,auto=0;
   $('cn').textContent=D.name;$('cs').textContent=T('जन्म तारीख : ','Date of Birth : ')+D.dob;$('ct').textContent=T('जीवन ग्रंथ','The Book of Your Life');$('co').textContent=T('✦ खोलने के लिए छुएँ ✦','✦ Tap to open ✦');$('cb').textContent=D.by+' · '+D.phone;
@@ -1734,7 +1736,7 @@ function bookViewer(){
   let x0=null,dir=0,a=0;
   st.onpointerdown=e=>{if(busy||!e.isPrimary)return;stop();x0=e.clientX;dir=0;try{st.setPointerCapture(e.pointerId)}catch(_){}};
   st.onpointermove=e=>{if(x0===null||!e.isPrimary)return;const dx=e.clientX-x0,w=st.clientWidth;if(!dir){if(Math.abs(dx)<8)return;dir=dx<0?1:-1;if(!begin(dir)){dir=0;x0=null;return}rustle()}a=dir>0?Math.min(1,Math.max(0,-dx/w/1.1)):1-Math.min(1,Math.max(0,dx/w/1.1));pose(a)};
-  st.onpointerup=e=>{if(x0===null||!e.isPrimary)return;x0=null;if(!dir){const r=st.getBoundingClientRect();turn(e.clientX-r.left<r.width*.3?-1:1);return}const go=dir>0?a>.22:a<.78,end=go?(dir>0?1:0):(dir>0?0:1),d=dir;run(a,end,()=>{if(go)n+=d;rest()})};
+  st.onpointerup=e=>{if(x0===null||!e.isPrimary)return;x0=null;if(!dir){if(n===P.length-1){$('env').checked=true;return}const r=st.getBoundingClientRect();turn(e.clientX-r.left<r.width*.3?-1:1);return}const go=dir>0?a>.22:a<.78,end=go?(dir>0?1:0):(dir>0?0:1),d=dir;run(a,end,()=>{if(go)n+=d;rest()})};
   st.onpointercancel=()=>{x0=null;dir=0;rest()};
   function stop(){clearInterval(auto);auto=0;$('au').textContent='▶'}
   $('au').onclick=()=>{if(auto)return stop();$('au').textContent='❚❚';auto=setInterval(()=>{if(!turn(1)&&n>=P.length-1)stop()},3500)};
@@ -1756,12 +1758,12 @@ function bookViewer(){
   P.forEach((p,i)=>{if(p.title){const b=document.createElement('button');b.className='ch';b.textContent=p.title+'  ·  '+(i+1);b.onclick=()=>{close_();jump(i)};$('ls').append(b)}
     const t=document.createElement('img');t.src=p.src;t.onclick=()=>{close_();jump(i)};$('th').append(t)});
   const close_=()=>$('toc').classList.remove('on');$('ib').onclick=()=>{stop();$('toc').classList.add('on')};$('ic').onclick=close_;
-  $('cover').onclick=()=>{rustle();$('cover').classList.add('open');setTimeout(()=>$('cover').style.display='none',1200)};
+  $('cover').onclick=()=>{if(!chose){au.play().then(()=>mb.textContent='🎵').catch(()=>{})}rustle();$('cover').classList.add('open');setTimeout(()=>$('cover').style.display='none',1200)};
   document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
   rest();
 }
 function bookHTML(){
-  const pages=window.HP.map(c=>{let s=c;if(c.width>1100){s=document.createElement('canvas');s.width=1100;s.height=Math.round(1100*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height)}return{title:c.tl||'',src:s.toDataURL('image/jpeg',.82)}});
+  const L=lux(),pages=[...window.HP,envPage()].map(c=>{let s=c;if(c.width>1100){s=document.createElement('canvas');s.width=1100;s.height=Math.round(1100*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height)}return{title:c.tl||'',src:s.toDataURL('image/jpeg',.82)}});
   const D={pages,en:window.RL==='en',name:$('name').value.trim(),dob:$('dd').value+'/'+$('mm').value+'/'+$('yy').value,by:$('by').value||'Kommal N Aggarwal',phone:$('phone').value||'8373931251'};
   const css=`*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(circle at 50% 35%,#0b55e0,#000b22 80%);font-family:Georgia,serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100dvh}
@@ -1793,13 +1795,58 @@ body>i{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe9a6;
 <div id="toc"><button id="ic" style="margin:44px auto 0">‹ ✕</button><h3 id="ih"></h3><div id="ls"></div><h3 id="ah"></h3><div id="th"></div></div>
 <div id="zo"><div id="zs"><img id="zi"></div><div id="zc"><button id="zl">➖</button><button id="zp">➕</button><button id="zx">✕</button></div></div>
 <div id="cover"><div id="cv"><div class="om">ॐ</div><div id="ct"></div><div id="cn"></div><div id="cs"></div><div id="co"></div><div id="cb"></div></div></div>`;
-  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+html+'<script>window.BOOK='+JSON.stringify(D).replace(/</g,'\\u003c')+';('+bookViewer+')()<\/script></body></html>';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+L.css+'\n#book{width:min(90vw,calc((100dvh - 210px)*.707))}body{padding-top:44px}</style></head><body>'+L.head+html+L.tail+'<script>window.BOOK='+JSON.stringify(D).replace(/</g,'\\u003c')+';('+bookViewer+')()<\/script></body></html>';
 }
+// ---- शाही सजावट: entry, लिफ़ाफ़ा, धुन ----
+function dhun(){ // तानपूरा + घंटी, 8 सेकंड का बिना जोड़ वाला loop
+  if(window.DHUN)return window.DHUN;
+  const R=16000,N=R*8,a=new Float32Array(N),add=(t0,len,fn)=>{for(let i=0;i<len*R;i++){const t=i/R;a[(Math.round(t0*R)+i)%N]+=fn(t)}};
+  [204.125,272.25,272.25,136.125].forEach((f,k)=>add(k*2,5,t=>{let v=0;for(let h=1;h<=7;h++)v+=Math.sin(2*Math.PI*f*h*t)/(h*1.3)*Math.exp(-t*(.45+h*.08));return v*.16*Math.min(1,t*40)*Math.min(1,(5-t)*2)}));
+  for(const b of[0,4])add(b+1,3,t=>(Math.sin(2*Math.PI*880*t)+.6*Math.sin(2*Math.PI*1318*t)+.35*Math.sin(2*Math.PI*2217*t))*.07*Math.exp(-t*2.2)*Math.min(1,t*300)*Math.min(1,(3-t)*4));
+  const buf=new ArrayBuffer(44+N*2),d=new DataView(buf),w=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');d.setUint32(4,36+N*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,R,true);d.setUint32(28,R*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,N*2,true);
+  let m=0;for(const v of a)m=Math.max(m,Math.abs(v));for(let i=0;i<N;i++)d.setInt16(44+i*2,a[i]/m*20000,true);
+  let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+  return window.DHUN='data:audio/wav;base64,'+btoa(s)}
+function envPage(){
+  const E=window.RL==='en',w=1240,h=1754,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  const g=x.createRadialGradient(w/2,800,80,w/2,870,1200);g.addColorStop(0,'#1a71ff');g.addColorStop(1,'#00183e');x.fillStyle=g;x.fillRect(0,0,w,h);x.strokeStyle='#ffd76a';x.lineWidth=8;x.strokeRect(36,36,w-72,h-72);x.lineWidth=2;x.strokeRect(58,58,w-116,h-116);
+  x.fillStyle='#fdf3d8';x.fillRect(170,620,900,580);x.strokeStyle='#c9a24a';x.lineWidth=5;x.strokeRect(170,620,900,580);x.beginPath();x.moveTo(170,620);x.lineTo(620,950);x.lineTo(1070,620);x.stroke();x.beginPath();x.moveTo(170,1200);x.lineTo(500,862);x.moveTo(1070,1200);x.lineTo(740,862);x.stroke();
+  x.fillStyle='#b3171f';x.beginPath();x.arc(620,950,105,0,7);x.fill();x.strokeStyle='#e9737a';x.lineWidth=6;x.beginPath();x.arc(620,950,82,0,7);x.stroke();x.fillStyle='#ffe3a8';x.textAlign='center';x.textBaseline='middle';x.font='110px serif';x.fillText('ॐ',620,955);
+  x.fillStyle='#ffffff';x.font=FN(70);x.fillText(E?'A message for you':'आपके लिए एक संदेश',w/2,360);x.font=FN(46);x.fillStyle='#ffe9a6';x.fillText(E?'✦ Tap to break the seal ✦':'✦ छूकर मोहर खोलें ✦',w/2,1390);x.fillStyle='#ffffff';x.font=FN(40);x.fillText('— '+($('by').value||'Kommal N Aggarwal'),w/2,1560);
+  c.tl=E?'A message for you':'आपके लिए संदेश';return c}
+function lux(){
+  const E=window.RL==='en',X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const name=$('name').value.trim(),by=$('by').value||'Kommal N Aggarwal',first=name.split(/\s+/)[0];
+  const msg=(window.DMSG&&window.DMSG.k===name?window.DMSG.t.trim():'')||(E?'Dear '+first+',\n\nMay your coming days bring peace, good health and success. Keep faith in your effort, and do get in touch whenever you have a question.':first+' जी,\n\nआपके आने वाले दिन सुख, अच्छी सेहत और सफलता लेकर आएँ। अपनी मेहनत पर भरोसा रखें, और कोई भी सवाल हो तो बेझिझक संपर्क करें।');
+  const wheel=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map((z,i)=>'<i style="transform:rotate('+i*30+'deg) translateY(calc(var(--r) * -1))">'+z+'&#xFE0E;</i>').join('');
+  return{
+  head:'<input type="checkbox" id="env"><input type="checkbox" id="sk">',
+  tail:'<label class="en" for="sk"><div class="wh">'+wheel+'<b>ॐ</b></div><h2>'+X(name)+'</h2><p>'+(E?'Your book of life':'आपका जीवन ग्रंथ')+'</p></label>'+
+    '<div class="ev"><div class="eb"><div class="lt"><div>'+X(msg).replace(/\n/g,'<br>')+'<br><br><em>— '+X(by)+'</em></div></div><div class="bk2"></div><div class="fl"></div><div class="fr"></div><div class="se l">ॐ</div><div class="se r">ॐ</div></div><label class="ex" for="env">✕</label></div>'+
+    '<div class="mu"><audio controls loop preload="auto" src="'+dhun()+'"></audio></div>',
+  css:`#env,#sk{position:absolute;opacity:0;pointer-events:none}
+.en{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#0b47c4,#000714 75%);color:#fff;animation:gone .9s ease 4.2s forwards;cursor:pointer}
+#sk:checked~.en{display:none}@keyframes gone{to{opacity:0;visibility:hidden}}
+.wh{--r:31vmin;position:relative;width:74vmin;height:74vmin;animation:spin 9s linear infinite,grow 1.6s ease-out}.wh:before,.wh:after{content:'';position:absolute;inset:0;border:2px solid #ffd76a;border-radius:50%;box-shadow:0 0 40px #ffd76a66,inset 0 0 40px #ffd76a44}.wh:after{inset:12vmin;border-width:1px}
+.wh i{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;margin:-4vmin;line-height:8vmin;font-style:normal;font-size:5.5vmin;color:#ffd76a}.wh b{animation:spin 9s linear infinite reverse;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22vmin;font-weight:400;color:#ffe9a6;text-shadow:0 0 30px #ffd76a}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes grow{from{opacity:0;scale:.2}}@keyframes up{from{opacity:0;transform:translateY(30px);letter-spacing:10px}}
+.en h2{margin:24px 12px 4px;font-size:8vmin;font-weight:400;color:#ffd76a;animation:up 1.4s ease 1.2s both}.en p{margin:0;font-size:4.2vmin;animation:up 1.2s ease 2.2s both}
+.ev{position:fixed;inset:0;z-index:200;background:#000a20f2;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}#env:checked~.ev{visibility:visible;opacity:1}
+.eb{position:relative;width:86vmin;max-width:430px;height:56vmin;max-height:280px;margin-top:18vh;perspective:900px}
+.bk2,.fr{position:absolute;inset:0;border-radius:8px}.bk2{background:#e7d29c;z-index:1}.fr{z-index:3;background:linear-gradient(32deg,#fdf3d8 49.6%,#0000 50%) left/50% 100% no-repeat,linear-gradient(-32deg,#f8ebc6 49.6%,#0000 50%) right/50% 100% no-repeat,linear-gradient(#0000 55%,#fbf0cf 55%);filter:drop-shadow(0 -2px 3px #0004)}
+.fl{position:absolute;left:0;right:0;top:0;height:58%;z-index:5;background:#f3e2b2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease .5s,z-index 0s 1s}
+.se{position:absolute;z-index:6;left:50%;top:58%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#b3171f;color:#ffe3a8;font-size:34px;line-height:62px;text-align:center;box-shadow:0 4px 12px #0007;border:2px solid #e9737a;transition:transform .7s ease,opacity .4s .4s}.se.l{clip-path:inset(0 50% 0 0)}.se.r{clip-path:inset(0 0 0 50%)}
+.lt{position:absolute;left:5%;right:5%;bottom:6%;height:88%;z-index:2;background:#fffdf5;border:2px solid #c9a24a;border-radius:6px;overflow:auto;color:#3a2a00;transition:height .9s ease 1.2s,z-index 0s 1.2s}.lt div{padding:18px;font-size:17px;line-height:1.7;text-align:center}
+#env:checked~.ev .se.l{transform:translate(-60px,30px) rotate(-35deg);opacity:0}#env:checked~.ev .se.r{transform:translate(60px,30px) rotate(35deg);opacity:0}
+#env:checked~.ev .fl{transform:rotateX(180deg);z-index:0}#env:checked~.ev .lt{height:62vh;z-index:4}
+.ex{position:absolute;bottom:22px;left:50%;margin-left:-27px;width:54px;height:54px;border-radius:50%;background:#0057e3;border:2px solid #ffd76a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+.mu{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:110}.mu audio{width:200px;height:34px}.mu button{width:44px;height:44px;border-radius:50%;background:#ffffff1f;border:1px solid #ffd76a99;color:#fff;font-size:19px;padding:0}`}}
 // डाउनलोड वाली किताब: बिना JavaScript के भी चलती है (फ़ोन का साधारण HTML viewer)
 function bookFile(){
   const E=window.RL==='en',T=(h,e)=>E?e:h,X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const name=$('name').value.trim(),dob=$('dd').value+'/'+$('mm').value+'/'+$('yy').value,by=$('by').value||'Kommal N Aggarwal',phone=$('phone').value||'8373931251';
-  const pages=window.HP.map(c=>{const w=Math.min(1050,c.width),s=document.createElement('canvas');s.width=w;s.height=Math.round(w*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);return{t:c.tl||'',src:s.toDataURL('image/jpeg',.8)}}),N=pages.length;
+  const L=lux(),pages=[...window.HP,envPage()].map(c=>{const w=Math.min(1050,c.width),s=document.createElement('canvas');s.width=w;s.height=Math.round(w*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);return{t:c.tl||'',src:s.toDataURL('image/jpeg',.8)}}),N=pages.length;
   const wa='https://wa.me/91'+phone.replace(/\D/g,'').slice(-10);
   let css=`*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#001445;font-family:Georgia,serif;color:#fff}
 input{position:absolute;opacity:0;pointer-events:none}label{cursor:pointer}
@@ -1825,7 +1872,7 @@ input{position:absolute;opacity:0;pointer-events:none}label{cursor:pointer}
   let inputs='<input type="radio" name="z" id="z0" checked><input type="radio" name="z" id="z1"><input type="radio" name="z" id="z2"><input type="radio" name="s" id="sc" checked><input type="radio" name="s" id="si">',book='',bars='';
   pages.forEach((p,i)=>{
     inputs+='<input type="radio" name="s" id="s'+i+'">';const prev=i?'s'+(i-1):'sc',next='s'+Math.min(N-1,i+1);
-    book+='<div class="p p'+i+'" style="z-index:'+(N-i)+'"><img alt="'+(i+1)+'" src="'+p.src+'"><label class="pl" for="'+prev+'"></label><label class="nl" for="'+next+'"></label></div>';
+    book+='<div class="p p'+i+'" style="z-index:'+(N-i)+'"><img alt="'+(i+1)+'" src="'+p.src+'"><label class="pl" for="'+prev+'"></label><label class="nl" for="'+(i===N-1?'env':next)+'"'+(i===N-1?' style="width:100%"':'')+'></label></div>';
     bars+='<div class="br b'+i+'"><label for="si">☰</label><label for="'+prev+'">‹</label><span>'+(i+1)+' / '+N+'</span><label for="'+next+'">›</label><label for="z1">🔍</label><a href="'+wa+'">WhatsApp</a></div>';
     const s='#s'+i+':checked~.w ',near=[i-1,i,i+1].filter(k=>k>=0&&k<N);
     css+=near.map(k=>s+'.p'+k+' img').join(',')+'{display:block}'+s+'.p'+i+','+s+'.p'+(i+1)+'{visibility:visible;transition:transform .8s ease-in-out,opacity .3s}'+s+'.b'+i+'{display:flex}';
@@ -1834,8 +1881,8 @@ input{position:absolute;opacity:0;pointer-events:none}label{cursor:pointer}
   const toc='<div class="toc"><h3>'+T('विषय सूची','Contents')+'</h3>'+pages.map((p,i)=>p.t?'<label class="ch" for="s'+i+'">'+X(p.t)+' · '+(i+1)+'</label>':'').join('')+'<h3>'+T('पन्ना नंबर','Page number')+'</h3>'+pages.map((p,i)=>'<label class="nu" for="s'+i+'">'+(i+1)+'</label>').join('')+'</div>';
   const cover='<label class="cover" for="s0"><div class="cv"><div class="om">ॐ</div><h1>'+T('जीवन ग्रंथ','The Book of Your Life')+'</h1><b>'+X(name)+'</b><p>'+T('जन्म तारीख : ','Date of Birth : ')+X(dob)+'</p><p class="go">✦ '+T('खोलने के लिए छुएँ','Tap to open')+' ✦</p><p>'+X(by)+' · '+X(phone)+'</p></div></label>';
   // JavaScript चलता हो तो ऊँगली से swipe भी
-  const js="var x=null;addEventListener('touchstart',function(e){x=e.touches[0].clientX});addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x,c=document.querySelector('input[name=s]:checked').id;x=null;if(!document.getElementById('z0').checked||Math.abs(d)<50||c==='sc'||c==='si')return;var n=+c.slice(1)+(d<0?1:-1),el=document.getElementById(n<0?'sc':'s'+n);if(el){el.checked=true;e.preventDefault()}})";
-  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+inputs+'<div class="w"><div class="bk">'+book+'</div>'+bars+'<div class="zb"><label for="z1">➖</label><label for="z2">➕</label><label for="z0">✕</label></div></div>'+toc+cover+'<script>'+js+'<\/script></body></html>';
+  const js="var x=null;addEventListener('touchstart',function(e){x=e.touches[0].clientX});addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x,c=document.querySelector('input[name=s]:checked').id;x=null;if(document.getElementById('env').checked||!document.getElementById('z0').checked||Math.abs(d)<50||c==='sc'||c==='si')return;var n=+c.slice(1)+(d<0?1:-1),el=document.getElementById(n<0?'sc':'s'+n);if(el){el.checked=true;e.preventDefault()}});var m=document.querySelector('.mu'),au=m.querySelector('audio'),bt=document.createElement('button'),st=0;au.controls=false;au.volume=.6;bt.textContent='🎵';m.appendChild(bt);bt.onclick=function(){st=1;au.paused?au.play():au.pause();bt.textContent=au.paused?'🔇':'🎵'};addEventListener('click',function(e){if(!st&&e.target!==bt){st=1;au.play().catch(function(){st=0})}},true)";
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+L.css+'\n.w{padding-top:44px}.bk{width:88vw;height:calc(88vw*1.4145)}@media (min-aspect-ratio:3/5){.bk{height:calc(100vh - 160px);width:calc((100vh - 160px)*.707)}}</style></head><body>'+L.head+inputs+'<div class="w"><div class="bk">'+book+'</div>'+bars+'<div class="zb"><label for="z1">➖</label><label for="z2">➕</label><label for="z0">✕</label></div></div>'+toc+cover+L.tail+'<script>'+js+'<\/script></body></html>';
 }
 function openBook(){
   const src=bookHTML(),o=document.createElement('div'),f=document.createElement('iframe');
@@ -1849,7 +1896,7 @@ const box=document.createElement('div');box.id='hp';$('out').before(box);
 const clear=()=>{box.textContent=''};
 const render=()=>{clear();const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:8px 0';
   for(const[v,t]of[['hi','हिंदी'],['en','English']]){const k=document.createElement('button');k.type='button';k.textContent=(window.RL===v?'✓ ':'')+t;k.style.cssText='flex:1;min-height:48px;border-radius:12px;border:2px solid #0057e3;font-weight:700;background:'+(window.RL===v?'#0057e3':'#ffffff')+';color:'+(window.RL===v?'#ffffff':'#0057e3');k.onclick=()=>{window.RL=v;render()};bar.append(k)}
-  window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';const pb=dlBtn(()=>$('pdf').click()),sb=dlBtn(()=>{window.PDFLIST=build(true);$('pdf').click()});pb.textContent='⬇️ Premium Report (PDF)';sb.textContent='⚡ Short Report (PDF)';const po=dlBtn(()=>{const a=document.createElement('a');a.download='Naam-Poster.png';a.href=window.POSTER.toDataURL('image/png');a.click()});po.textContent='🖼️ Naam Poster (Frame)';const kb=dlBtn(()=>openBook());kb.textContent='📖 शाही किताब · Book View';box.append(bar,kb,pb,sb,lk,po,...window.HP);};
+  window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';const pb=dlBtn(()=>$('pdf').click()),sb=dlBtn(()=>{window.PDFLIST=build(true);$('pdf').click()});pb.textContent='⬇️ Premium Report (PDF)';sb.textContent='⚡ Short Report (PDF)';const po=dlBtn(()=>{const a=document.createElement('a');a.download='Naam-Poster.png';a.href=window.POSTER.toDataURL('image/png');a.click()});po.textContent='🖼️ Naam Poster (Frame)';const kb=dlBtn(()=>openBook());kb.textContent='📖 शाही किताब · Book View';const nm=$('name').value.trim(),ta=document.createElement('textarea');ta.rows=3;ta.placeholder='✉️ लिफ़ाफ़े में दीदी का संदेश (खाली छोड़ें तो शुभकामना जाएगी)';ta.value=window.DMSG&&window.DMSG.k===nm?window.DMSG.t:'';ta.oninput=()=>window.DMSG={k:nm,t:ta.value};box.append(bar,ta,kb,pb,sb,lk,po,...window.HP);};
 const orig=$('f').onsubmit;
 $('f').onsubmit=async e=>{e.preventDefault();clear();$('out').hidden=false;await orig(e);if($('pdf').hidden)return;
   await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
@@ -1887,5 +1934,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v28</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v29</div>
 </body></html>
