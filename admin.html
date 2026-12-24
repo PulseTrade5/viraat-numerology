@@ -1739,6 +1739,7 @@ function bookViewer(){
   function stop(){clearInterval(auto);auto=0;$('au').textContent='▶'}
   $('au').onclick=()=>{if(auto)return stop();$('au').textContent='❚❚';auto=setInterval(()=>{if(!turn(1)&&n>=P.length-1)stop()},3500)};
   $('pv').onclick=()=>{stop();turn(-1)};$('nx').onclick=()=>{stop();turn(1)};
+  let zoom=2;const setz=v=>{zoom=Math.max(1,Math.min(4,v));$('zi').style.width=zoom*100+'%'};$('zm').onclick=()=>{stop();$('zi').src=P[n].src;setz(2);$('zo').classList.add('on');$('zs').scrollTo(0,0)};$('zp').onclick=()=>setz(zoom+.5);$('zl').onclick=()=>setz(zoom-.5);$('zx').onclick=()=>$('zo').classList.remove('on');
   $('sd').onclick=()=>{snd^=1;$('sd').textContent=snd?'🔊':'🔇'};
   $('wa').href='https://wa.me/91'+D.phone.replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(T('नमस्ते, मैंने अपनी रिपोर्ट देखी। परामर्श लेना है। — ','Hello, I have seen my report and would like a consultation. — ')+D.name);
   $('ih').textContent=T('विषय सूची','Contents');$('ah').textContent=T('सभी पन्ने','All pages');
@@ -1750,7 +1751,7 @@ function bookViewer(){
   rest();
 }
 function bookHTML(){
-  const pages=window.HP.map(c=>{let s=c;if(c.width>900){s=document.createElement('canvas');s.width=900;s.height=Math.round(900*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height)}return{title:c.tl||'',src:s.toDataURL('image/jpeg',.82)}});
+  const pages=window.HP.map(c=>{let s=c;if(c.width>1100){s=document.createElement('canvas');s.width=1100;s.height=Math.round(1100*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height)}return{title:c.tl||'',src:s.toDataURL('image/jpeg',.82)}});
   const D={pages,en:window.RL==='en',name:$('name').value.trim(),dob:$('dd').value+'/'+$('mm').value+'/'+$('yy').value,by:$('by').value||'Kommal N Aggarwal',phone:$('phone').value||'8373931251'};
   const css=`*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(circle at 50% 35%,#0b55e0,#000b22 80%);font-family:Georgia,serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100dvh}
@@ -1764,7 +1765,8 @@ body>i{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe9a6;
 #face,#rev{backface-visibility:hidden}#rev{position:absolute;inset:0;transform:rotateY(180deg);background:linear-gradient(270deg,#c3d3f2,#f7faff 40%,#dde8fc)}
 #rev:after{content:'ॐ';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30vw;color:#0057e31a}
 #shade{position:absolute;inset:0;background:linear-gradient(90deg,#0000 40%,#0007);opacity:0;pointer-events:none;backface-visibility:hidden}
-.bar{display:flex;gap:6px;align-items:center;z-index:2;white-space:nowrap}button,a.w{background:#ffffff1f;color:#fff;border:1px solid #ffd76a99;border-radius:24px;min-width:44px;height:44px;font-size:17px;padding:0 12px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}a.w{background:#1faa55;border-color:#1faa55;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;z-index:2;white-space:nowrap}
+#zo{position:fixed;inset:0;z-index:6;background:#000b22;display:none}#zo.on{display:block}#zs{position:absolute;inset:0;overflow:auto;padding-bottom:90px}#zi{display:block;width:200%;max-width:none}#zc{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:14px}#zc button{width:54px;height:54px;border-radius:50%;background:#0057e3}button,a.w{background:#ffffff1f;color:#fff;border:1px solid #ffd76a99;border-radius:24px;min-width:44px;height:44px;font-size:17px;padding:0 12px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}a.w{background:#1faa55;border-color:#1faa55;font-size:14px}
 #line{width:min(70vw,320px);height:3px;background:#ffffff33;border-radius:3px}#pr{height:100%;background:#ffd76a;border-radius:3px;transition:width .4s}
 #cover{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0a3fae,#000714 80%);perspective:2000px;transition:opacity .5s .7s;cursor:pointer}
 #cv{width:min(84vw,calc(88dvh*.68));aspect-ratio:.68;border-radius:8px 18px 18px 8px;background:linear-gradient(135deg,#0b3c9e,#041a52 60%,#0b3c9e);border-left:14px solid #b98f2c;box-shadow:0 30px 80px #000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px;position:relative;transform-origin:left;transition:transform 1.2s cubic-bezier(.5,0,.3,1)}
@@ -1776,8 +1778,9 @@ body>i{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe9a6;
 .ch{width:100%;max-width:440px;margin:8px auto;border-radius:12px;font-size:16px}#th{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}#th img{width:100%;border-radius:4px;cursor:pointer}`;
   const html=`<div id="book"><div id="stage"><div id="under"></div><div id="cast"></div><div id="leaf"><div id="face"><div id="shade"></div></div><div id="rev"></div></div></div></div>
 <div id="line"><div id="pr"></div></div>
-<div class="bar"><button id="ib">☰</button><button id="pv">‹</button><span id="no"></span><button id="nx">›</button><button id="au">▶</button><button id="sd">🔊</button><a class="w" id="wa" target="_blank">WhatsApp</a></div>
+<div class="bar"><button id="ib">☰</button><button id="pv">‹</button><span id="no"></span><button id="nx">›</button><button id="au">▶</button><button id="sd">🔊</button><button id="zm">🔍</button><a class="w" id="wa" target="_blank">WhatsApp</a></div>
 <div id="toc"><button id="ic" style="margin:44px auto 0">‹ ✕</button><h3 id="ih"></h3><div id="ls"></div><h3 id="ah"></h3><div id="th"></div></div>
+<div id="zo"><div id="zs"><img id="zi"></div><div id="zc"><button id="zl">➖</button><button id="zp">➕</button><button id="zx">✕</button></div></div>
 <div id="cover"><div id="cv"><div class="om">ॐ</div><div id="ct"></div><div id="cn"></div><div id="cs"></div><div id="co"></div><div id="cb"></div></div></div>`;
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+html+'<script>window.BOOK='+JSON.stringify(D).replace(/</g,'\\u003c')+';('+bookViewer+')()<\/script></body></html>';
 }
@@ -1785,7 +1788,7 @@ body>i{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe9a6;
 function bookFile(){
   const E=window.RL==='en',T=(h,e)=>E?e:h,X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const name=$('name').value.trim(),dob=$('dd').value+'/'+$('mm').value+'/'+$('yy').value,by=$('by').value||'Kommal N Aggarwal',phone=$('phone').value||'8373931251';
-  const pages=window.HP.map(c=>{const w=Math.min(800,c.width),s=document.createElement('canvas');s.width=w;s.height=Math.round(w*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);return{t:c.tl||'',src:s.toDataURL('image/jpeg',.8)}}),N=pages.length;
+  const pages=window.HP.map(c=>{const w=Math.min(1050,c.width),s=document.createElement('canvas');s.width=w;s.height=Math.round(w*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);return{t:c.tl||'',src:s.toDataURL('image/jpeg',.8)}}),N=pages.length;
   const wa='https://wa.me/91'+phone.replace(/\D/g,'').slice(-10);
   let css=`*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#001445;font-family:Georgia,serif;color:#fff}
 input{position:absolute;opacity:0;pointer-events:none}label{cursor:pointer}
@@ -1800,24 +1803,28 @@ input{position:absolute;opacity:0;pointer-events:none}label{cursor:pointer}
 .toc{display:none;position:fixed;inset:0;z-index:90;background:#00102e;overflow:auto;padding:20px;text-align:center}.toc h3{color:#ffd76a}.toc .ch{display:block;max-width:440px;margin:8px auto;padding:12px;border:1px solid #ffd76a;border-radius:12px}.toc .nu{display:inline-block;width:52px;padding:12px 0;margin:4px;border:1px solid #ffffff55;border-radius:10px}
 #sc:checked~.cover{visibility:visible;opacity:1;transition:none}#si:checked~.toc{display:block}#sc:not(:checked)~.cover .cv{transform:perspective(2000px) rotateY(-120deg)}
 #sc:checked~.w .p0{visibility:visible;transition:none}#sc:checked~.w .p0 img{display:block}
+.zb{display:none;position:fixed;left:0;right:0;bottom:12px;z-index:60;justify-content:center;gap:14px}.zb label{width:54px;height:54px;border-radius:50%;background:#0057e3;border:2px solid #ffd76a;display:flex;align-items:center;justify-content:center;font-size:22px}
+#z1:checked~.w .zb,#z2:checked~.w .zb{display:flex}#z1:checked~.w .br,#z2:checked~.w .br{display:none!important}#z1:checked~.w .p label,#z2:checked~.w .p label{display:none}
+#z1:checked~.w .bk,#z2:checked~.w .bk{position:fixed;top:0;left:0;right:0;bottom:0;width:auto;height:auto;max-width:none;max-height:none;overflow:auto;-webkit-overflow-scrolling:touch;z-index:50;border:0;border-radius:0;perspective:none;background:#000b22;padding-bottom:90px}
 @media (min-aspect-ratio:3/5){.bk{height:calc(100vh - 110px);width:calc((100vh - 110px)*.707)}.cv{height:88vh;width:60.7vh}}
 @media (max-height:620px){.cv .om{width:70px;height:70px;line-height:66px;font-size:36px}.cv h1{font-size:21px;margin:8px 0 4px}.cv b{font-size:22px}.cv p{margin:4px 0;font-size:13px}.cv .go{margin:8px 0}}
 @media (min-width:600px) and (min-height:800px){.cv .om{width:170px;height:170px;line-height:164px;font-size:94px}.cv h1{font-size:46px}.cv b{font-size:50px}.cv p{font-size:25px}.br label,.br a{height:56px;min-width:60px;font-size:22px}.br span{font-size:20px}}
 @media (max-width:340px){.br{gap:4px}.br label{min-width:40px}}
 @media (max-height:460px){.br{margin-top:6px}.br label,.br a{height:36px}.bk{height:calc(100vh - 56px);width:calc((100vh - 56px)*.707)}.cv{height:92vh;width:64vh;padding:10px}.cv .om{display:none}}`;
-  let inputs='<input type="radio" name="s" id="sc" checked><input type="radio" name="s" id="si">',book='',bars='';
+  let inputs='<input type="radio" name="z" id="z0" checked><input type="radio" name="z" id="z1"><input type="radio" name="z" id="z2"><input type="radio" name="s" id="sc" checked><input type="radio" name="s" id="si">',book='',bars='';
   pages.forEach((p,i)=>{
     inputs+='<input type="radio" name="s" id="s'+i+'">';const prev=i?'s'+(i-1):'sc',next='s'+Math.min(N-1,i+1);
     book+='<div class="p p'+i+'" style="z-index:'+(N-i)+'"><img alt="'+(i+1)+'" src="'+p.src+'"><label class="pl" for="'+prev+'"></label><label class="nl" for="'+next+'"></label></div>';
-    bars+='<div class="br b'+i+'"><label for="si">☰</label><label for="'+prev+'">‹</label><span>'+(i+1)+' / '+N+'</span><label for="'+next+'">›</label><a href="'+wa+'">WhatsApp</a></div>';
+    bars+='<div class="br b'+i+'"><label for="si">☰</label><label for="'+prev+'">‹</label><span>'+(i+1)+' / '+N+'</span><label for="'+next+'">›</label><label for="z1">🔍</label><a href="'+wa+'">WhatsApp</a></div>';
     const s='#s'+i+':checked~.w ',near=[i-1,i,i+1].filter(k=>k>=0&&k<N);
     css+=near.map(k=>s+'.p'+k+' img').join(',')+'{display:block}'+s+'.p'+i+','+s+'.p'+(i+1)+'{visibility:visible;transition:transform .8s ease-in-out,opacity .3s}'+s+'.b'+i+'{display:flex}';
+    ['1','2'].forEach(z=>{const q='#z'+z+':checked~#s'+i+':checked~.w ';css+=q+'.p:not(.p'+i+'){display:none}'+q+'.p'+i+'{position:relative;width:'+(z==='1'?200:320)+'%;height:auto;transition:none;transform:none}'+q+'.p'+i+' img{height:auto}'});
     if(i)css+=s+'.p:nth-child(-n+'+i+'){transform:rotateY(-130deg);opacity:0;pointer-events:none}'+s+'.p'+(i-1)+'{visibility:visible}'});
   const toc='<div class="toc"><h3>'+T('विषय सूची','Contents')+'</h3>'+pages.map((p,i)=>p.t?'<label class="ch" for="s'+i+'">'+X(p.t)+' · '+(i+1)+'</label>':'').join('')+'<h3>'+T('पन्ना नंबर','Page number')+'</h3>'+pages.map((p,i)=>'<label class="nu" for="s'+i+'">'+(i+1)+'</label>').join('')+'</div>';
   const cover='<label class="cover" for="s0"><div class="cv"><div class="om">ॐ</div><h1>'+T('जीवन ग्रंथ','The Book of Your Life')+'</h1><b>'+X(name)+'</b><p>'+T('जन्म तारीख : ','Date of Birth : ')+X(dob)+'</p><p class="go">✦ '+T('खोलने के लिए छुएँ','Tap to open')+' ✦</p><p>'+X(by)+' · '+X(phone)+'</p></div></label>';
   // JavaScript चलता हो तो ऊँगली से swipe भी
-  const js="var x=null;addEventListener('touchstart',function(e){x=e.touches[0].clientX});addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x,c=document.querySelector('input:checked').id;x=null;if(Math.abs(d)<50||c==='sc'||c==='si')return;var n=+c.slice(1)+(d<0?1:-1),el=document.getElementById(n<0?'sc':'s'+n);if(el){el.checked=true;e.preventDefault()}})";
-  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+inputs+'<div class="w"><div class="bk">'+book+'</div>'+bars+'</div>'+toc+cover+'<script>'+js+'<\/script></body></html>';
+  const js="var x=null;addEventListener('touchstart',function(e){x=e.touches[0].clientX});addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x,c=document.querySelector('input[name=s]:checked').id;x=null;if(!document.getElementById('z0').checked||Math.abs(d)<50||c==='sc'||c==='si')return;var n=+c.slice(1)+(d<0?1:-1),el=document.getElementById(n<0?'sc':'s'+n);if(el){el.checked=true;e.preventDefault()}})";
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+inputs+'<div class="w"><div class="bk">'+book+'</div>'+bars+'<div class="zb"><label for="z1">➖</label><label for="z2">➕</label><label for="z0">✕</label></div></div>'+toc+cover+'<script>'+js+'<\/script></body></html>';
 }
 function openBook(){
   const src=bookHTML(),o=document.createElement('div'),f=document.createElement('iframe');
@@ -1867,5 +1874,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v26</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v27</div>
 </body></html>
