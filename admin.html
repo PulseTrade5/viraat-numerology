@@ -160,6 +160,7 @@ if(h===H){try{sessionStorage.va=H}catch(x){}d.classList.add('ok')}else document.
 <div style="display:flex;gap:6px"><button type="button" id="rexp">बैकअप लें · Backup</button><button type="button" id="rimp">बैकअप लाएँ · Restore</button></div>
 <input id="rfile" type="file" accept=".json" hidden><p id="rmsg"></p><p class="en">रिकॉर्ड सिर्फ़ इसी फ़ोन/ब्राउज़र में रहते हैं। समय-समय पर बैकअप लें।</p></div>
 <details class="c"><summary>अपने नोट्स लिखें · Add your own notes (1–9)</summary><div id="notes"></div></details>
+<details class="c" id="jodi"><summary>💑 जोड़ी मिलान रिपोर्ट · Couple Match Report</summary><label>किसलिए · Type</label><select id="jk"><option value="love">शादी / रिश्ता · Marriage</option><option value="biz">बिज़नेस पार्टनर · Business partner</option></select><p><b>पहला व्यक्ति (लड़का) · Person 1</b></p><input id="jan" placeholder="नाम · Name"><label>जन्म तारीख · Date of birth</label><input id="jad" type="date"><label>जन्म समय (पता हो तो) · Birth time</label><input id="jat" type="time"><p><b>दूसरा व्यक्ति (लड़की) · Person 2</b></p><input id="jbn" placeholder="नाम · Name"><label>जन्म तारीख · Date of birth</label><input id="jbd" type="date"><label>जन्म समय (पता हो तो) · Birth time</label><input id="jbt" type="time"><p><button type="button" id="jh" class="dlb">रिपोर्ट बनाएँ (हिंदी)</button> <button type="button" id="je" class="dlb">Make Report (English)</button></p><p id="jm"></p><div id="jo"></div></details>
 <div id="out"></div>
 <button id="pdf" type="button" hidden>PDF रिपोर्ट सेव करें · Save PDF report</button>
 <p id="msg"></p>
@@ -1635,6 +1636,84 @@ function build(short){
 }
 const goldPages=pages;
 const dlBtn=fn=>{const t=document.createElement('button');t.type='button';t.className='dlb';t.textContent='⬇️ Download Report (PDF)';t.onclick=fn;return t};
+(()=>{
+const g=id=>document.getElementById(id);
+const F=[[1,2,4],[0,3],[0,1,4],[0,5],[0,1,2],[3,6],[3,5]],E=[[5,6],[],[3],[1],[3,5],[0,1],[0,1,2]];
+const lordN=[,0,1,4,7,3,5,8,6,2];
+const LORD=[2,5,3,1,0,3,5,2,4,6,6,4];
+const TIP=[,
+ [['अहं और अपनी बात मनवाना','Ego and wanting the last word'],['फ़ैसले मिलकर लें और एक-दूसरे की तारीफ़ करें।','Decide together and appreciate each other.']],
+ [['मन जल्दी आहत होना और मूड बदलना','Getting hurt easily and changing moods'],['नरम आवाज़ में बात करें और रोज़ थोड़ा समय साथ बिताएँ।','Speak gently and spend some time together daily.']],
+ [['ज़रूरत से ज़्यादा सलाह या उपदेश देना','Giving too much advice'],['पहले पूरी बात सुनें, सलाह पूछे जाने पर दें।','Listen fully first; advise when asked.']],
+ [['अचानक फ़ैसले और अनिश्चितता','Sudden decisions and uncertainty'],['बड़े काम से पहले बता दें और योजना लिख लें।','Share big plans early and write them down.']],
+ [['बेचैनी और जल्दी ऊब जाना','Restlessness and getting bored fast'],['साथ घूमने और नया सीखने का समय रखें।','Make time to travel and learn something together.']],
+ [['ख़र्च, आराम और ध्यान पाने की चाह','Spending, comfort and wanting attention'],['महीने का बजट साथ बनाएँ।','Make the monthly budget together.']],
+ [['बातें मन में रखना और दूरी बनाना','Keeping things inside and growing distant'],['हफ़्ते में एक बार खुलकर बात करें।','Have one open talk every week.']],
+ [['काम का बोझ और भावनाएँ कम जताना','Work load and showing little emotion'],['काम से अलग परिवार का समय तय करें।','Fix family time away from work.']],
+ [['गुस्सा और जल्दबाज़ी','Anger and haste'],['गुस्से में फ़ैसला न लें; थोड़ा रुककर बात करें।','Do not decide in anger; pause before talking.']]];
+function person(p,L){
+  const name=g('j'+p+'n').value.trim(),dv=g('j'+p+'d').value;if(!name||!dv)return null;
+  const[y,m,d]=dv.split('-').map(Number),tm=g('j'+p+'t').value,[hh,mi]=(tm||'12:00').split(':').map(Number);
+  const utc=Date.UTC(y,m-1,d,hh,mi)-5.5*36e5,T=(utc/864e5+2440587.5-2451545)/36525;
+  const lon=body=>(((Astronomy.Ecliptic(Astronomy.GeoVector(body,Astronomy.MakeTime(new Date(utc)),true)).elon-23.8531-1.397*T)%360)+360)%360;
+  const ml=lon('Moon'),sg=Math.floor(ml/30),nk=Math.floor(ml/(360/27));
+  return{name,dmy:String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y,tm,mu:root(d),bh:root([...(''+d+m+y)].reduce((a,c)=>a+ +c,0)),sg,nk,mars:(Math.floor(lon('Mars')/30)-sg+12)%12+1}}
+const rs=(a,b)=>{const r=relOf(a,b);return r==='hard'?35:r==='mid'?65:90};
+function analyse(a,b,love){
+  const la=LORD[a.sg],lb=LORD[b.sg],view=(x,z)=>F[x].includes(z)?2:E[x].includes(z)?0:1;
+  const v=la===lb?[2,2]:[view(la,lb),view(lb,la)],s=v[0]+v[1],low=Math.min(...v);
+  const maitri=s===4?5:s===3?4:s===2?(low?3:1):s===1?.5:0;
+  const GAN='DMRMDMDDRRMMDRDRDRRMMDRRMMD',ga=GAN[a.nk],gb=GAN[b.nk],gk=[ga,gb].sort().join('');
+  const gana=ga===gb?6:gk==='DM'?5:gk==='DR'?1:0;
+  const dist=(b.sg-a.sg+12)%12+1,bhakoot=[2,12,5,9,6,8].includes(dist)?0:7;
+  const nad=n=>[0,1,2,2,1,0][n%6],nadi=nad(a.nk)===nad(b.nk)?0:8;
+  const num=Math.round(rs(a.mu,b.mu)*.4+rs(a.bh,b.bh)*.35+(rs(a.mu,b.bh)+rs(a.bh,b.mu))*.125);
+  const koot=maitri+gana+bhakoot+nadi,score=love?Math.round(num*.5+koot/26*100*.5):num;
+  const areas=[[['प्यार और लगाव','Love'],love?Math.round(rs(a.mu,b.mu)*.6+gana/6*100*.4):rs(a.mu,b.mu)],[['पैसा और तरक्की','Money and growth'],rs(a.bh,b.bh)],[['समझ और बातचीत','Understanding'],love?Math.round(rs(a.mu,b.mu)*.4+maitri/5*100*.6):Math.round((rs(a.mu,b.bh)+rs(a.bh,b.mu))/2)]];
+  return{maitri,gana,bhakoot,nadi,num,koot,score,areas,mg:[1,4,7,8,12].includes(a.mars)!==[1,4,7,8,12].includes(b.mars)}}
+function build(){
+  const L=window.JL==='en'?1:0,T=(h,e)=>L?e:h,love=g('jk').value==='love',a=person('a'),b=person('b');
+  if(!a||!b){g('jm').textContent='दोनों का नाम और जन्म तारीख भरें · Enter both names and dates of birth';return null}
+  g('jm').textContent='';
+  const r=analyse(a,b,love),pages=[];let cv,x,y;
+  const C=v=>v>=70?'#1f7a3a':v>=50?'#b07d00':'#b3261e';
+  const txt=(s,X,Y,size,col=INK,al='center',max=W-180)=>{x.fillStyle=col;x.textAlign=al;x.textBaseline='top';x.font=FN(size);while(x.measureText(s).width>max&&size>16){size-=2;x.font=FN(size)}x.fillText(s,X,Y);x.textAlign='left'};
+  const box=(X,Y,w,h,fill,line)=>{x.beginPath();x.roundRect(X,Y,w,h,24);x.fillStyle=fill;x.fill();x.strokeStyle=line;x.lineWidth=3;x.stroke()};
+  const add=title=>{[cv,x]=sheet();pages.push(cv);box(60,60,W-120,130,'#0057e3','#065ae2');txt(title,W/2,90,54,'#ffffff');y=230};
+  const para=(s,size=32,col=INK)=>{x.font=FN(size);for(const l of wrap(x,s,W-220)){txt(l,110,y,size,col,'left');y+=size*1.45}};
+  // 1. स्कोर
+  add(love?T('जोड़ी मिलान रिपोर्ट','Couple Match Report'):T('पार्टनरशिप मिलान रिपोर्ट','Partnership Match Report'));
+  [a,b].forEach((p,i)=>{const X=80+i*560;box(X,y,520,250,'#ffffff','#065ae2');txt(p.name,X+260,y+20,48,INK,'center',480);txt(p.dmy,X+260,y+92,30);txt(T('मूलांक ','Mulank ')+p.mu+' · '+T('भाग्यांक ','Bhagyank ')+p.bh,X+260,y+140,32);if(love)txt(RASHI[p.sg][L]+' · '+NAKS[p.nk][L],X+260,y+190,30,INK,'center',480)});
+  y+=300;const cy=y+200;x.lineWidth=36;x.lineCap='round';x.strokeStyle='#dbe8ff';x.beginPath();x.arc(W/2,cy,170,0,7);x.stroke();x.strokeStyle=C(r.score);x.beginPath();x.arc(W/2,cy,170,-Math.PI/2,-Math.PI/2+Math.PI*2*r.score/100);x.stroke();x.lineCap='butt';
+  txt(String(r.score),W/2,cy-85,120,C(r.score));txt(T('100 में से','out of 100'),W/2,cy+60,28);y+=420;
+  txt(r.score>=70?T('बहुत अच्छा मेल','A very good match'):r.score>=50?T('ठीक मेल, समझदारी से और बेहतर','A fair match, better with understanding'):T('ध्यान और धैर्य वाला मेल','A match that needs care and patience'),W/2,y,44,C(r.score));y+=90;
+  for(const[n,v]of r.areas){txt(n[L],100,y,34,INK,'left');txt(String(v),W-100,y,34,C(v),'right');box(100,y+50,W-200,26,'#ffffff','#065ae2');x.fillStyle=C(v);x.beginPath();x.roundRect(100,y+50,(W-200)*v/100,26,13);x.fill();y+=110}
+  // 2. टकराव और उपाय
+  add(T('कहाँ टकराव हो सकता है और उपाय','Where Conflict May Arise, and Remedies'));
+  const list=[],push=(t,u)=>list.push([t[L],u[L]]);
+  if(love&&!r.nadi)push(['नाड़ी दोष: सेहत और संतान से जुड़े विषयों में सावधानी मानी जाती है','Nadi dosha: traditionally calls for care in health and children'],['ज्योतिषी से दोष भंग जँचवाएँ; महामृत्युंजय जाप और अन्न दान करें।','Have cancellation rules checked; chant Mahamrityunjaya and donate food.']);
+  if(love&&!r.bhakoot)push(['भकूट दोष: परिवार और पैसे के विषय पर खींचतान','Bhakoot dosha: tension over family and money'],['पैसे की बातें खुलकर करें; सोमवार को शिव-पार्वती की पूजा करें।','Talk openly about money; worship Shiva-Parvati on Mondays.']);
+  if(love&&r.gana<5)push(['गण मेल कम: स्वभाव और रहन-सहन अलग','Low Gana match: different temperament and lifestyle'],['एक-दूसरे की आदत बदलने की ज़िद न करें; घर के कुछ साझा नियम बनाएँ।','Do not force habits to change; agree on a few house rules.']);
+  if(love&&r.maitri<3)push(['राशि स्वामी में मित्रता कम: सोच अलग, बात का गलत मतलब निकल सकता है','Sign lords are not friendly: words may be misread'],['बहस के बीच रुकें और सामने वाले की बात दोहराकर समझें।','Pause in arguments and repeat what the other said to check.']);
+  if(love&&r.mg)push(['चंद्र कुंडली से मंगल दोष सिर्फ़ एक की कुंडली में','Mangal dosha from the Moon chart in only one chart'],['शादी से पहले पूरी कुंडली मिलवाएँ; मंगलवार को हनुमान चालीसा पढ़ें।','Match the full charts before marriage; recite Hanuman Chalisa on Tuesdays.']);
+  if(relOf(a.mu,b.mu)==='hard')push(['मूलांक '+a.mu+' और '+b.mu+' का तालमेल कमज़ोर: रोज़ की आदतों पर टकराव','Mulank '+a.mu+' and '+b.mu+' clash: friction over daily habits'],['काम बाँट लें और हर एक के फ़ैसले का क्षेत्र तय करें।','Divide tasks and give each their own area of decisions.']);
+  if(relOf(a.bh,b.bh)==='hard')push(['भाग्यांक '+a.bh+' और '+b.bh+' अलग दिशा: लक्ष्य पर मतभेद','Bhagyank '+a.bh+' and '+b.bh+' differ: disagreement on goals'],['साल में एक बार साझा लक्ष्य लिखें।','Write down shared goals once a year.']);
+  for(const p of a.mu===b.mu?[a]:[a,b]){const t=TIP[p.mu];push([(a.mu===b.mu?T('दोनों में: ','Both of you: '):p.name+': ')+t[0][0],(a.mu===b.mu?'Both of you: ':p.name+': ')+t[0][1]],t[1])}
+  list.forEach(([t,u],i)=>{x.font=FN(32);const n1=wrap(x,(i+1)+'. '+t,W-220).length;x.font=FN(30);const n2=wrap(x,T('उपाय: ','Remedy: ')+u,W-220).length;if(y+n1*47+n2*44+60>H-150)add(T('टकराव और उपाय (आगे)','Conflicts and Remedies (more)'));para((i+1)+'. '+t,32,'#b3261e');para(T('उपाय: ','Remedy: ')+u,30,'#14532d');y+=34});
+  // 3. गुण विवरण
+  if(love){const need=y+620>H-150;if(need)add(T('गुण विवरण','Koot Details'));else{y+=10;txt(T('गुण विवरण','Koot Details'),W/2,y,46);y+=80}
+    for(const[n,v,m]of[[T('ग्रह मैत्री','Graha Maitri'),r.maitri,5],[T('गण','Gana'),r.gana,6],[T('भकूट','Bhakoot'),r.bhakoot,7],[T('नाड़ी','Nadi'),r.nadi,8]]){box(100,y,W-200,70,'#ffffff','#065ae2');txt(n,130,y+14,34,INK,'left');txt(v+' / '+m,W-130,y+14,34,C(v/m*100),'right');y+=82}
+    para(T('कुल '+r.koot+' / 26। यह अष्टकूट के 4 मुख्य गुण हैं, पूरे 36 गुण का मिलान नहीं। दोष भंग के नियम शामिल नहीं हैं।','Total '+r.koot+' / 26. These are the 4 main kootas of Ashtakoot, not the full 36-point match. Cancellation rules are not included.'),26);
+    if(!a.tm||!b.tm)para(T('जन्म समय न होने पर दोपहर 12 बजे माना गया है; राशि या नक्षत्र बदल सकता है।','Where birth time is missing, 12 noon is assumed; sign or nakshatra may differ.'),26,'#b3261e')}
+  if(y>H-190)add(T('ध्यान दें','Note'));para(T('यह पारंपरिक ज्योतिष और अंक ज्योतिष का मार्गदर्शन है, गारंटी नहीं। रिश्ता सम्मान और बातचीत से चलता है।','This is traditional guidance, not a guarantee. A relationship runs on respect and conversation.'),26);
+  pages.forEach((c,i)=>{const q=c.getContext('2d');q.font=FN(24);q.fillStyle=INK;q.textBaseline='top';q.fillText('Prepared by '+(g('by').value||'Kommal N Aggarwal')+'  ·  '+(g('phone').value||'8373931251'),90,H-76);q.textAlign='right';q.fillText((i+1)+' / '+pages.length,W-90,H-76)});
+  return pages}
+async function show(){try{await document.fonts.load(FN(32),'अआकि Abc')}catch(e){}const P=build(),o=g('jo');o.textContent='';if(!P)return;window.JODI=P;
+  const dl=document.createElement('button');dl.type='button';dl.className='dlb';dl.textContent='⬇️ Jodi Report (PDF)';
+  dl.onclick=()=>{const u=URL.createObjectURL(makePdf(P)),l=document.createElement('a');l.href=u;l.download='Jodi-Milan.pdf';document.body.append(l);l.click();l.remove()};
+  o.append(dl);for(const c of P){c.style.cssText='width:100%;height:auto;display:block;margin:10px 0';o.append(c)}}
+g('jh').onclick=()=>{window.JL='hi';show()};g('je').onclick=()=>{window.JL='en';show()};
+})();
 const box=document.createElement('div');box.id='hp';$('out').before(box);
 const clear=()=>{box.textContent=''};
 const render=()=>{clear();const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:8px 0';
@@ -1677,5 +1756,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v21</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v22</div>
 </body></html>
