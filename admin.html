@@ -1780,11 +1780,49 @@ body>i{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe9a6;
 <div id="cover"><div id="cv"><div class="om">ॐ</div><div id="ct"></div><div id="cn"></div><div id="cs"></div><div id="co"></div><div id="cb"></div></div></div>`;
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+html+'<script>window.BOOK='+JSON.stringify(D).replace(/</g,'\\u003c')+';('+bookViewer+')()<\/script></body></html>';
 }
+// डाउनलोड वाली किताब: बिना JavaScript के भी चलती है (फ़ोन का साधारण HTML viewer)
+function bookFile(){
+  const E=window.RL==='en',T=(h,e)=>E?e:h,X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const name=$('name').value.trim(),dob=$('dd').value+'/'+$('mm').value+'/'+$('yy').value,by=$('by').value||'Kommal N Aggarwal',phone=$('phone').value||'8373931251';
+  const pages=window.HP.map(c=>{const w=Math.min(800,c.width),s=document.createElement('canvas');s.width=w;s.height=Math.round(w*c.height/c.width);s.getContext('2d').drawImage(c,0,0,s.width,s.height);return{t:c.tl||'',src:s.toDataURL('image/jpeg',.8)}}),N=pages.length;
+  const wa='https://wa.me/91'+phone.replace(/\D/g,'').slice(-10);
+  let css=`*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#001445;font-family:Georgia,serif;color:#fff}
+input{position:absolute;opacity:0;pointer-events:none}label{cursor:pointer}
+.w{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#0b55e0,#000b22 80%)}
+.bk{position:relative;flex:none;width:90vw;height:calc(90vw*1.4145);perspective:2000px;border-left:9px solid #ffd76a;border-radius:4px 10px 10px 4px;box-shadow:0 25px 60px #000c}
+.p{position:absolute;inset:0;visibility:hidden;background:#eaf1ff;transform-origin:left center;transition:transform .8s ease-in-out,opacity .3s .5s,visibility 0s .8s}
+.p img{display:none;width:100%;height:100%;object-fit:contain}.p label{position:absolute;top:0;bottom:0}.pl{left:0;width:30%}.nl{right:0;width:70%}
+.br{display:none;gap:8px;align-items:center;margin-top:14px}.br label,.br a{min-width:46px;height:44px;border:1px solid #ffd76a;border-radius:24px;display:flex;align-items:center;justify-content:center;background:#ffffff1f;color:#fff;text-decoration:none;font-size:19px;padding:0 12px}.br a{background:#1faa55;border-color:#1faa55;font-size:14px}.br span{font-size:14px;white-space:nowrap}
+.cover{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0a3fae,#000714 80%);visibility:hidden;opacity:0;transition:opacity .4s .6s,visibility 0s 1s}
+.cv{flex:none;width:84vw;height:calc(84vw*1.45);border-radius:8px 18px 18px 8px;background:linear-gradient(135deg,#0b3c9e,#041a52 60%,#0b3c9e);border-left:14px solid #b98f2c;box-shadow:0 30px 80px #000d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;outline:2px solid #ffd76a;outline-offset:-12px;transform-origin:left;transition:transform 1s ease-in-out}
+.cv .om{width:104px;height:104px;line-height:100px;border:2px solid #ffd76a;border-radius:50%;font-size:56px;color:#ffd76a;box-shadow:0 0 30px #ffd76a66}.cv h1{font-size:28px;color:#ffd76a;margin:18px 0 8px}.cv b{font-size:29px;font-weight:400}.cv p{margin:8px 0;font-size:15px}.cv .go{color:#ffe9a6;margin:22px 0;animation:tw 2s infinite}@keyframes tw{50%{opacity:.2}}
+.toc{display:none;position:fixed;inset:0;z-index:90;background:#00102e;overflow:auto;padding:20px;text-align:center}.toc h3{color:#ffd76a}.toc .ch{display:block;max-width:440px;margin:8px auto;padding:12px;border:1px solid #ffd76a;border-radius:12px}.toc .nu{display:inline-block;width:52px;padding:12px 0;margin:4px;border:1px solid #ffffff55;border-radius:10px}
+#sc:checked~.cover{visibility:visible;opacity:1;transition:none}#si:checked~.toc{display:block}#sc:not(:checked)~.cover .cv{transform:perspective(2000px) rotateY(-120deg)}
+#sc:checked~.w .p0{visibility:visible;transition:none}#sc:checked~.w .p0 img{display:block}
+@media (min-aspect-ratio:3/5){.bk{height:calc(100vh - 110px);width:calc((100vh - 110px)*.707)}.cv{height:88vh;width:60.7vh}}
+@media (max-height:620px){.cv .om{width:70px;height:70px;line-height:66px;font-size:36px}.cv h1{font-size:21px;margin:8px 0 4px}.cv b{font-size:22px}.cv p{margin:4px 0;font-size:13px}.cv .go{margin:8px 0}}
+@media (min-width:600px) and (min-height:800px){.cv .om{width:170px;height:170px;line-height:164px;font-size:94px}.cv h1{font-size:46px}.cv b{font-size:50px}.cv p{font-size:25px}.br label,.br a{height:56px;min-width:60px;font-size:22px}.br span{font-size:20px}}
+@media (max-width:340px){.br{gap:4px}.br label{min-width:40px}}
+@media (max-height:460px){.br{margin-top:6px}.br label,.br a{height:36px}.bk{height:calc(100vh - 56px);width:calc((100vh - 56px)*.707)}.cv{height:92vh;width:64vh;padding:10px}.cv .om{display:none}}`;
+  let inputs='<input type="radio" name="s" id="sc" checked><input type="radio" name="s" id="si">',book='',bars='';
+  pages.forEach((p,i)=>{
+    inputs+='<input type="radio" name="s" id="s'+i+'">';const prev=i?'s'+(i-1):'sc',next='s'+Math.min(N-1,i+1);
+    book+='<div class="p p'+i+'" style="z-index:'+(N-i)+'"><img alt="'+(i+1)+'" src="'+p.src+'"><label class="pl" for="'+prev+'"></label><label class="nl" for="'+next+'"></label></div>';
+    bars+='<div class="br b'+i+'"><label for="si">☰</label><label for="'+prev+'">‹</label><span>'+(i+1)+' / '+N+'</span><label for="'+next+'">›</label><a href="'+wa+'">WhatsApp</a></div>';
+    const s='#s'+i+':checked~.w ',near=[i-1,i,i+1].filter(k=>k>=0&&k<N);
+    css+=near.map(k=>s+'.p'+k+' img').join(',')+'{display:block}'+s+'.p'+i+','+s+'.p'+(i+1)+'{visibility:visible;transition:transform .8s ease-in-out,opacity .3s}'+s+'.b'+i+'{display:flex}';
+    if(i)css+=s+'.p:nth-child(-n+'+i+'){transform:rotateY(-130deg);opacity:0;pointer-events:none}'+s+'.p'+(i-1)+'{visibility:visible}'});
+  const toc='<div class="toc"><h3>'+T('विषय सूची','Contents')+'</h3>'+pages.map((p,i)=>p.t?'<label class="ch" for="s'+i+'">'+X(p.t)+' · '+(i+1)+'</label>':'').join('')+'<h3>'+T('पन्ना नंबर','Page number')+'</h3>'+pages.map((p,i)=>'<label class="nu" for="s'+i+'">'+(i+1)+'</label>').join('')+'</div>';
+  const cover='<label class="cover" for="s0"><div class="cv"><div class="om">ॐ</div><h1>'+T('जीवन ग्रंथ','The Book of Your Life')+'</h1><b>'+X(name)+'</b><p>'+T('जन्म तारीख : ','Date of Birth : ')+X(dob)+'</p><p class="go">✦ '+T('खोलने के लिए छुएँ','Tap to open')+' ✦</p><p>'+X(by)+' · '+X(phone)+'</p></div></label>';
+  // JavaScript चलता हो तो ऊँगली से swipe भी
+  const js="var x=null;addEventListener('touchstart',function(e){x=e.touches[0].clientX});addEventListener('touchend',function(e){if(x===null)return;var d=e.changedTouches[0].clientX-x,c=document.querySelector('input:checked').id;x=null;if(Math.abs(d)<50||c==='sc'||c==='si')return;var n=+c.slice(1)+(d<0?1:-1),el=document.getElementById(n<0?'sc':'s'+n);if(el){el.checked=true;e.preventDefault()}})";
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viraat Numerology</title><style>'+css+'</style></head><body>'+inputs+'<div class="w"><div class="bk">'+book+'</div>'+bars+'</div>'+toc+cover+'<script>'+js+'<\/script></body></html>';
+}
 function openBook(){
   const src=bookHTML(),o=document.createElement('div'),f=document.createElement('iframe');
   o.id='kbook';o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000b22';f.style.cssText='width:100%;height:100%;border:0';f.srcdoc=src;
   const mk=(t,css,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='position:absolute;top:10px;z-index:1;background:#fff;color:#003a9e;border:0;border-radius:20px;padding:8px 14px;font-weight:700;width:auto;margin:0;'+css;b.onclick=fn;return b};
-  o.append(f,mk('✕','right:10px',()=>o.remove()),mk('⬇️ File','left:10px',()=>{const u=URL.createObjectURL(new Blob([src],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download=($('name').value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')||'client')+'-Kitaab.html';document.body.append(a);a.click();a.remove()}));
+  o.append(f,mk('✕','right:10px',()=>o.remove()),mk('⬇️ File','left:10px',()=>{const u=URL.createObjectURL(new Blob([bookFile()],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download=($('name').value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')||'client')+'-Kitaab.html';document.body.append(a);a.click();a.remove()}));
   document.body.append(o)}
 const box=document.createElement('div');box.id='hp';$('out').before(box);
 const clear=()=>{box.textContent=''};
@@ -1828,5 +1866,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v23</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v25</div>
 </body></html>
