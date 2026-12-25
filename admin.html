@@ -1229,7 +1229,7 @@ $('pdf').onclick=async()=>{
 </script><div id="prog"></div>
 <nav id="bar"><button type="button" data-a="form">📝 फॉर्म</button><button type="button" data-a="make">✨ रिपोर्ट</button><button type="button" data-a="rec">📁 रिकॉर्ड</button><button type="button" data-a="wa">💬 WhatsApp</button><button type="button" data-a="new">🧹 नया</button></nav>
 <script>addEventListener('load',()=>{
-const f=document.getElementById('f'),K='vaDraft',els=[...f.querySelectorAll('input[id],select[id]')].filter(e=>e.id!=='found');
+const f=document.getElementById('f'),K='vaDraft',els=[...f.querySelectorAll('input[id],select[id]')].filter(e=>!['found','pn','pdob'].includes(e.id));
 try{const d=JSON.parse(localStorage.getItem(K)||'{}');els.forEach(e=>{if(d[e.id])e.value=d[e.id]});const bn=document.getElementById('brand');if(bn&&/^Viraat Numerology( Magics)?$/.test(bn.value))bn.value='Virat Numerology Magic'}catch(x){}
 const prog=()=>{const r=[...f.querySelectorAll('[required]')];document.getElementById('prog').style.width=100*r.filter(e=>e.value).length/r.length+'%'};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.fromEntries(els.map(e=>[e.id,e.value]))))}catch(x){}prog()};
@@ -1927,6 +1927,10 @@ const jx=document.createElement('button');jx.type='button';jx.className='dlb';jx
 jx.onclick=()=>{if(!jx.dataset.sure){jx.dataset.sure=1;jx.textContent='पक्का? फिर दबाओ';setTimeout(()=>{delete jx.dataset.sure;jx.textContent='🧹 पूरा डाटा हटाओ'},3000);return}try{localStorage.removeItem('vaDraft')}catch(e){}document.querySelectorAll('input:not([type=file]):not([type=button]):not([type=submit]),textarea').forEach(e=>e.setAttribute('autocomplete','off'));document.querySelectorAll('form').forEach(f=>f.reset());['jan','jad','jat','jbn','jbd','jbt'].forEach(i=>g(i).value='');location.reload()};
 g('je').after(' ',jx);
 g('jh').onclick=()=>{window.JL='hi';show()};
+{let pfor='';const nm2=g('name'),pa=g('pn'),pd=g('pdob');[pa,pd].forEach(e=>{e.setAttribute('autocomplete','off');e.addEventListener('input',()=>{pfor=nm2.value.trim().toLowerCase()})});
+const wipe=()=>{pa.value='';pd.value='';pfor=''};
+nm2.addEventListener('change',()=>{if(pfor&&pfor!==nm2.value.trim().toLowerCase())wipe()});
+const pb=document.createElement('button');pb.type='button';pb.textContent='🧹 साथी का डाटा हटाओ';pb.onclick=wipe;pd.after(pb)}
 const wb=document.createElement('button');wb.type='button';const WT='🗑️ सारे पुराने ग्राहक का डाटा मिटाओ';wb.textContent=WT;let wt;
 g('rmsg').before(wb);
 wb.onclick=()=>{if(!wb.dataset.sure){wb.dataset.sure=1;wb.textContent='पक्का? सब मिट जाएगा, फिर दबाओ';
@@ -2201,7 +2205,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v72</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v73</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
