@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>आपका शुभ अंक · Virat Numerology Magic</title>
+<style>body{margin:0;background:#efeff6;color:#1b1b8c;font-family:sans-serif;text-align:center;padding:18px}h2{margin:18px 0 8px}
+#card{position:relative;width:280px;height:280px;margin:auto;border-radius:18px;overflow:hidden;border:3px solid #1b1b8c;background:#fff;display:flex;flex-direction:column;justify-content:center;user-select:none}
+#card b{font-size:120px;line-height:1}canvas{position:absolute;inset:0;touch-action:none}
+#wrap{position:relative;width:290px;margin:auto;padding-top:14px}#pin{position:absolute;top:0;left:50%;margin-left:-14px;border:14px solid transparent;border-top:26px solid #c4161c;z-index:2}
+#wheel{width:290px;height:290px;border-radius:50%;border:5px solid #c9a227;box-sizing:border-box;transition:transform 4s cubic-bezier(.15,.8,.15,1)}
+button{margin:16px;padding:13px 34px;font-size:18px;border:0;border-radius:30px;background:#1b1b8c;color:#fff}
+#msg{min-height:60px;font-size:19px;padding:0 10px}small{color:#666}input{width:260px;box-sizing:border-box;padding:12px;margin:6px;font-size:16px;border:1px solid #1b1b8c;border-radius:10px}#play{display:none}a.wa{display:inline-block;margin:14px;padding:13px 26px;border-radius:30px;background:#1f7a3a;color:#fff;text-decoration:none;font-size:17px}label{display:block;margin-top:8px}</style></head><body>
+<h1 style="font-size:24px;margin:6px 0">Virat Numerology Magic</h1><p>Kommal N Aggarwal</p><form id="f"><label>आपका नाम<br><input id="nm" autocomplete="off"></label><label>जन्म तारीख<br><input id="dob" type="date" min="1900-01-01" required></label><button>देखें</button></form><div id="play"><h3 id="hi"></h3><h2>🎁 खुरचकर देखो</h2><p>सुनहरी परत पर उंगली फेरिए</p>
+<div id="card"><span>आपका शुभ अंक</span><b id="num"></b><span id="info"></span><span id="mantra" style="margin-top:6px"></span><canvas id="s" width="280" height="280"></canvas></div>
+<h2>🎡 आज का चक्र</h2><div id="wrap"><div id="pin"></div><canvas id="wheel" width="290" height="290" style="position:static"></canvas></div>
+<button id="go">घुमाइए</button><div id="msg"></div><a class="wa" href="https://wa.me/918373931251?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%80%20%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F">💬 पूरी रिपोर्ट के लिए WhatsApp करें</a><p><small>पारंपरिक मान्यता पर आधारित, गारंटी नहीं। आपकी तारीख कहीं भेजी नहीं जाती।</small></p></div>
+<noscript><p>यह file Chrome में खोलिए।</p></noscript>
+<script>
+const $=i=>document.getElementById(i),FR={4:[5,6,8],8:[4,5,6]};
+const T={1:['सूर्य','रविवार','सुनहरा, नारंगी','ॐ सूर्याय नमः'],2:['चंद्र','सोमवार','सफ़ेद, क्रीम','ॐ सोमाय नमः'],3:['गुरु','गुरुवार','पीला','ॐ बृहस्पतये नमः'],5:['बुध','बुधवार','हरा','ॐ बुधाय नमः'],6:['शुक्र','शुक्रवार','सफ़ेद, गुलाबी','ॐ शुक्राय नमः'],7:['केतु','मंगलवार','धुआँ, हल्का भूरा','ॐ केतवे नमः'],9:['मंगल','मंगलवार','लाल','ॐ भौमाय नमः']};
+let N=0;
+$('f').onsubmit=e=>{e.preventDefault();const v=$('dob').value;if(!v)return;const d=+v.split('-')[2];N=(d-1)%9+1;if(N===4||N===8)N=FR[N].find(k=>k!==4&&k!==8);
+ const t=T[N];$('num').textContent=N;$('info').textContent=t[0]+' · '+t[1]+' · '+t[2];$('mantra').textContent=t[3];U[1][1]='आज '+t[2]+' रंग पहनिए या साथ रखिए।';
+ $('hi').textContent=$('nm').value.trim()?'नमस्ते '+$('nm').value.trim()+' जी 🙏':'नमस्ते 🙏';$('f').style.display='none';$('play').style.display='block'};
+const s=document.getElementById('s'),x=s.getContext('2d'),g=x.createLinearGradient(0,0,280,280);
+['#b8860b','#ffe9a3','#c9a227','#fff3c4','#a67c00'].forEach((c,i)=>g.addColorStop(i/4,c));x.fillStyle=g;x.fillRect(0,0,280,280);
+x.fillStyle='#5a4300';x.font='bold 26px sans-serif';x.textAlign='center';x.fillText('✨ यहाँ खुरचिए ✨',140,148);x.globalCompositeOperation='destination-out';
+let down=false,n=0,L;const pt=e=>{const r=s.getBoundingClientRect();return[(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*280/r.height]};
+const rub=p=>{x.lineWidth=44;x.lineCap='round';x.beginPath();x.moveTo(...(L||p));x.lineTo(p[0]+.1,p[1]);x.stroke();L=p;
+ if(++n%12===0){const d=x.getImageData(0,0,280,280).data;let c=0;for(let i=3;i<d.length;i+=64)if(!d[i])c++;if(c>d.length/64*.55)s.style.display='none'}};
+s.onpointerdown=e=>{down=true;L=null;s.setPointerCapture(e.pointerId);rub(pt(e))};s.onpointermove=e=>{if(down)rub(pt(e))};s.onpointerup=s.onpointercancel=()=>down=false;
+const U=[['🙏 मंत्र','आज 11 बार अपना मंत्र जपिए।'],['💛 रंग',''],['🍬 दान','किसी ज़रूरतमंद को मीठा खिलाइए।'],['🌿 पौधा','एक पौधे को पानी दीजिए।'],['📞 रिश्ता','किसी अपने को फ़ोन करके हाल पूछिए।'],['📝 काम','एक रुका हुआ काम आज पूरा कीजिए।'],['🧘 शांति','5 मिनट चुपचाप बैठिए।'],['🪔 दीपक','शाम को घर में दीपक जलाइए।']];
+const w=document.getElementById('wheel'),q=w.getContext('2d'),A=Math.PI*2/8;
+U.forEach((u,i)=>{const a=-Math.PI/2-A/2+i*A;q.beginPath();q.moveTo(145,145);q.arc(145,145,145,a,a+A);q.fillStyle=i%2?'#1b1b8c':'#fff';q.fill();
+ q.save();q.translate(145,145);q.rotate(a+A/2);q.fillStyle=i%2?'#fff':'#1b1b8c';q.font='bold 14px sans-serif';q.textAlign='right';q.textBaseline='middle';q.fillText(u[0],128,0);q.restore()});
+q.beginPath();q.arc(145,145,24,0,7);q.fillStyle='#c9a227';q.fill();
+let rot=0;const go=document.getElementById('go'),m=document.getElementById('msg');
+go.onclick=()=>{go.disabled=true;m.textContent='';const day=new Date().toDateString()+$('dob').value;let k=NaN;try{const o=JSON.parse(localStorage.vnm||'{}');if(o.day===day)k=o.k}catch(e){}if(!(k>=0&&k<8)){k=Math.floor(Math.random()*8);try{localStorage.vnm=JSON.stringify({day,k})}catch(e){}}rot+=1800+((360-k*45-rot%360)+360)%360;w.style.transform='rotate('+rot+'deg)';
+ setTimeout(()=>{m.textContent=U[k][1];go.disabled=false},4100)};
+</script></body></html>
