@@ -1331,7 +1331,7 @@ add('तिथि व नक्षत्र पेज खुलने के स
 main[data-v]:not([data-v="form"])>:not([data-g]){display:none!important}
 main[data-v="home"]>[data-g]:not([data-g="home"]),main[data-v="mob"]>[data-g]:not([data-g="mob"]):not([data-g="back"]),main[data-v="form"]>[data-g]:not([data-g="form"]):not([data-g="back"]),
 main[data-v="nsn"]>[data-g]:not([data-g="nsn"]):not([data-g="back"]),main[data-v="prq"]>[data-g]:not([data-g="prq"]):not([data-g="back"]),main[data-v="vst"]>[data-g]:not([data-g="vst"]):not([data-g="back"]),
-main[data-v="recs"]>[data-g]:not([data-g="recs"]):not([data-g="back"]),main[data-v="mob"]>[data-g]:not([data-g="mob"]):not([data-g="back"]){display:none!important}
+main[data-v="recs"]>[data-g]:not([data-g="recs"]):not([data-g="back"]),main[data-v="vbx"]>[data-g]:not([data-g="vbx"]):not([data-g="back"]),main[data-v="mob"]>[data-g]:not([data-g="mob"]):not([data-g="back"]){display:none!important}
 #back{margin:4px 0 14px;width:auto;padding:0 20px;min-height:44px}
 #wheel::after{animation:spin 60s linear infinite reverse}
 #bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:pre-line}
@@ -1341,7 +1341,7 @@ const main=document.querySelector('main'),g=i=>document.getElementById(i),tag=(e
 ['wheel','dash'].forEach(i=>tag(g(i),'home'));tag(main.querySelector('h1'),'home');tag(g('dash').nextElementSibling,'home');
 tag(g('f'),'form');['nsn','prq','vst','recs'].forEach(i=>tag(g(i).closest('.c'),i));
 const back=document.createElement('button');back.type='button';back.id='back';back.textContent='← होम';back.dataset.g='back';main.prepend(back);
-const views=['form','nsn','prq','vst','recs','mob'];
+const views=['form','nsn','prq','vst','recs','mob','vbx'];
 const show=()=>{const v=location.hash.slice(1);main.dataset.v=views.includes(v)?v:'home';scrollTo(0,0)};
 const open_=v=>{if(main.dataset.v!==v){location.hash=v;main.dataset.v=v}};
 back.onclick=()=>{location.hash='home'};addEventListener('hashchange',show);show();
@@ -2191,7 +2191,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v57</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v58</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
@@ -2250,4 +2250,68 @@ function open_(){P.textContent='';el('button','✕ बंद करें',P).on
 $('cbtn').onclick=open_;
 })();
 </script>
+<script>(()=>{
+const g=i=>document.getElementById(i),box=document.createElement('div');box.className='c';box.id='vbx';
+box.innerHTML=`<h2>🏗️ वास्तु + बिज़नेस रिपोर्ट · ₹2,301</h2>
+<label for="vbn">ग्राहक का नाम</label><input id="vbn">
+<label for="vbm">मोबाइल</label><input id="vbm" inputmode="numeric">
+<label for="vbd">जन्म तारीख</label><input id="vbd" type="date" min="1900-01-01">
+<label for="vbk">क्या करवाना है</label><select id="vbk"><option value="c">नया निर्माण (Construction)</option><option value="h">बना हुआ घर</option><option value="s">दुकान / बिज़नेस</option></select>
+<label for="vbf">प्लॉट / मुख्य दरवाज़े का मुँह</label><select id="vbf"><option>उत्तर</option><option>उत्तर-पूर्व</option><option>पूर्व</option><option>दक्षिण-पूर्व</option><option>दक्षिण</option><option>दक्षिण-पश्चिम</option><option>पश्चिम</option><option>उत्तर-पश्चिम</option></select>
+<label for="vba">पता / जगह</label><input id="vba">
+<label for="vbb">बिज़नेस का नाम, English में (हो तो)</label><input id="vbb">
+<label for="vbp">ग्राहक की परेशानी</label><textarea id="vbp" rows="2"></textarea>
+<label for="vbu">दीदी के ख़ास उपाय (एक लाइन में एक)</label><textarea id="vbu" rows="4"></textarea>
+<button type="button" id="vbgo">📄 रिपोर्ट बनाओ</button><div id="vbo"></div>`;
+g('f').after(box);
+const W=1240,H=1754,INK='#1b1b80',GOLD='#8a6420',RED='#7a1430';
+const root=n=>n?1+(n-1)%9:0,digits=s=>[...String(s)].reduce((a,c)=>a+(+c||0),0);
+const CH={};'AIJQY BKR CGLS DMT EHNX UVW OZ FP'.split(' ').forEach((w,i)=>[...w].forEach(c=>CH[c]=i+1));
+const DIR={c:[['मुख्य गेट / दरवाज़ा','उत्तर, पूर्व, उत्तर-पूर्व'],['पूजा घर','उत्तर-पूर्व'],['रसोई','दक्षिण-पूर्व'],['मास्टर बेडरूम','दक्षिण-पश्चिम'],['बच्चों का कमरा','पश्चिम'],['मेहमान कमरा','उत्तर-पश्चिम'],['शौचालय','उत्तर-पश्चिम या पश्चिम'],['सीढ़ियाँ','दक्षिण या पश्चिम'],['बोरवेल / भूमिगत टंकी','उत्तर-पूर्व'],['छत की टंकी','दक्षिण-पश्चिम'],['पार्किंग','उत्तर-पश्चिम'],['खुली जगह और ढलान','उत्तर व पूर्व की ओर']],
+h:[['मुख्य दरवाज़ा','उत्तर, पूर्व, उत्तर-पूर्व'],['पूजा स्थान','उत्तर-पूर्व'],['रसोई','दक्षिण-पूर्व'],['मुख्य शयन कक्ष','दक्षिण-पश्चिम'],['बच्चों का कमरा','पश्चिम या उत्तर-पश्चिम'],['शौचालय','उत्तर-पश्चिम'],['सीढ़ियाँ','दक्षिण या पश्चिम'],['घर का बीच','खुला और साफ़']],
+s:[['मुख्य दरवाज़ा','उत्तर या पूर्व'],['मालिक की बैठक','दक्षिण-पश्चिम, मुँह उत्तर/पूर्व'],['गल्ला / तिजोरी','उत्तर की ओर खुले'],['पूजा स्थान','उत्तर-पूर्व'],['भारी सामान / गोदाम','दक्षिण-पश्चिम'],['बिजली का मीटर','दक्षिण-पूर्व'],['तैयार माल','उत्तर-पश्चिम'],['उत्तर-पूर्व कोना','साफ़ और हल्का']]};
+const UP={c:['नक्शा बनवाते समय उत्तर-पूर्व को हल्का और खुला रखें।','काम शुरू करने से पहले भूमि पूजन करें।','खुदाई उत्तर-पूर्व से और भराई-चिनाई दक्षिण-पश्चिम से शुरू करें।','शौचालय उत्तर-पूर्व या घर के बीच में न बनवाएँ।','नक्शा पास और मज़बूती के लिए इंजीनियर से जाँच ज़रूर करवाएँ।'],
+h:['उत्तर-पूर्व कोने को साफ़ रखें और रोज़ दीया जलाएँ।','मुख्य दरवाज़े पर रोशनी और स्वस्तिक रखें।','टूटा सामान और बंद घड़ी हटा दें।','रसोई में पानी और चूल्हे के बीच दूरी रखें।'],
+s:['दुकान खोलते ही सफ़ाई करके दीया या अगरबत्ती जलाएँ।','गल्ले के पास श्री यंत्र या लक्ष्मी-गणेश रखें।','प्रवेश द्वार के सामने रुकावट न रखें।','बही-खाता और हिसाब रोज़ साफ़ रखें।']};
+const TITLE={c:'नया निर्माण (Construction)',h:'घर का वास्तु',s:'दुकान / बिज़नेस'};
+let pages,x,y,cv;
+function page(){cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');x.fillStyle='#e4e3f4';x.fillRect(0,0,W,H);
+  const G=x.createLinearGradient(0,0,W,H);['#8a6420','#e2bd62','#9c7425','#e2bd62','#8a6420'].forEach((c,i)=>G.addColorStop(i/4,c));x.strokeStyle=G;x.lineWidth=9;x.strokeRect(28,28,W-56,H-56);x.lineWidth=2;x.strokeRect(48,48,W-96,H-96);pages.push(cv);y=130}
+const font=s=>x.font=s+'px KalamH, sans-serif';
+function mid(t,size,col,gap){font(size);x.fillStyle=col||INK;x.textAlign='center';x.textBaseline='top';x.fillText(t,W/2,y,W-200);y+=size*1.35+(gap||0)}
+function lines(t,size,w){font(size);const out=[];String(t).split(/\n/).forEach(p=>{let l='';p.split(/\s+/).forEach(wd=>{const n=l?l+' '+wd:wd;if(x.measureText(n).width>w&&l){out.push(l);l=wd}else l=n});out.push(l)});return out}
+function para(t,size,col,left){left=left||120;lines(t,size||34,W-left-120).forEach(l=>{if(y>H-150)page();font(size||34);x.fillStyle=col||INK;x.textAlign='left';x.textBaseline='top';x.fillText(l,left,y);y+=(size||34)*1.45})}
+function head(t){if(y>H-320)page();y+=20;mid(t,54,GOLD);x.fillStyle=GOLD;x.fillRect(W/2-180,y,360,3);y+=30}
+function row(a,b){if(y>H-190)page();const L=lines(b,34,520);font(34);x.textAlign='left';x.textBaseline='top';x.fillStyle=RED;x.fillText(a,130,y,440);x.fillStyle=INK;L.forEach((l,i)=>x.fillText(l,610,y+i*48));y+=L.length*48+14;x.fillStyle='rgba(138,100,32,.35)';x.fillRect(120,y-7,W-240,2);y+=8}
+function compass(){const s=250,X=(W-3*s)/2,N=[['उत्तर-पश्चिम','मेहमान\nशौचालय'],['उत्तर','मुख्य गेट\nखुली जगह'],['उत्तर-पूर्व','पूजा\nपानी'],['पश्चिम','बच्चे\nभोजन'],['बीच','खुला\nरखें'],['पूर्व','दरवाज़ा\nबैठक'],['दक्षिण-पश्चिम','मास्टर\nबेडरूम'],['दक्षिण','सीढ़ी\nभंडार'],['दक्षिण-पूर्व','रसोई\nबिजली']];
+  if(y+3*s>H-150)page();N.forEach((c,i)=>{const a=X+(i%3)*s,b=y+Math.floor(i/3)*s;x.fillStyle=i===2?'#fff3c4':'#fbf9ff';x.fillRect(a,b,s,s);x.strokeStyle=GOLD;x.lineWidth=3;x.strokeRect(a,b,s,s);x.textAlign='center';x.textBaseline='top';font(32);x.fillStyle=RED;x.fillText(c[0],a+s/2,b+30,s-16);font(30);x.fillStyle=INK;c[1].split('\n').forEach((t,j)=>x.fillText(t,a+s/2,b+105+j*44,s-16))});y+=3*s+30}
+async function build(){
+  const name=g('vbn').value.trim(),dob=g('vbd').value,o=g('vbo');o.textContent='';
+  if(!name||!dob){o.textContent='ग्राहक का नाम और जन्म तारीख भरें।';return}
+  try{await document.fonts.load('34px KalamH','कख Ab')}catch(e){}
+  const [Y,M,D]=dob.split('-').map(Number),mu=root(D),bh=root(digits(dob)),lucky=[...new Set([mu,bh].flatMap(n=>LN(n)))].filter(n=>n!==4&&n!==8).sort(),k=g('vbk').value,face=g('vbf').value,biz=g('vbb').value.trim(),prob=g('vbp').value.trim(),own=g('vbu').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const today=new Date().toLocaleDateString('en-GB');pages=[];
+  page();if(GANESH.complete&&GANESH.naturalWidth){const h=380,w=h*GANESH.naturalWidth/GANESH.naturalHeight;x.drawImage(GANESH,(W-w)/2,y,w,h)}y+=420;
+  mid('॥ श्री गणेशाय नमः ॥',44,GOLD,30);mid('वास्तु + बिज़नेस रिपोर्ट',84,INK);mid(TITLE[k],50,RED,80);mid(name,90,GOLD,20);mid('केवल आपके लिए',36,INK,200);mid('Virat Numerology Magic',48,INK);mid('Kommal N Aggarwal · 8373931251',38,INK);mid(today,32,INK);
+  page();head('ग्राहक की जानकारी');row('नाम',name);if(g('vbm').value.trim())row('मोबाइल',g('vbm').value.trim());row('जन्म तारीख',dob.split('-').reverse().join('/'));if(g('vba').value.trim())row('जगह',g('vba').value.trim());row('मूलांक',String(mu));row('भाग्यांक',String(bh));row('शुभ अंक',lucky.join(', '));
+  row('दरवाज़े का मुँह',face);row('दिशा का संकेत',['उत्तर','उत्तर-पूर्व','पूर्व'].includes(face)?'शुभ दिशा मानी जाती है':['पश्चिम','उत्तर-पश्चिम'].includes(face)?'सामान्य दिशा; नीचे के उपाय अपनाएँ':'उपाय ज़रूरी माने जाते हैं; दीदी से सलाह लें');
+  if(prob){head('आपकी परेशानी');para(prob)}
+  page();head(k==='c'?'निर्माण: कौन सी चीज़ कहाँ':'कौन सी चीज़ कहाँ');DIR[k].forEach(r=>row(r[0],r[1]));
+  if(k!=='s'){page();head('दिशा नक्शा');mid('ऊपर की तरफ़ उत्तर',32,INK,20);compass()}
+  if(biz||k==='s'){page();head('बिज़नेस');
+    if(biz){const t=[...biz.toUpperCase()].reduce((a,c)=>a+(CH[c]||0),0);if(t){const r=root(t);row('बिज़नेस का नाम',biz);row('नाम का जोड़',t+' → '+r);row('आपके लिए',lucky.includes(r)?'यह नाम आपके शुभ अंक से मेल खाता है':'यह अंक आपके शुभ अंकों में नहीं है; दीदी से नाम सुधार करवाएँ')}else para('बिज़नेस का नाम English अक्षरों में लिखें।')}
+    const ds=[],d=new Date();for(let i=1;i<=120&&ds.length<8;i++){d.setDate(d.getDate()+1);const a=root(d.getDate()),f=root(digits(d.getDate()+''+(d.getMonth()+1)+d.getFullYear()));if(lucky.includes(a)&&f!==4&&f!==8)ds.push(d.toLocaleDateString('en-GB'))}
+    head('शुरुआत के लिए अंक से शुभ तारीख़ें');para(ds.join('     '),40);para('मुहूर्त दीदी से पंचांग देखकर पक्का करवाएँ।',30,RED)}
+  page();head('आपके लिए उपाय (बिना तोड़-फोड़)');if(own.length){mid('दीदी के ख़ास उपाय',44,RED,10);own.forEach((t,i)=>para((i+1)+'. '+t,38));y+=30;mid('सामान्य उपाय',44,RED,10)}UP[k].forEach(t=>para('• '+t));
+  y+=40;para('ये पारंपरिक वास्तु और अंक ज्योतिष के सुझाव हैं, किसी परिणाम की गारंटी नहीं। तोड़-फोड़ या निर्माण से पहले इंजीनियर / आर्किटेक्ट से सलाह लें।',28,GOLD);
+  if(y>H-330)page();y+=40;mid('धन्यवाद',70,GOLD);mid(name+' जी',44,INK,10);mid('Kommal N Aggarwal · 8373931251',36,INK);
+  const file=new File([makePdf(pages)],'Vastu report '+name.replace(/[^\p{L}\p{M}\p{N} ]+/gu,'')+'.pdf',{type:'application/pdf'}),url=URL.createObjectURL(file);
+  const btn=(t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b};
+  o.append(btn('⬇️ PDF डाउनलोड',()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}));
+  if(navigator.canShare&&navigator.canShare({files:[file]}))o.append(btn('📤 WhatsApp / Share',()=>navigator.share({files:[file]}).catch(()=>{})));
+  pages.forEach(c=>{c.style.cssText='display:block;width:100%;margin-top:10px;border-radius:8px';o.append(c)});window.VBP=pages}
+g('vbgo').onclick=build;
+box.dataset.g='vbx';const mb=document.createElement('button');mb.type='button';const ic=document.createElement('b');ic.textContent='🏗️';mb.append(ic,'₹2,301 रिपोर्ट');mb.onclick=()=>{location.hash='vbx'};g('dash').append(mb);
+if(location.hash==='#vbx')dispatchEvent(new HashChangeEvent('hashchange'));
+})();</script>
 </body></html>
