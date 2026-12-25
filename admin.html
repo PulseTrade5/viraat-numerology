@@ -2191,7 +2191,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v58</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v59</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
@@ -2260,8 +2260,8 @@ box.innerHTML=`<h2>🏗️ वास्तु + बिज़नेस रिप�
 <label for="vbf">प्लॉट / मुख्य दरवाज़े का मुँह</label><select id="vbf"><option>उत्तर</option><option>उत्तर-पूर्व</option><option>पूर्व</option><option>दक्षिण-पूर्व</option><option>दक्षिण</option><option>दक्षिण-पश्चिम</option><option>पश्चिम</option><option>उत्तर-पश्चिम</option></select>
 <label for="vba">पता / जगह</label><input id="vba">
 <label for="vbb">बिज़नेस का नाम, English में (हो तो)</label><input id="vbb">
-<label for="vbp">ग्राहक की परेशानी</label><textarea id="vbp" rows="2"></textarea>
-<label for="vbu">दीदी के ख़ास उपाय (एक लाइन में एक)</label><textarea id="vbu" rows="4"></textarea>
+<label for="vbp">ग्राहक की परेशानी (उपाय अपने आप बनेंगे)</label><textarea id="vbp" rows="2"></textarea>
+<label for="vbu">अपने से कोई और उपाय जोड़ना हो तो (ज़रूरी नहीं)</label><textarea id="vbu" rows="4"></textarea>
 <button type="button" id="vbgo">📄 रिपोर्ट बनाओ</button><div id="vbo"></div>`;
 g('f').after(box);
 const W=1240,H=1754,INK='#1b1b80',GOLD='#8a6420',RED='#7a1430';
@@ -2274,6 +2274,17 @@ const UP={c:['नक्शा बनवाते समय उत्तर-प�
 h:['उत्तर-पूर्व कोने को साफ़ रखें और रोज़ दीया जलाएँ।','मुख्य दरवाज़े पर रोशनी और स्वस्तिक रखें।','टूटा सामान और बंद घड़ी हटा दें।','रसोई में पानी और चूल्हे के बीच दूरी रखें।'],
 s:['दुकान खोलते ही सफ़ाई करके दीया या अगरबत्ती जलाएँ।','गल्ले के पास श्री यंत्र या लक्ष्मी-गणेश रखें।','प्रवेश द्वार के सामने रुकावट न रखें।','बही-खाता और हिसाब रोज़ साफ़ रखें।']};
 const TITLE={c:'नया निर्माण (Construction)',h:'घर का वास्तु',s:'दुकान / बिज़नेस'};
+const PROB=[
+['पैसा और कर्ज़',/paisa|paise|\bpese|karz|karj|\bloan|udhar|udhaar|bachat|money|पैस|कर्ज|क़र्ज़|कर्ज़|उधार|बचत|धन/i,['उत्तर दिशा को साफ़ रखें और वहाँ पानी से भरा साफ़ पात्र रखें।','तिजोरी दक्षिण-पश्चिम में रखें ताकि उसका मुँह उत्तर की ओर खुले।','टपकते नल तुरंत ठीक करवाएँ।','आमदनी और ख़र्च रोज़ लिखें; कर्ज़ की किस्तें तारीख़ के साथ अलग नोट करें।']],
+['बिज़नेस और ग्राहक',/business|bijn|dukaan|dukan|shop|grahak|customer|sale|bikri|vyapar|बिज़नेस|दुकान|ग्राहक|बिक्री|व्यापार/i,['प्रवेश द्वार साफ़, रोशन और बिना रुकावट रखें।','बैठते समय आपका मुँह उत्तर या पूर्व की ओर रहे और पीछे ठोस दीवार हो।','पुराना, न बिकने वाला माल हटाते रहें।','हर पुराने ग्राहक से दोबारा संपर्क करें।']],
+['काम में रुकावट',/\bruk|atak|delay|der ho|rukawat|adhoora|adhura|रुक|अटक|देरी|रुकावट|अधूर/i,['मंगलवार को हनुमान चालीसा का पाठ करें।','घर से बंद घड़ी, टूटा काँच और कबाड़ हटाएँ।','बुधवार को गणेश जी को दूर्वा चढ़ाएँ।','अटके काम की सूची बनाकर हर हफ़्ते एक काम पूरा करें।']],
+['घर में कलह',/jhagd|jhagad|ladai|kalah|kalesh|tension|manmutav|झगड़|लड़ाई|कलह|क्लेश|तनाव|मनमुटाव/i,['दक्षिण-पश्चिम के कमरे में परिवार की हँसती हुई तस्वीर लगाएँ।','शाम को घर में दीया जलाएँ।','लड़ाई या डूबते जहाज़ वाली तस्वीरें हटा दें।','दिन में एक बार परिवार साथ बैठकर खाना खाए।']],
+['सेहत',/sehat|bimar|beemar|tabiyat|health|\brog\b|dard|सेहत|बीमार|तबीयत|रोग|दर्द/i,['डॉक्टर से जाँच और इलाज सबसे पहले; ये उपाय इलाज की जगह नहीं हैं।','घर में धूप और हवा आने दें।','उत्तर-पूर्व कोने में सफ़ाई रखें।']],
+['शादी और रिश्ता',/shaadi|shadi|vivah|rishta|marriage|शादी|विवाह|रिश्त/i,['शुक्रवार को सफ़ेद मिठाई का दान करें।','शयन कक्ष में जोड़े वाली सजावट रखें और काँटेदार पौधे हटाएँ।','गुरुवार को पीली वस्तु का दान करें।']],
+['पढ़ाई और बच्चे',/padhai|padai|study|exam|bachch|bacch|santan|पढ़ाई|परीक्षा|बच्च|संतान/i,['पढ़ते समय बच्चे का मुँह पूर्व या उत्तर की ओर रहे।','पढ़ने की मेज़ पर सामान कम और रोशनी अच्छी रखें।','बुधवार को हरी वस्तु का दान करें।']],
+['नौकरी और तरक्की',/naukri|nokri|\bjob|career|promotion|tarakki|नौकरी|तरक्की|करियर|प्रमोशन/i,['रविवार से रोज़ सुबह सूर्य को जल दें।','काम की मेज़ साफ़ रखें और पीठ के पीछे दीवार रखें।','हर हफ़्ते अपना एक हुनर निखारने का समय तय करें।']]];
+const MUP=[,'रोज़ सुबह सूर्य को जल दें और पिता का आशीर्वाद लें।','सोमवार को शिवलिंग पर जल चढ़ाएँ और माँ का आशीर्वाद लें।','गुरुवार को पीली वस्तु का दान करें और गुरुजनों का सम्मान करें।','शनिवार को पक्षियों को सात अनाज डालें और बिजली का ख़राब सामान हटाएँ।','बुधवार को गाय को हरा चारा खिलाएँ।','शुक्रवार को सफ़ेद वस्तु का दान करें और घर में ख़ुशबू और सफ़ाई रखें।','कुत्ते को रोटी खिलाएँ और रोज़ कुछ देर ध्यान करें।','शनिवार को ज़रूरतमंद की मदद करें और सरसों के तेल का दीया जलाएँ।','मंगलवार को हनुमान जी के दर्शन करें और लाल मसूर का दान करें।'];
+const FUP={'दक्षिण':'दक्षिण मुखी दरवाज़े के ऊपर पंचमुखी हनुमान का चित्र लगाएँ।','दक्षिण-पश्चिम':'मुख्य दरवाज़े को भारी और मज़बूत रखें और बाहर पीली रोशनी लगाएँ।','दक्षिण-पूर्व':'मुख्य दरवाज़े पर स्वस्तिक लगाएँ और दहलीज़ साफ़ रखें।'};
 let pages,x,y,cv;
 function page(){cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');x.fillStyle='#e4e3f4';x.fillRect(0,0,W,H);
   const G=x.createLinearGradient(0,0,W,H);['#8a6420','#e2bd62','#9c7425','#e2bd62','#8a6420'].forEach((c,i)=>G.addColorStop(i/4,c));x.strokeStyle=G;x.lineWidth=9;x.strokeRect(28,28,W-56,H-56);x.lineWidth=2;x.strokeRect(48,48,W-96,H-96);pages.push(cv);y=130}
@@ -2294,15 +2305,16 @@ async function build(){
   page();if(GANESH.complete&&GANESH.naturalWidth){const h=380,w=h*GANESH.naturalWidth/GANESH.naturalHeight;x.drawImage(GANESH,(W-w)/2,y,w,h)}y+=420;
   mid('॥ श्री गणेशाय नमः ॥',44,GOLD,30);mid('वास्तु + बिज़नेस रिपोर्ट',84,INK);mid(TITLE[k],50,RED,80);mid(name,90,GOLD,20);mid('केवल आपके लिए',36,INK,200);mid('Virat Numerology Magic',48,INK);mid('Kommal N Aggarwal · 8373931251',38,INK);mid(today,32,INK);
   page();head('ग्राहक की जानकारी');row('नाम',name);if(g('vbm').value.trim())row('मोबाइल',g('vbm').value.trim());row('जन्म तारीख',dob.split('-').reverse().join('/'));if(g('vba').value.trim())row('जगह',g('vba').value.trim());row('मूलांक',String(mu));row('भाग्यांक',String(bh));row('शुभ अंक',lucky.join(', '));
-  row('दरवाज़े का मुँह',face);row('दिशा का संकेत',['उत्तर','उत्तर-पूर्व','पूर्व'].includes(face)?'शुभ दिशा मानी जाती है':['पश्चिम','उत्तर-पश्चिम'].includes(face)?'सामान्य दिशा; नीचे के उपाय अपनाएँ':'उपाय ज़रूरी माने जाते हैं; दीदी से सलाह लें');
+  row('दरवाज़े का मुँह',face);row('दिशा का संकेत',['उत्तर','उत्तर-पूर्व','पूर्व'].includes(face)?'शुभ दिशा मानी जाती है':['पश्चिम','उत्तर-पश्चिम'].includes(face)?'सामान्य दिशा; नीचे के उपाय अपनाएँ':'उपाय ज़रूरी माने जाते हैं; Kommal N Aggarwal जी से सलाह लें');
   if(prob){head('आपकी परेशानी');para(prob)}
   page();head(k==='c'?'निर्माण: कौन सी चीज़ कहाँ':'कौन सी चीज़ कहाँ');DIR[k].forEach(r=>row(r[0],r[1]));
   if(k!=='s'){page();head('दिशा नक्शा');mid('ऊपर की तरफ़ उत्तर',32,INK,20);compass()}
   if(biz||k==='s'){page();head('बिज़नेस');
-    if(biz){const t=[...biz.toUpperCase()].reduce((a,c)=>a+(CH[c]||0),0);if(t){const r=root(t);row('बिज़नेस का नाम',biz);row('नाम का जोड़',t+' → '+r);row('आपके लिए',lucky.includes(r)?'यह नाम आपके शुभ अंक से मेल खाता है':'यह अंक आपके शुभ अंकों में नहीं है; दीदी से नाम सुधार करवाएँ')}else para('बिज़नेस का नाम English अक्षरों में लिखें।')}
+    if(biz){const t=[...biz.toUpperCase()].reduce((a,c)=>a+(CH[c]||0),0);if(t){const r=root(t);row('बिज़नेस का नाम',biz);row('नाम का जोड़',t+' → '+r);row('आपके लिए',lucky.includes(r)?'यह नाम आपके शुभ अंक से मेल खाता है':'यह अंक आपके शुभ अंकों में नहीं है; नाम सुधार की सलाह लें')}else para('बिज़नेस का नाम English अक्षरों में लिखें।')}
     const ds=[],d=new Date();for(let i=1;i<=120&&ds.length<8;i++){d.setDate(d.getDate()+1);const a=root(d.getDate()),f=root(digits(d.getDate()+''+(d.getMonth()+1)+d.getFullYear()));if(lucky.includes(a)&&f!==4&&f!==8)ds.push(d.toLocaleDateString('en-GB'))}
-    head('शुरुआत के लिए अंक से शुभ तारीख़ें');para(ds.join('     '),40);para('मुहूर्त दीदी से पंचांग देखकर पक्का करवाएँ।',30,RED)}
-  page();head('आपके लिए उपाय (बिना तोड़-फोड़)');if(own.length){mid('दीदी के ख़ास उपाय',44,RED,10);own.forEach((t,i)=>para((i+1)+'. '+t,38));y+=30;mid('सामान्य उपाय',44,RED,10)}UP[k].forEach(t=>para('• '+t));
+    head('शुरुआत के लिए अंक से शुभ तारीख़ें');para(ds.join('     '),40);para('मुहूर्त पंचांग देखकर पक्का करवाएँ।',30,RED)}
+  page();head('आपके लिए उपाय (बिना तोड़-फोड़)');PROB.filter(p=>p[1].test(prob)).forEach(p=>{if(y>H-330)page();mid(p[0]+' के उपाय',44,RED,10);p[2].forEach(t=>para('• '+t));y+=20});
+  if(y>H-330)page();mid('आपके मूलांक '+mu+' का उपाय',44,RED,10);para('• '+MUP[mu]);if(FUP[face])para('• '+FUP[face]);y+=20;if(own.length){mid('आपके ख़ास उपाय',44,RED,10);own.forEach((t,i)=>para((i+1)+'. '+t,38));y+=30}if(y>H-330)page();mid('सामान्य उपाय',44,RED,10);UP[k].forEach(t=>para('• '+t));
   y+=40;para('ये पारंपरिक वास्तु और अंक ज्योतिष के सुझाव हैं, किसी परिणाम की गारंटी नहीं। तोड़-फोड़ या निर्माण से पहले इंजीनियर / आर्किटेक्ट से सलाह लें।',28,GOLD);
   if(y>H-330)page();y+=40;mid('धन्यवाद',70,GOLD);mid(name+' जी',44,INK,10);mid('Kommal N Aggarwal · 8373931251',36,INK);
   const file=new File([makePdf(pages)],'Vastu report '+name.replace(/[^\p{L}\p{M}\p{N} ]+/gu,'')+'.pdf',{type:'application/pdf'}),url=URL.createObjectURL(file);
