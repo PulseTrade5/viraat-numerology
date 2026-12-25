@@ -2191,7 +2191,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v59</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v60</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
@@ -2260,6 +2260,7 @@ box.innerHTML=`<h2>🏗️ वास्तु + बिज़नेस रिप�
 <label for="vbf">प्लॉट / मुख्य दरवाज़े का मुँह</label><select id="vbf"><option>उत्तर</option><option>उत्तर-पूर्व</option><option>पूर्व</option><option>दक्षिण-पूर्व</option><option>दक्षिण</option><option>दक्षिण-पश्चिम</option><option>पश्चिम</option><option>उत्तर-पश्चिम</option></select>
 <label for="vba">पता / जगह</label><input id="vba">
 <label for="vbb">बिज़नेस का नाम, English में (हो तो)</label><input id="vbb">
+<label for="vbi">घर / प्लॉट का नक्शा या फ़ोटो (3 तक)</label><input id="vbi" type="file" accept="image/*" multiple>
 <label for="vbp">ग्राहक की परेशानी (उपाय अपने आप बनेंगे)</label><textarea id="vbp" rows="2"></textarea>
 <label for="vbu">अपने से कोई और उपाय जोड़ना हो तो (ज़रूरी नहीं)</label><textarea id="vbu" rows="4"></textarea>
 <button type="button" id="vbgo">📄 रिपोर्ट बनाओ</button><div id="vbo"></div>`;
@@ -2309,6 +2310,8 @@ async function build(){
   if(prob){head('आपकी परेशानी');para(prob)}
   page();head(k==='c'?'निर्माण: कौन सी चीज़ कहाँ':'कौन सी चीज़ कहाँ');DIR[k].forEach(r=>row(r[0],r[1]));
   if(k!=='s'){page();head('दिशा नक्शा');mid('ऊपर की तरफ़ उत्तर',32,INK,20);compass()}
+  let bad=0;for(const f of [...g('vbi').files].slice(0,3)){const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await im.decode();page();head('आपका नक्शा / फ़ोटो');const r=Math.min((W-200)/im.naturalWidth,(H-150-y)/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;x.drawImage(im,(W-w)/2,y,w,h);x.strokeStyle=GOLD;x.lineWidth=3;x.strokeRect((W-w)/2,y,w,h)}catch(e){bad++}URL.revokeObjectURL(u)}
+  if(bad){const m=document.createElement('p');m.textContent='⚠️ '+bad+' फ़ोटो नहीं खुली। JPG या PNG डालें।';o.append(m)}
   if(biz||k==='s'){page();head('बिज़नेस');
     if(biz){const t=[...biz.toUpperCase()].reduce((a,c)=>a+(CH[c]||0),0);if(t){const r=root(t);row('बिज़नेस का नाम',biz);row('नाम का जोड़',t+' → '+r);row('आपके लिए',lucky.includes(r)?'यह नाम आपके शुभ अंक से मेल खाता है':'यह अंक आपके शुभ अंकों में नहीं है; नाम सुधार की सलाह लें')}else para('बिज़नेस का नाम English अक्षरों में लिखें।')}
     const ds=[],d=new Date();for(let i=1;i<=120&&ds.length<8;i++){d.setDate(d.getDate()+1);const a=root(d.getDate()),f=root(digits(d.getDate()+''+(d.getMonth()+1)+d.getFullYear()));if(lucky.includes(a)&&f!==4&&f!==8)ds.push(d.toLocaleDateString('en-GB'))}
