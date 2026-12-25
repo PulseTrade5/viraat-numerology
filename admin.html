@@ -2191,7 +2191,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v56</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v57</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
@@ -2225,7 +2225,7 @@ function money(c,r){var w=el('div','',r);w.className='pay';
     (c.pay||[]).forEach(function(x,i){var l=el('div','',w);el('span',rs(x.amt)+' · '+x.on.split('-').reverse().join('/')+' ',l);
       el('button',x.got?'✅ मिल गया':'⏳ बाकी',l).onclick=function(){change(function(a){a[i].got=a[i].got?'':today()})};
       el('button','✕',l).onclick=function(){if(confirm('Yeh entry '+rs(x.amt)+' hatani hai?'))change(function(a){a.splice(i,1)})}});
-    var sel=el('select','',w);[['','➕ पैकेज जोड़ें'],[501,'₹501 · Naam Ank'],[1501,'₹1,501 · Sampoorna Jeevan'],[2501,'₹2,501 · Vastu + Business'],['x','दूसरी रकम']].forEach(function(o){el('option',o[1],sel).value=o[0]});
+    var sel=el('select','',w);[['','➕ पैकेज जोड़ें'],[2100,'₹2,100 · Naam Ank'],[5001,'₹5,001 · Sampoorna Jeevan'],[2301,'₹2,301 · Vastu + Business'],['x','दूसरी रकम']].forEach(function(o){el('option',o[1],sel).value=o[0]});
     sel.onchange=function(){var v=sel.value;if(v==='x')v=prompt('Kitne rupaye?');sel.value='';var amt=Math.round(+v);if(!(amt>0))return;change(function(a){a.push({amt:amt,on:today(),got:''})})}}
   draw()}
 function list(q,box){box.textContent='';var a=get().filter(function(c){return c.name.toLowerCase().indexOf(q.toLowerCase())>=0}).sort(function(x,y){return left(x)-left(y)});
