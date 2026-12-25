@@ -493,7 +493,7 @@ const showCombos=(c,list,title)=>{c.append(el('h3',title));if(!list.length)c.app
 const AREA=['धन','करियर','रिश्ते','सेहत की आदत','उपाय / सावधानी'];
 // मूलांक + भाग्यांक का मेल (ग्रह-मित्रता पारंपरिक सामान्य तालिका; चाहें तो यहीं बदलें)
 const FR={1:[2,3,9],2:[1,5],3:[1,2,9],4:[5,6,8],5:[1,4,6],6:[4,5,8],7:[1,2,6],8:[4,5,6],9:[1,2,3]},EN_={1:[6,8],2:[4,8],3:[5,6],4:[1,2,9],5:[2,3],6:[1,2,3],7:[],8:[1,2,9],9:[4,5]};
-const LN=n=>[n,...FR[n]].filter(x=>x!==4&&x!==8),N48=n=>n===4||n===8;
+const LN=n=>[n,...FR[n]].filter(x=>x!==4&&x!==8),N48=n=>n===4||n===8,GN=(m,g)=>{const a=[...new Set([m,g])].filter(n=>!N48(n));return a.length?a:[LN(m)[0]]};
 const relOf=(a,b)=>a===b?'same':(EN_[a].includes(b)||EN_[b].includes(a))?'hard':(FR[a].includes(b)||FR[b].includes(a))?'good':'mid';
 const REL={
  same:['दोनों अंक एक ही हैं, इसलिए इस अंक के गुण बहुत मज़बूत होते हैं। अच्छाइयाँ भी दोगुनी और कमज़ोरियाँ भी दोगुनी; संतुलन रखना सबसे ज़रूरी है।','Both numbers are the same, so the qualities of this number are very strong. Strengths and weaknesses are both doubled; keeping balance matters most.'],
@@ -527,7 +527,7 @@ const nm=l=>l.map(x=>x[0]).join(', '),ne=l=>l.map(x=>x[1]).join(', ');
 const shubh=(c,m,g)=>{
   c.append(el('h3','शुभ-अशुभ: रंग, दिन, अंक, रत्न · Lucky and unlucky: colours, days, numbers, gem'));
   const row=(n,lh,le,vh,ve)=>c.append(el('p',lh+': '+vh),el('p',le+': '+ve,'en'));
-  for(const n of new Set([m,g])){const s=SHC[n],good=LN(n).sort((a,b)=>a-b).join(', '),bad=EN_[n].join(', ')||'—';
+  for(const n of GN(m,g)){const s=SHC[n],good=LN(n).sort((a,b)=>a-b).join(', '),bad=EN_[n].join(', ')||'—';
     c.append(el('p','अंक '+n+' — '+PL[n]+':'),el('p','Number '+n+' — '+PL[n]+':','en'));
     row(n,'🟢 शुभ रंग','🟢 Lucky colours',nm(s.c),ne(s.c));
     row(n,'🔴 इन रंगों से बचें','🔴 Colours to avoid',nm(s.a),ne(s.a));
@@ -538,7 +538,7 @@ const shubh=(c,m,g)=>{
     row(n,'शुभ दिशा','Lucky direction',s.r[0],s.r[1]);
     row(n,'धातु','Metal',s.m[0],s.m[1]);
     row(n,'मंत्र','Mantra',LUCK[n][2],LUCK[n][2])}
-  if(m!==g){const ce=SHC[m].c.filter(x=>SHC[g].c.some(y=>y[1]===x[1]));
+  if(m!==g&&!N48(m)&&!N48(g)){const ce=SHC[m].c.filter(x=>SHC[g].c.some(y=>y[1]===x[1]));
     if(ce.length)c.append(el('p','🟢 दोनों अंकों के लिए साझा शुभ रंग: '+nm(ce)),el('p','🟢 Colours lucky for both numbers: '+ne(ce),'en'));
     else c.append(el('p','दोनों के रंग अलग हैं: रोज़ मूलांक का रंग और ख़ास मौकों या पूजा में भाग्यांक का रंग इस्तेमाल करें।'),el('p','The colours differ: use your Moolank colour daily, and your Bhagyank colour on special occasions or during prayer.','en'))}
   c.append(el('p','ध्यान दें: रत्न या धातु पहनने से पहले किसी जानकार ज्योतिषी से सलाह ज़रूर लें। यह पारंपरिक मान्यता है, कोई गारंटी नहीं।'),el('p','Note: please consult a knowledgeable astrologer before wearing any gem or metal. This is traditional belief, not a guarantee.','en'))
@@ -764,7 +764,7 @@ function kundliFull(k){
   const UP=[['रविवार','सूर्य को जल चढ़ाएँ और "ॐ घृणि सूर्याय नमः" 108 बार जपें। गेहूँ या गुड़ दान करें।'],['सोमवार','शिव जी को जल चढ़ाएँ और "ॐ नमः शिवाय" 108 बार जपें। दूध या चावल दान करें।'],['मंगलवार','हनुमान चालीसा का पाठ करें। मसूर दाल दान करें और वाणी पर नियंत्रण रखें।'],['बुधवार','गणेश जी की पूजा करें। हरी मूंग दान करें।'],['गुरुवार','विष्णु जी की पूजा करें। चने की दाल या पीली वस्तु दान करें।'],['शुक्रवार','माता लक्ष्मी की पूजा करें। सफ़ेद मिठाई का भोग लगाएँ।'],['शनिवार','शनि देव की पूजा करें। काले तिल या भोजन दान करें।'],['शनिवार','दुर्गा जी की पूजा करें और ज़रूरतमंद को कंबल दें।'],['मंगलवार','गणेश जी की पूजा करें और कुत्ते को रोटी दें।']];
   h('उपाय');if(!used.size)used.add(LORD[k.lg]);[...used].forEach(i=>b(UP[i][0]+' ('+N(i)+'): '+UP[i][1]));
   const COL=['सुनहरा, नारंगी','सफ़ेद, क्रीम','लाल','हरा','पीला','सफ़ेद, हल्का नीला','नीला, काला'],l=LORD[k.lg];
-  h('सुझाव');p('शुभ रंग: '+COL[l]);p('शुभ दिन: '+UP[l][0]+', '+UP[LORD[(k.lg+8)%12]][0]);p('अनुकूल ग्रह: '+N(l)+', '+N(LORD[(k.lg+8)%12]));
+  h('सुझाव');p('शुभ रंग: '+COL[l]);p('कुंडली के अनुसार दिन: '+UP[l][0]+', '+UP[LORD[(k.lg+8)%12]][0]);p('अनुकूल ग्रह: '+N(l)+', '+N(LORD[(k.lg+8)%12]));
   p('यह पारंपरिक ज्योतिष के सामान्य नियमों पर आधारित मार्गदर्शन है, गारंटी नहीं।');
 }
 function kundliExtraEn(k,c,h,p,b){
@@ -895,7 +895,7 @@ function kundliFullEn(k){
   const UP=[['Sunday','Offer water to the Sun and chant "ॐ घृणि सूर्याय नमः" 108 times. Donate wheat or jaggery.'],['Monday','Offer water to Lord Shiva and chant "ॐ नमः शिवाय" 108 times. Donate milk or rice.'],['Tuesday','Recite the Hanuman Chalisa. Donate masoor dal and watch your speech.'],['Wednesday','Worship Lord Ganesha. Donate green moong.'],['Thursday','Worship Lord Vishnu. Donate chana dal or yellow items.'],['Friday','Worship Goddess Lakshmi. Offer white sweets.'],['Saturday','Worship Shani Dev. Donate black sesame or food.'],['Saturday','Worship Goddess Durga and give a blanket to someone in need.'],['Tuesday','Worship Lord Ganesha and give a roti to a dog.']];
   h('Remedies');if(!used.size)used.add(LORD[k.lg]);[...used].forEach(i=>b(UP[i][0]+' ('+N(i)+'): '+UP[i][1]));
   const COL=['Golden, orange','White, cream','Red','Green','Yellow','White, light blue','Blue, black'],l=LORD[k.lg];
-  h('Suggestions');p('Lucky colour: '+COL[l]);p('Lucky days: '+UP[l][0]+', '+UP[LORD[(k.lg+8)%12]][0]);p('Friendly planets: '+N(l)+', '+N(LORD[(k.lg+8)%12]));
+  h('Suggestions');p('Lucky colour: '+COL[l]);p('Days as per birth chart: '+UP[l][0]+', '+UP[LORD[(k.lg+8)%12]][0]);p('Friendly planets: '+N(l)+', '+N(LORD[(k.lg+8)%12]));
   p('This guidance is based on general rules of traditional astrology and is not a guarantee.');
 }
 function kundliCard(k){
@@ -960,7 +960,7 @@ $('f').onsubmit=async e=>{
   const cm=$('cm').value.replace(/\D/g,'').slice(-10);
   if(cm.length===10){const t=root(sum(cm));c.append(el('h3','मोबाइल नंबर अंक · Mobile number: '+t+' — '+PL[t]),el('p',INFO[t][0]),el('p',EN[t][0],'en'))}
   c.append(el('h3','शुभ दिन, रंग और मंत्र · Lucky day, colour and mantra'));
-  for(const n of new Set([b.mool,b.bhag]))c.append(el('p',n+' — '+PL[n]+': '+LUCK[n].join(' | ')));
+  for(const n of GN(b.mool,b.bhag))c.append(el('p',n+' — '+PL[n]+': '+LUCK[n].join(' | ')));
   if(K)kundliCard(K);
   const sm=card('सालों का सार · Year summary');
   for(let yr=start;yr<start+count;yr++){const r=calc(y,m,d,yr),a=r.antar,all=[...r.grid,r.maha,a];
@@ -1602,7 +1602,7 @@ function premiumPages(P,d,m,name,mu,bh){
     Q.forEach((v,i)=>{const X=X0+(i%3)*cell,Y=Y0+Math.floor(i/3)*cell;c.strokeRect(X,Y,cell,cell);t(c,String(v+BASE),X+cell/2,Y+60,110,'#00296b',cell-20)});
     const PL_=[,['सूर्य','Surya'],['चंद्र','Chandra'],['गुरु','Guru'],['राहु','Rahu'],['बुध','Budh'],['शुक्र','Shukra'],['केतु','Ketu'],['शनि','Shani'],['मंगल','Mangal']][mu][window.RL==='en'?1:0];
     t(c,TR(PL_+' यंत्र',PL_+' Yantra'),w/2,1255,46,'#ffffff');t(c,LUCK[mu][2],w/2,1345,72,'#ffe100',1040);
-    t(c,TR('शुभ रंग: ','Lucky colour: ')+LUCK[mu][1].split(' · ')[window.RL==='en'?1:0]+'   ·   '+TR('शुभ दिन: ','Lucky day: ')+LUCK[mu][0].split(' ')[window.RL==='en'?1:0],w/2,1475,38,'#ffffff',1040);
+    t(c,TR('शुभ रंग: ','Lucky colour: ')+LUCK[GN(mu,mu)[0]][1].split(' · ')[window.RL==='en'?1:0]+'   ·   '+TR('शुभ दिन: ','Lucky day: ')+LUCK[GN(mu,mu)[0]][0].split(' ')[window.RL==='en'?1:0],w/2,1475,38,'#ffffff',1040);
     t(c,'Prepared by '+($('by').value||'Kommal N Aggarwal')+' · '+($('phone').value||'8373931251'),w/2,1605,34,'#cfe1ff',1040);
     window.POSTER=z}
   // 3. लकी कार्ड (फ़ोन वॉलपेपर)
@@ -1610,7 +1610,7 @@ function premiumPages(P,d,m,name,mu,bh){
   for(let i=0;i<140;i++){q.fillStyle='rgba(160,196,255,'+(.2+(i%5)*.14)+')';q.beginPath();q.arc((i*397)%w,(i*911)%h,1+i%3,0,7);q.fill()}
   boxF(q,35,35,w-70,h-70,null,'#cfe1ff',40);t(q,name,w/2,310,66,'#ffffff',900);t(q,TR('मेरा लकी कार्ड','My Lucky Card'),w/2,405,34,'#ffffff');
   q.strokeStyle='#cfe1ff';for(const[r,lw]of[[210,8],[180,2]]){q.lineWidth=lw;q.beginPath();q.arc(w/2,710,r,0,7);q.stroke()}t(q,String(mu),w/2,570,210,'#ffffff');t(q,TR('मूलांक','Mulank'),w/2,815,30,'#ffffff');
-  const rows=[[TR('शुभ अंक','Numbers'),LN(mu).join(' · ')],[TR('शुभ रंग','Colour'),LUCK[mu][1].split(' · ')[window.RL==='en'?1:0]],[TR('शुभ दिन','Day'),LUCK[mu][0].split(' ')[window.RL==='en'?1:0]],[TR('मूलांक रत्न','Gem'),SHC[mu].g[window.RL==='en'?1:0]],[TR('मंत्र','Mantra'),LUCK[mu][2]]];
+  const rows=[[TR('शुभ अंक','Numbers'),LN(mu).join(' · ')],[TR('शुभ रंग','Colour'),LUCK[GN(mu,mu)[0]][1].split(' · ')[window.RL==='en'?1:0]],[TR('शुभ दिन','Day'),LUCK[GN(mu,mu)[0]][0].split(' ')[window.RL==='en'?1:0]],[TR('मूलांक रत्न','Gem'),SHC[GN(mu,mu)[0]].g[window.RL==='en'?1:0]],[TR('मंत्र','Mantra'),LUCK[mu][2]]];
   rows.forEach(([k,v],i)=>{const Y=975+i*140;boxF(q,90,Y,900,120,'rgba(255,255,255,.12)','#cfe1ff');t(q,k,130,Y+36,34,'#c9deff',260,'left');t(q,v,950,Y+28,48,'#ffffff',540,'right')});
   t(q,'Prepared by '+($('by').value||'Kommal N Aggarwal')+' · '+($('phone').value||'8373931251'),w/2,1760,34,'#ffffff',900);
   window.LUCKY=cv;
@@ -1636,8 +1636,8 @@ function build(short){
   P.push(Object.assign(fitted([head('आपके मुख्य अंक',62),cols([hb('मूलांक','(जन्म अंक)',mu,'आपका स्वभाव, व्यक्तित्व और काम करने का तरीका बताता है।'),hb('भाग्यांक','(भाग्य अंक)',bh,'जीवन की दिशा, उद्देश्य और अवसर बताता है।')]),cols([hb('सनशाइन नंबर','(तारीख + महीना)',root(sum(d)+sum(m)),'दूसरे आपको कैसे देखते हैं और आप कैसी ऊर्जा देते हैं, यह बताता है।')])]),{sh:1}))}
   else{
   P.push(fitted([banner(),head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
-  const lucky=uniq(two.flatMap(LN)).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
-  const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(two.map(day)).join(', ')),kv('Lucky Direction',SHC[mu].r[1]),kv('Lucky Metal',SHC[mu].m[1])];
+  const lucky=uniq(two.flatMap(LN)).sort((a,c)=>a-c),colours=uniq(GN(mu,bh).flatMap(n=>SHC[n].c.map(c=>c[1])));
+  const sm=[head(name,64),kv('DOB',dmy),kv('Birth Number',String(mu)),kv('Destiny Number',String(bh)),kv('Ruling Planets',two.map(PN).join(' and ')),kv('Unlucky Planets',uniq(EN_[mu].map(PN)).join(', ')||'None'),kv('Lucky Numbers',lucky.join(', ')),kv('Lucky Colours',colours.join(', ')),kv('Lucky Days',uniq(GN(mu,bh).map(day)).join(', ')),kv('Lucky Direction',SHC[GN(mu,bh)[0]].r[1]),kv('Lucky Metal',SHC[GN(mu,bh)[0]].m[1])];
   if(full)sm.push(kv('Name Number',String(root(full))),kv('Compound',String(full),{box:true}));P.push(Object.assign(fitted(sm),{sh:1}));
   const core=[[para('Mulank',{center:true,bold:true,size:40}),para('(Birth Number)',{center:true}),boxed(String(mu),true),para('Shows your nature, personality and the way you act.',{center:true})],[para('Bhagyank',{center:true,bold:true,size:40}),para('(Destiny Number)',{center:true}),boxed(String(bh),true),para('Shows your destiny, life purpose and opportunities.',{center:true})]];
   core.push([para('Sunshine Number',{center:true,bold:true,size:40}),para('(Day + Month)',{center:true}),boxed(String(root(sum(d)+sum(m))),true),para('Shows how others see you and the energy you give out.',{center:true})]);
@@ -1646,7 +1646,7 @@ function build(short){
   const mbox=(t,n)=>[boxed(String(n),true),para(t,{center:true,bold:true}),...meaning(n).map(v=>para(v,{mark:'•'}))];
   if(full){P.push(fitted([head('Compatibility Analysis'),cols([cbox('First Name Compatibility',first),cbox('Full Name Compatibility',full)],{frame:true})]));
     P.push(fitted([head('Compound Number Meanings'),cols([mbox('First Name Compound',first),mbox('Full Name Compound',full)],{frame:true})]))}
-  P.push(fitted([cols(two.map(n=>{const s=SHC[n],o={mark:'•',size:31};return[head('Number '+n+' – '+PN(n),44),para('Lucky colours: '+s.c.map(c=>c[1]).join(', '),o),para('Colours to avoid: '+s.a.map(c=>c[1]).join(', '),o),para('Lucky day: '+day(n),o),para('Lucky numbers: '+LN(n).sort((a,c)=>a-c).join(', '),o),para('Numbers needing care: '+(EN_[n].join(', ')||'None'),o),para('Gem: '+s.g[1],o),para('Lucky direction: '+s.r[1],o),para('Metal: '+s.m[1],o),para('Mantra: '+LUCK[n][2],o)]}))]));
+  P.push(fitted([cols(GN(mu,bh).map(n=>{const s=SHC[n],o={mark:'•',size:31};return[head('Number '+n+' – '+PN(n),44),para('Lucky colours: '+s.c.map(c=>c[1]).join(', '),o),para('Colours to avoid: '+s.a.map(c=>c[1]).join(', '),o),para('Lucky day: '+day(n),o),para('Lucky numbers: '+LN(n).sort((a,c)=>a-c).join(', '),o),para('Numbers needing care: '+(EN_[n].join(', ')||'None'),o),para('Gem: '+s.g[1],o),para('Lucky direction: '+s.r[1],o),para('Metal: '+s.m[1],o),para('Mantra: '+LUCK[n][2],o)]}))]));
   const planet=n=>[head(n+' – '+PN(n)),para(EN[n][0]),...AEN.map((a,i)=>kv(a,EN[n][i+1],{split:.34,size:33}))];
   const rel=relOf(mu,bh),combo=[head('Moolank '+mu+' + Bhagyank '+bh+' combination',46),para('Your Moolank '+mu+' ('+PN(mu)+') comes from your birth day and shows your nature. Your Bhagyank '+bh+' ('+PN(bh)+') comes from your full date of birth and shows your life direction and fortune.'),para(REL[rel][1]),...AEN.map((a,i)=>kv(a,mu===bh?EN[mu][i+1]:'Moolank '+mu+': '+EN[mu][i+1]+' / Bhagyank '+bh+': '+EN[bh][i+1],{split:.3,size:31})),kv('Tip','Follow what both numbers agree on. Where they differ, first fix the habits of your Moolank.',{split:.3,size:31})];
   if(mu===bh)P.push(fitted(planet(mu)),fitted(combo));else P.push(fitted(planet(mu)),fitted([...planet(bh),rule(),...combo]));
@@ -1973,5 +1973,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v38</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v39</div>
 </body></html>
