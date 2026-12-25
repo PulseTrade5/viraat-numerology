@@ -2101,11 +2101,51 @@ function openBook(){
   const vp=document.querySelector('meta[name=viewport]'),old=vp?vp.content:'';if(vp)vp.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';
   o.style.touchAction='none';o.querySelector('button').addEventListener('click',()=>{if(vp)vp.content=old});
   document.body.append(o)}
+function videoBanao(){
+  const d=+$('dd').value,m=+$('mm').value,y=+$('yy').value,name=$('name').value.trim(),b=calc(y,m,d,+$('start').value),mu=b.mool,bh=b.bhag;
+  const dmy=String(d).padStart(2,'0')+' / '+String(m).padStart(2,'0')+' / '+y;
+  const nums=uniq(uniq([mu,bh]).flatMap(LN)).sort((a,c)=>a-c).join(' · '),cols=uniq(GN(mu,bh).flatMap(n=>SHC[n].c.map(c=>c[1]))).slice(0,4);
+  const by=$('by').value||'Kommal N Aggarwal',ph=$('phone').value||'8373931251',brand=$('brand').value||'Virat Numerology Magic';
+  const W=720,H=1280,M=W/2,DUR=17,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const cl=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-cl(v),3);
+  const bg=x.createRadialGradient(M,H*.42,60,M,H/2,820);bg.addColorStop(0,'#7a1430');bg.addColorStop(1,'#22040d');
+  const gold=sx=>{const g=x.createLinearGradient(sx-360,0,sx+360,220);[[0,'#b8892f'],[.3,'#ecd07e'],[.5,'#fffbe8'],[.7,'#ecd07e'],[1,'#b8892f']].forEach(a=>g.addColorStop(...a));return g};
+  const T=(v,Y,size,f)=>{x.font=FN(size,1);x.fillStyle=f;x.fillText(v,M,Y,W-110)};
+  const draw=t=>{x.textAlign='center';x.textBaseline='middle';x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const G=gold((t*420)%1700-500),CR='#fff6da',LG='#f3d98b';
+    x.fillStyle=LG;for(let i=0;i<70;i++){x.globalAlpha=.15+.35*Math.abs(Math.sin(t*2+i));x.beginPath();x.arc((i*197)%W,(((i*331)%H)-t*(18+i%5*9)+H*20)%H,1+i%3,0,7);x.fill()}x.globalAlpha=1;
+    x.strokeStyle=G;x.lineWidth=7;x.strokeRect(24,24,W-48,H-48);x.lineWidth=2;x.strokeRect(42,42,W-84,H-84);
+    const scene=(a,z,fn)=>{const k=ease((t-a)/.8)*(1-cl((t-z)/.5));if(k<=0)return;x.save();x.globalAlpha=k;x.translate(0,(1-ease((t-a)/.8))*40);fn();x.restore()};
+    const circle=(cy,n,l)=>{x.strokeStyle=G;x.lineWidth=5;x.beginPath();x.arc(M,cy,135,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(M,cy,121,0,7);x.stroke();T(String(n),cy+6,130,G);T(l,cy+183,34,G)};
+    scene(1.2,4,()=>{T('॥ श्री गणेशाय नमः ॥',500,48,G);T(TR('आपके अंक, आपकी कहानी','Your Numbers, Your Story'),610,42,G)});
+    scene(4.3,7.3,()=>{T(TR('ख़ास आपके लिए','Specially made for'),520,38,LG);T(name,625,82,G);x.fillStyle=G;x.fillRect(180,695,360,4);T(dmy,755,36,LG)});
+    scene(7.6,10.4,()=>{circle(440,mu,TR('मूलांक','Mulank'));circle(860,bh,TR('भाग्यांक','Bhagyank'))});
+    scene(10.7,13.5,()=>{T(TR('शुभ अंक','Lucky Numbers'),420,48,G);T(nums,520,62,CR);x.fillStyle=G;x.fillRect(220,620,280,3);T(TR('शुभ रंग','Lucky Colours'),720,48,G);T(cols.slice(0,2).join(' · '),820,44,CR);T(cols.slice(2).join(' · '),885,44,CR)});
+    scene(13.8,99,()=>{T(brand,500,56,G);x.fillStyle=G;x.fillRect(180,565,360,4);T(by,650,46,CR);T('📞 '+ph,730,44,G);T(TR('अपनी रिपोर्ट बनवाएँ','Get your own report'),880,36,LG)});
+    const o=ease((t-.3)/1.4);if(o<1)for(const s of[-1,1]){x.save();x.translate(s*o*(M+10),0);const l=s<0?0:M;x.fillStyle='#3d0815';x.fillRect(l,0,M,H);x.strokeStyle=gold(M);x.lineWidth=6;x.strokeRect(l+30,40,M-60,H-80);for(let i=0;i<4;i++)x.strokeRect(l+75,120+i*280,M-150,200);x.fillStyle=gold(M);x.beginPath();x.arc(M+s*48,H/2,18,0,7);x.fill();x.restore()}};
+  const o=document.createElement('div');o.id='kvid';o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#14040af5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px';
+  const msg=document.createElement('div');msg.style.cssText='color:#f3d98b;font:600 15px sans-serif;text-align:center';
+  const btn=(t,fn)=>{const e=document.createElement('button');e.type='button';e.textContent=t;e.style.cssText='min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#f3d98b;color:#3d0815;font:700 15px sans-serif';e.onclick=fn;return e};
+  c.style.cssText='height:64vh;max-width:92vw;object-fit:contain;border-radius:10px';
+  let rec,timer,url,shut=false;const close=()=>{shut=true;clearInterval(timer);if(rec&&rec.state!=='inactive')rec.stop();if(url)URL.revokeObjectURL(url);o.remove()};
+  o.append(msg,c,btn('✕ बंद करें',close));document.body.append(o);draw(2.5);
+  const type=window.MediaRecorder&&c.captureStream?['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(v=>MediaRecorder.isTypeSupported(v)):null;
+  if(!type){msg.textContent='इस browser में video नहीं बन सकता। Phone के Chrome में खोलें।';return}
+  const parts=[];draw(0);rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:4e6});
+  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  rec.onstop=()=>{if(shut)return;const mp4=type.startsWith('video/mp4'),file=new File(parts,name.replace(/[^\p{L}\p{M}\p{N} ]+/gu,'').trim()+' video.'+(mp4?'mp4':'webm'),{type:mp4?'video/mp4':'video/webm'});
+    url=URL.createObjectURL(file);const v=document.createElement('video');v.src=url;v.controls=true;v.playsInline=true;v.style.cssText=c.style.cssText;c.replaceWith(v);
+    msg.textContent=mp4?'✅ Video तैयार है':'✅ Video तैयार है (webm: WhatsApp पर शायद न चले)';
+    const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px';
+    if(navigator.canShare&&navigator.canShare({files:[file]}))bar.append(btn('📤 WhatsApp / Share',()=>navigator.share({files:[file]}).catch(()=>{})));
+    bar.append(btn('⬇️ Download',()=>{const a=document.createElement('a');a.href=url;a.download=file.name;a.click()}));v.after(bar)};
+  rec.start();const t0=performance.now();
+  timer=setInterval(()=>{const t=(performance.now()-t0)/1000;draw(Math.min(t,DUR));msg.textContent='🎬 Video बन रहा है… '+Math.min(100,Math.round(t/DUR*100))+'% · screen चालू रखें';if(t>=DUR){clearInterval(timer);rec.stop()}},33)}
 const box=document.createElement('div');box.id='hp';$('out').before(box);
 const clear=()=>{box.textContent=''};
 const render=()=>{clear();const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:8px 0';
   for(const[v,t]of[['hi','हिंदी'],['en','English']]){const k=document.createElement('button');k.type='button';k.textContent=(window.RL===v?'✓ ':'')+t;k.style.cssText='flex:1;min-height:48px;border-radius:12px;border:2px solid #0057e3;font-weight:700;background:'+(window.RL===v?'#0057e3':'#ffffff')+';color:'+(window.RL===v?'#ffffff':'#0057e3');k.onclick=()=>{window.RL=v;render()};bar.append(k)}
-  window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';const pb=dlBtn(()=>$('pdf').click()),sb=dlBtn(()=>{window.PDFLIST=build(true);$('pdf').click()});pb.textContent='⬇️ Premium Report (PDF)';sb.textContent='⚡ Short Report (PDF)';const po=dlBtn(()=>{const a=document.createElement('a');a.download='Naam-Poster.png';a.href=window.POSTER.toDataURL('image/png');a.click()});po.textContent='🖼️ Naam Poster (Frame)';const kb=dlBtn(()=>openBook());kb.textContent='📖 शाही किताब · Book View';const nm=$('name').value.trim(),ta=document.createElement('textarea');ta.rows=3;ta.placeholder='✉️ लिफ़ाफ़े में दीदी का संदेश (खाली छोड़ें तो शुभकामना जाएगी)';ta.value=window.DMSG&&window.DMSG.k===nm?window.DMSG.t:'';ta.oninput=()=>window.DMSG={k:nm,t:ta.value};box.append(bar,ta,kb,pb,sb,lk,po,...window.HP);};
+  window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';const pb=dlBtn(()=>$('pdf').click()),sb=dlBtn(()=>{window.PDFLIST=build(true);$('pdf').click()});pb.textContent='⬇️ Premium Report (PDF)';sb.textContent='⚡ Short Report (PDF)';const po=dlBtn(()=>{const a=document.createElement('a');a.download='Naam-Poster.png';a.href=window.POSTER.toDataURL('image/png');a.click()});po.textContent='🖼️ Naam Poster (Frame)';const kb=dlBtn(()=>openBook());kb.textContent='📖 शाही किताब · Book View';const vb=dlBtn(videoBanao);vb.textContent='🎬 Video बनाओ (WhatsApp status)';const nm=$('name').value.trim(),ta=document.createElement('textarea');ta.rows=3;ta.placeholder='✉️ लिफ़ाफ़े में दीदी का संदेश (खाली छोड़ें तो शुभकामना जाएगी)';ta.value=window.DMSG&&window.DMSG.k===nm?window.DMSG.t:'';ta.oninput=()=>window.DMSG={k:nm,t:ta.value};box.append(bar,ta,kb,vb,pb,sb,lk,po,...window.HP);};
 const orig=$('f').onsubmit;
 $('f').onsubmit=async e=>{e.preventDefault();clear();$('out').hidden=false;await orig(e);if($('pdf').hidden)return;
   await Promise.all([400,700].flatMap(w=>['Aa','अ'].map(t=>document.fonts.load(w+' 30px KalamH',t))));
@@ -2143,7 +2183,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v51</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v52</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
