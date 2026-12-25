@@ -1121,7 +1121,7 @@ function pages(only){
     for(const l of wrap(t,f,W-2*M)){room(size*1.6);x.font=f;x.fillStyle=color;x.textBaseline='top';x.fillText(l,M,y);y+=size*1.6}y+=8};
   const pair=s=>{const i=s.search(/[A-Za-z]/);return[s.slice(0,i).trim(),s.slice(i)]};
   const HEX={Gold:'#d4af37',Orange:'#f28c28',Red:'#c0392b',Yellow:'#f4d03f',White:'#f7f7f2',Cream:'#f3e9d2','Light green':'#b9e0b0',Silver:'#c0c0c0',Saffron:'#f4841f',Blue:'#2e6bb0',Grey:'#8e949a','Electric blue':'#1e90ff',Green:'#2e8b57',Pink:'#f4a6c0','Light blue':'#a9d6f5',Smoky:'#7f8588','Light brown':'#b08968','Dark grey':'#4b5257',Black:'#1b1b1b',Maroon:'#800000',Coral:'#ff6f61'};
-  const thanks=()=>{const c=document.createElement('canvas');c.royal=1;c.width=W;c.height=H;const q=c.getContext('2d');q.fillStyle='#e4e3f4';q.fillRect(0,0,W,H);q.textAlign='center';q.textBaseline='middle';
+  const thanks=()=>{const c=document.createElement('canvas');c.royal=1;c.topG=1;c.seal=[W/2,1580,96];c.width=W;c.height=H;const q=c.getContext('2d');q.fillStyle='#e4e3f4';q.fillRect(0,0,W,H);q.textAlign='center';q.textBaseline='middle';
     const put_=(v,Y,size)=>{if(!v)return;q.fillStyle='#1b1b8c';q.font='400 '+size+'px KalamH, cursive';while(q.measureText(v).width>W-200&&size>20){size-=2;q.font='400 '+size+'px KalamH, cursive'}q.fillText(v,W/2,Y)};
     put_('धन्यवाद · Thank You',520,96);const tw=q.measureText('धन्यवाद · Thank You').width;q.fillRect(W/2-tw/2,600,tw,4);q.fillRect(W/2-tw/2+10,615,tw-20,2);
     put_($('name').value,720,56);put_('परामर्श के लिए संपर्क करें · For consultation',900,36);put_(brand,1000,60);if($('by').value)put_('विश्लेषक · Analysed by  '+$('by').value,1100,42);put_($('phone').value,1190,56);put_($('antitle').value,1270,34);put_($('anaddr').value,1330,34);put_('viraatnumerologymagics.money',1420,34);
@@ -1567,12 +1567,18 @@ function goldFrame(c){if(!c||c.framed)return;c.framed=1;const x=c.getContext('2d
   for(const[cx,cy,dx,dy]of[[46,46,1,1],[W-46,46,-1,1],[46,H-46,1,-1],[W-46,H-46,-1,-1]]){x.save();x.translate(cx,cy);x.scale(dx,dy);
     x.lineWidth=3;x.beginPath();x.moveTo(12,110);x.bezierCurveTo(12,50,50,12,110,12);x.moveTo(26,74);x.bezierCurveTo(60,74,74,60,74,26);x.stroke();
     x.beginPath();x.moveTo(34,18);x.lineTo(50,34);x.lineTo(34,50);x.lineTo(18,34);x.closePath();x.fill();x.restore()}
+  if(c.topG&&window.GANESH&&window.GANESH.naturalWidth){const G=window.GANESH,gh=330,gw=gh*G.width/G.height,h=x.createRadialGradient(W/2,270,30,W/2,270,330);h.addColorStop(0,'rgba(255,214,90,.75)');h.addColorStop(.55,'rgba(255,224,130,.28)');h.addColorStop(1,'rgba(255,224,130,0)');x.fillStyle=h;x.fillRect(W/2-330,70,660,400);x.drawImage(G,(W-gw)/2,105,gw,gh)}
+  if(c.seal){const[sx,sy,r]=c.seal;x.save();x.translate(sx,sy);x.rotate(-.14);x.shadowColor='rgba(60,0,0,.35)';x.shadowBlur=18;x.shadowOffsetY=7;
+    const w=x.createRadialGradient(-r*.3,-r*.35,8,0,0,r*1.1);w.addColorStop(0,'#b3273d');w.addColorStop(.6,'#83101f');w.addColorStop(1,'#560813');x.fillStyle=w;
+    x.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.2832,q=r*(1+.055*Math.sin(a*11)+.025*Math.sin(a*5));x[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}x.fill();x.shadowColor='transparent';
+    x.strokeStyle='#e9c766';x.lineWidth=4;x.beginPath();x.arc(0,0,r*.76,0,7);x.stroke();x.lineWidth=1.5;x.beginPath();x.arc(0,0,r*.66,0,7);x.stroke();
+    x.fillStyle='#f3dc8a';x.textAlign='center';x.textBaseline='middle';x.font='bold '+r*.46+'px Georgia, serif';x.fillText('VNM',0,-r*.1);x.font=r*.24+'px KalamH, serif';x.fillText('॥ शुभम् ॥',0,r*.32);x.restore()}
   x.restore()}
-window.goldFrame=goldFrame;
+window.goldFrame=goldFrame;window.GANESH=GANESH;
 function letterPage(name,mu,bh){
   const[cv,x]=sheet(1754),who=$('by').value||'Kommal N Aggarwal';let y=150;
   const para_=(t,size=38,gap=30)=>{x.font=FN(size);x.fillStyle=INK;x.textBaseline='top';for(const l of wrap(x,t,W-260)){x.fillText(l,130,y);y+=size*1.55}y+=gap};
-  if(GANESH.complete&&GANESH.naturalWidth){const gh=300,gw=gh*GANESH.width/GANESH.height;cv.royal=1;const h=x.createRadialGradient(W/2,225,30,W/2,225,330);h.addColorStop(0,'rgba(255,214,90,.75)');h.addColorStop(.55,'rgba(255,224,130,.28)');h.addColorStop(1,'rgba(255,224,130,0)');x.fillStyle=h;x.fillRect(W/2-330,50,660,350);x.drawImage(GANESH,(W-gw)/2,66,gw,gh);y=384}
+  cv.seal=[W-230,1525,104];if(GANESH.complete&&GANESH.naturalWidth){const gh=300,gw=gh*GANESH.width/GANESH.height;cv.royal=1;const h=x.createRadialGradient(W/2,225,30,W/2,225,330);h.addColorStop(0,'rgba(255,214,90,.75)');h.addColorStop(.55,'rgba(255,224,130,.28)');h.addColorStop(1,'rgba(255,224,130,0)');x.fillStyle=h;x.fillRect(W/2-330,50,660,350);x.drawImage(GANESH,(W-gw)/2,66,gw,gh);y=384}
   x.textAlign='center';x.textBaseline='top';x.fillStyle='#1b1b8c';x.font=FN(40);x.fillText(TR('॥ श्री गणेशाय नमः ॥','॥ Shri Ganeshaya Namah ॥'),W/2,y);y+=y>300?74:110;if(cv.royal){x.save();x.strokeStyle=x.fillStyle='#a67c1e';x.lineWidth=2.5;x.beginPath();x.moveTo(W/2-250,y-14);x.lineTo(W/2-24,y-14);x.moveTo(W/2+24,y-14);x.lineTo(W/2+250,y-14);x.stroke();x.beginPath();x.moveTo(W/2,y-27);x.lineTo(W/2+13,y-14);x.lineTo(W/2,y-1);x.lineTo(W/2-13,y-14);x.fill();x.restore();y+=22}x.textAlign='left';
   para_(TR('प्रिय '+name+' जी,','Dear '+name+','),56,40);
   para_(TR('आपने अपने जीवन को समझने के लिए हम पर भरोसा किया, इसके लिए दिल से धन्यवाद।','Thank you for trusting us to help you understand your life.'));
@@ -1779,8 +1785,8 @@ function build(short){
   const comp=n=>{while(n>52)n=sum(n);return n},meaning=n=>n>9?CM[comp(n)].split('|'):NUM[n][0].replace('.','').split(', ');
   const P=[];
   {const[cv,x]=sheet();cv.royal=1;x.drawImage(LOGO,170,110,900,900);x.lineWidth=4;x.strokeRect(160,100,920,920);x.textAlign='center';
-  let z=96;x.font=FN(z);while(x.measureText(name).width>W-200&&z>40){z-=2;x.font=FN(z)}x.fillText(name,W/2,1110);const tw=x.measureText(name).width;line(x,W/2-tw/2-10,1255,W/2+tw/2+10,1253,4);line(x,W/2-tw/2,1269,W/2+tw/2,1268,2);
-  x.font=FN(44);x.fillText(TR('जन्म तारीख : ','Date of Birth : ')+dmy,W/2,1320);x.fillText('Prepared by '+($('by').value||'Kommal N Aggarwal'),W/2,1420);x.fillText(($('phone').value||'8373931251'),W/2,1495);x.font=FN(56);x.fillText($('brand').value||'Virat Numerology Magic',W/2,1600,W-200);x.textAlign='left';cv.dark=1;P.push(cv)}
+  let z=96;x.font=FN(z);while(x.measureText(name).width>W-200&&z>40){z-=2;x.font=FN(z)}const ink0=x.fillStyle,st0=x.strokeStyle;x.fillStyle='#5e4108';x.fillText(name,W/2+3,1114);x.fillStyle='#b28a1c';x.fillText(name,W/2,1110);x.strokeStyle='#a67c1e';const tw=x.measureText(name).width;line(x,W/2-tw/2-10,1255,W/2+tw/2+10,1253,4);line(x,W/2-tw/2,1269,W/2+tw/2,1268,2);
+  x.fillStyle=ink0;x.strokeStyle=st0;x.font=FN(44);x.fillText(TR('जन्म तारीख : ','Date of Birth : ')+dmy,W/2,1320);x.fillText('Prepared by '+($('by').value||'Kommal N Aggarwal'),W/2,1420);x.fillText(($('phone').value||'8373931251'),W/2,1495);x.font=FN(56);x.fillText($('brand').value||'Virat Numerology Magic',W/2,1600,W-200);x.textAlign='left';cv.dark=1;P.push(cv)}
   P.push(...boxPages({parts,dob:dmy.replace(/\//g,'-'),gender:$('gender').value.split(' · ')[window.RL==='en'?1:0]||gen,mu,bh,sun:kua}));
   if(window.RL!=='en'){
   const hb=(t,sub,n,info)=>[para(t,{center:true,bold:true,size:40}),para(sub,{center:true}),boxed(String(n),true),para(info,{center:true})];
@@ -2124,7 +2130,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v49</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v50</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
