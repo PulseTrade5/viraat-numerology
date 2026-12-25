@@ -1927,6 +1927,15 @@ const jx=document.createElement('button');jx.type='button';jx.className='dlb';jx
 jx.onclick=()=>{if(!jx.dataset.sure){jx.dataset.sure=1;jx.textContent='पक्का? फिर दबाओ';setTimeout(()=>{delete jx.dataset.sure;jx.textContent='🧹 पूरा डाटा हटाओ'},3000);return}try{localStorage.removeItem('vaDraft')}catch(e){}document.querySelectorAll('input:not([type=file]):not([type=button]):not([type=submit]),textarea').forEach(e=>e.setAttribute('autocomplete','off'));document.querySelectorAll('form').forEach(f=>f.reset());['jan','jad','jat','jbn','jbd','jbt'].forEach(i=>g(i).value='');location.reload()};
 g('je').after(' ',jx);
 g('jh').onclick=()=>{window.JL='hi';show()};
+const blank=e=>{if(!e)return;if(e.tagName==='SELECT'){const d=[...e.options].findIndex(o=>o.defaultSelected);e.selectedIndex=d<0?0:d}else e.value=e.type==='file'?'':e.defaultValue};
+const fresh=(nameEl,makers,rest,outs,after)=>{let last=null;const norm=()=>nameEl.value.trim().toLowerCase();
+  makers.forEach(([el,ev])=>el.addEventListener(ev,()=>{last=norm()||null},true));
+  nameEl.addEventListener('change',()=>{if(last&&norm()!==last){last=null;rest.forEach(blank);outs.forEach(o=>{if(o)o.textContent=''});if(after)after()}});
+  return()=>{last=norm()||null}};
+window.fresh=fresh;
+const mark=fresh(g('name'),[[g('f'),'submit']],'gender dd mm yy tm city place lat lon tz lo cm fa mo_n addr email job ms veh house pn pdob n1 n2 n3 n4 n5 n6 n7 n8 n9'.split(' ').map(g),[g('out'),g('dl'),g('msg')],()=>{g('pdf').hidden=true;window.HP=null;g('f').dispatchEvent(new Event('input'))});
+addEventListener('load',()=>setTimeout(mark,0));
+fresh(g('jan'),[[g('jh'),'click'],[g('je'),'click']],['jad','jat','jbn','jbd','jbt'].map(g),[g('jo'),g('jm')],()=>{window.JODI=null});
 {let pfor='';const nm2=g('name'),pa=g('pn'),pd=g('pdob');[pa,pd].forEach(e=>{e.setAttribute('autocomplete','off');e.addEventListener('input',()=>{pfor=nm2.value.trim().toLowerCase()})});
 const wipe=()=>{pa.value='';pd.value='';pfor=''};
 nm2.addEventListener('change',()=>{if(pfor&&pfor!==nm2.value.trim().toLowerCase())wipe()});
@@ -2205,7 +2214,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v73</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v74</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
@@ -2394,6 +2403,10 @@ g('ygo').onclick=async()=>{const o=g('yo'),name=g('yn').value.trim(),dob=g('yd')
     c.style.cssText='display:block;width:100%;margin-top:10px;border-radius:8px';o.append(c);window.Y27=c},'image/jpeg',.93)};
 const yt=document.createElement('button');yt.type='button';const yi=document.createElement('b');yi.textContent='🎆';yt.append(yi,'2027 कार्ड');yt.onclick=()=>{location.hash='y27'};g('dash').append(yt);
 if(location.hash==='#y27')dispatchEvent(new HashChangeEvent('hashchange'));
+const fresh=window.fresh;
+fresh(g('vbn'),[[g('vbgo'),'click']],'vbm vbd vbk vbf vba vbb vbp vbu vbi'.split(' ').map(g),[g('vbo')]);
+fresh(g('nsn'),[[nb,'click'],[g('nsb'),'click']],[g('nsd'),nm],[g('nso'),nout]);
+fresh(g('yn'),[[g('ygo'),'click']],[g('yd')],[g('yo')]);
 const cb=g('cbtn');if(cb){document.querySelector('main').append(cb);cb.dataset.g='home';[['position','static'],['width','100%'],['margin','16px 0 8px'],['transform','none']].forEach(([k,v])=>cb.style.setProperty(k,v,'important'))}
 box.dataset.g='vbx';const mb=document.createElement('button');mb.type='button';const ic=document.createElement('b');ic.textContent='🏗️';mb.append(ic,'₹2,301 रिपोर्ट');mb.onclick=()=>{location.hash='vbx'};g('dash').append(mb);
 if(location.hash==='#vbx')dispatchEvent(new HashChangeEvent('hashchange'));
