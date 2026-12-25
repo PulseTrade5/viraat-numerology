@@ -1523,7 +1523,17 @@ const image=(img,max=640)=>(x,l,y,w,s,draw)=>{const d=Math.min(max*s,w);if(draw)
 const grid=nums=>(x,l,y,w,s,draw)=>{const c=130*s,gx=l+(w-3*c)/2;[3,1,9,6,7,5,2,8,4].forEach((n,i)=>{const k=nums.filter(z=>z===n).length,px=gx+(i%3)*c,py=y+Math.floor(i/3)*c;if(!draw)return;x.strokeStyle=k?INK:'#c0392b';x.lineWidth=3;x.setLineDash(k?[]:[10,8]);x.strokeRect(px,py,c,c);x.setLineDash([]);x.font=FN(48*s,1);x.fillStyle=k?INK:'#c0392b';put(x,String(n).repeat(k||1),px+c/2,py+c/2-32*s,true,'center');x.fillStyle=INK});return 3*c+20*s};
 const card_=()=>[$('by').value||'Kommal N Aggarwal',$('brand').value||'Virat Numerology Magic',$('phone').value||'8373931251'];
 const banner=(z=560)=>(x,l,y,w,s,draw)=>{if(draw)x.drawImage(LOGO,l+(w-z)/2,y,z,z);return z+40};
-const pen=x=>{const f=x.fillText.bind(x);x.fillText=(t,px,py,mw)=>{const fs=+((/([\d.]+)px/.exec(x.font)||[0,30])[1]),o=x.textBaseline==='top'?fs*.8:0;x.save();x.translate(px,py+o);x.transform(1,0,0,1,0,0);x.strokeStyle=x.fillStyle;x.lineWidth=fs*.016;x.lineJoin='round';x.setLineDash([]);x.strokeText(t,0,-o,mw);f(t,0,-o,mw);x.restore()};return x};
+// हाथ जैसी लिखावट: हर अंग्रेज़ी अक्षर थोड़ा ऊपर-नीचे और तिरछा
+function handText(x,t,px,py,mw){
+  t=String(t);const fs=+((/([\d.]+)px/.exec(x.font)||[0,30])[1]),F=CanvasRenderingContext2D.prototype.fillText,S=CanvasRenderingContext2D.prototype.strokeText;
+  if(/[^\x20-\x7e\u2013\u2019\u00b7\u00d7\u2014]/.test(t)){S.call(x,t,px,py,mw);F.call(x,t,px,py,mw);return}
+  const w=x.measureText(t).width,al=x.textAlign,k=mw&&w>mw?mw/w:1;let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%2147483647;
+  const rnd=()=>(h=(h*16807)%2147483647||1)/2147483647-.5;
+  x.save();x.translate(px-(al==='center'?w*k/2:al==='right'||al==='end'?w*k:0),py);x.scale(k,1);x.textAlign='left';
+  for(let i=0;i<t.length;i++){const c=t[i];if(c===' ')continue;const X=x.measureText(t.slice(0,i)).width,cw=x.measureText(c).width;
+    x.save();x.translate(X+cw/2,rnd()*fs*.045);x.rotate(rnd()*.075);const z=1+rnd()*.07;x.scale(z,z);S.call(x,c,-cw/2,0);F.call(x,c,-cw/2,0);x.restore()}
+  x.restore()}
+const pen=x=>{const f=x.fillText.bind(x);x.fillText=(t,px,py,mw)=>{const fs=+((/([\d.]+)px/.exec(x.font)||[0,30])[1]),o=x.textBaseline==='top'?fs*.8:0;x.save();x.translate(px,py+o);x.transform(1,0,0,1,0,0);x.strokeStyle=x.fillStyle;x.lineWidth=fs*.012;x.lineJoin='round';x.setLineDash([]);handText(x,t,0,-o,mw);x.restore()};return x};
 const sheet=(h=1754)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#e4e3f4';x.fillRect(0,0,W,h);let r=11;for(let i=0;i<W*h/160;i++){r=(r*16807)%2147483647;const px=r%W;r=(r*16807)%2147483647;x.fillStyle=i%2?'rgba(90,90,130,.06)':'rgba(255,255,255,.7)';x.fillRect(px,r%h,2,2)}x.fillStyle=INK;x.strokeStyle=INK;x.textBaseline='top';return[cv,pen(x)]};
 const L=80,TOP=60,CW=W-2*L,FOOT=100;
 const fitted=blocks=>{let s=1.5;while(s>1.15&&stack(blocks,meas,0,0,CW,s,false)>1900)s-=.05;const[cv,x]=sheet(Math.max(700,Math.ceil(stack(blocks,meas,0,0,CW,s,false))+TOP+FOOT));stack(blocks,x,L,TOP,CW,s,true);return cv};
@@ -1679,10 +1689,32 @@ function premiumPages(P,d,m,name,mu,bh){
 function boxPages(o){
   const INKB='#152a8a',raw=CanvasRenderingContext2D.prototype.fillText,T=(h,e)=>window.RL==='en'?e:h,F=n=>n+'px PH, KalamH, cursive';
   const page=title=>{const[cv,x]=sheet();x.save();x.strokeStyle=INKB;x.fillStyle=INKB;x.lineCap='round';x.lineJoin='round';x.textBaseline='alphabetic';cv.tl=title;cv.sh=1;return[cv,x]};
-  const txt=(x,v,X,Y,size,al)=>{x.textAlign=al||'left';x.font=F(size);while(x.measureText(v).width>W-260&&size>18){size-=2;x.font=F(size)}x.lineWidth=size/38;x.lineJoin='round';x.strokeStyle=INKB;x.strokeText(v,X,Y);raw.call(x,v,X,Y);return x.measureText(v).width};
+  const txt=(x,v,X,Y,size,al)=>{x.textAlign=al||'left';x.font=F(size);while(x.measureText(v).width>W-260&&size>18){size-=2;x.font=F(size)}x.lineWidth=size>130?size/28:size/55;x.lineJoin='round';x.strokeStyle=INKB;handText(x,v,X,Y);return x.measureText(v).width};
   const ln=(x,a,b,c,d,w)=>{x.lineWidth=w||4;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo((a+c)/2,(b+d)/2-3,c,d);x.stroke()};
   const box=(x,X,Y,w,h,r)=>{r=r||30;x.lineWidth=6;x.beginPath();x.moveTo(X+r,Y+2);x.quadraticCurveTo(X+w/2,Y-4,X+w-r,Y);x.quadraticCurveTo(X+w,Y,X+w,Y+r);x.quadraticCurveTo(X+w+4,Y+h/2,X+w-1,Y+h-r);x.quadraticCurveTo(X+w,Y+h,X+w-r,Y+h);x.quadraticCurveTo(X+w/2,Y+h+4,X+r,Y+h-1);x.quadraticCurveTo(X,Y+h,X,Y+h-r);x.quadraticCurveTo(X-4,Y+h/2,X+1,Y+r);x.quadraticCurveTo(X,Y,X+r,Y+2);x.stroke()};
   const out=[],n=o.parts,first=n[0]||'',last=n.length>1?n[n.length-1]:'',mid=n.slice(1,-1).join(' ');
+  // sample photo से नापे गए pixel, पन्ने पर उसी अनुपात में
+  const grain=x=>{let h=97;const r=()=>(h=(h*16807)%2147483647)/2147483647;x.save();for(let i=0;i<5200;i++){x.fillStyle=r()<.5?'rgba(255,255,255,.35)':'rgba(105,105,165,.07)';x.fillRect(r()*W,r()*1754,6+r()*26,1.6)}x.restore()};
+  const exact=(x,ox,oy,S,x0,y0)=>{const X=v=>ox+(v-x0)*S,Y=v=>oy+(v-y0)*S;return{X,Y,
+    box:(a,b,c,d)=>box(x,X(a),Y(b),(c-a)*S,(d-b)*S,30*S),
+    rule:(a,b,c,d,w)=>ln(x,X(a),Y(b),X(c),Y(d),(w||2.6)*S),
+    say:(t,px,py,size,width,al)=>{x.font=F(size*S);x.textAlign='left';const m=x.measureText(t).width;let k=width?width*S/m:1;k=Math.max(.8,Math.min(1.2,k));
+      x.save();x.translate(X(px)-(al==='center'?m*k/2:0),Y(py));x.scale(k,1);x.lineWidth=size>60?size*S/26:size*S/48;x.lineJoin='round';x.strokeStyle=INKB;handText(x,t,0,0);x.restore()}}};
+  if(window.RL==='en'){
+    {const[cv,x]=page('Personal Details');grain(x);const e=exact(x,74,8,1.68,35,165);
+      x.lineWidth=4.5*1.68;x.beginPath();x.arc(e.X(137),e.Y(215),34*1.68,0,7);x.stroke();x.beginPath();x.arc(e.X(137),e.Y(205),11*1.68,0,7);x.fill();x.beginPath();x.arc(e.X(137),e.Y(239),21*1.68,Math.PI,0);x.fill();
+      e.say('Personal Details',208,232,54,360);e.rule(85,263,632,256,3);
+      [['First Name:',first.toUpperCase(),300,452,357,423],['Middle Name:',mid.toUpperCase()||'Not provided',485,636,537,603],['Last Name:',last.toUpperCase()||'Not provided',668,817,721,790],['Date of Birth:',o.dob,850,985,902,962],['Gender:',o.gender,1017,1148,1069,1130]].forEach(r=>{e.box(78,r[2],641,r[3]);e.say(r[0],108,r[4],45);e.say(r[1],112,r[5],45)});
+      x.restore();out.push(cv)}
+    {const[cv,x]=page('Core Numbers');grain(x);const e=exact(x,42,8,1.7,20,149);
+      e.box(68,165,655,461);e.say('Birth Number',349,216,54,312,'center');e.rule(173,231,525,224);e.say(String(o.mu),359,307,92,0,'center');
+      e.say('Represents your life path,',362,349,37,423,'center');e.say('personality traits, and the journey',366,394,37,515,'center');e.say('you’re destined to take',362,437,37,385,'center');
+      e.box(68,488,655,798);e.say('Destiny Number–',373,542,54,397,'center');e.rule(156,555,577,550);e.say(String(o.bh),363,645,92,0,'center');
+      e.say('Indicates your destiny, life purpose,',366,691,37,530,'center');e.say('and the opportunities you’ll',370,734,37,436,'center');e.say('encounter',379,776,37,176,'center');
+      e.box(68,825,655,1123);e.say('Sunshine Number',365,878,54,403,'center');e.rule(148,891,582,887);e.say(String(o.sun||'—'),362,975,92,0,'center');
+      e.say('Used to determine',364,1012,37,268,'center');e.say('favorable directions and personal',365,1059,37,524,'center');e.say('energy flow',362,1104,37,201,'center');
+      x.restore();out.push(cv)}
+  }else{
   {const[cv,x]=page('Personal Details');
     x.lineWidth=5;x.beginPath();x.arc(210,170,58,0,7);x.stroke();x.beginPath();x.arc(210,150,20,0,7);x.fill();x.beginPath();x.arc(210,212,36,Math.PI,0);x.fill();
     txt(x,T('व्यक्तिगत विवरण','Personal Details'),310,200,92);ln(x,140,262,W-140,252,5);
@@ -1692,11 +1724,12 @@ function boxPages(o){
     [[T('जन्म अंक (मूलांक)','Birth Number'),o.mu,T('आपका जीवन पथ, स्वभाव और वह सफ़र बताता है जिस पर आपको चलना है।','Represents your life path, personality traits, and the journey you’re destined to take')],
      [T('भाग्य अंक','Destiny Number'),o.bh,T('आपकी तक़दीर, लक्ष्य और आने वाले अवसर बताता है।','Indicates your destiny, your goals and the opportunities you’ll encounter')],
      [T('सनशाइन नंबर','Sunshine Number'),o.sun||'—',T('शुभ दिशा और आपकी निजी ऊर्जा का प्रवाह तय करने में काम आता है।','Used to determine favorable directions and personal energy flow')]].forEach((r,i)=>{const Y=70+i*525;box(x,120,Y,W-240,495,44);
-      const w=txt(x,r[0]+(i===1?'–':''),W/2,Y+98,94,'center');ln(x,W/2-w/2-24,Y+122,W/2+w/2+24,Y+118,5);txt(x,String(r[1]),W/2,Y+262,156,'center');
-      x.font=F(58);const words=r[2].split(' '),rows=[''];for(const q of words){const t=(rows[rows.length-1]+' '+q).trim();if(x.measureText(t).width>W-330&&rows[rows.length-1])rows.push(q);else rows[rows.length-1]=t}
-      rows.forEach((t,j)=>txt(x,t,W/2,Y+338+j*66,58,'center'))});
+      const w=txt(x,r[0]+(i===1?'–':''),W/2,Y+98,100,'center');ln(x,W/2-w/2-24,Y+122,W/2+w/2+24,Y+118,5);txt(x,String(r[1]),W/2,Y+262,156,'center');
+      x.font=F(60);const words=r[2].split(' '),rows=[''];for(const q of words){const t=(rows[rows.length-1]+' '+q).trim();if(x.measureText(t).width>W-290&&rows[rows.length-1])rows.push(q);else rows[rows.length-1]=t}
+      rows.forEach((t,j)=>txt(x,t,W/2,Y+333+j*70,60,'center'))});
     x.restore();out.push(cv)}
-  {const[cv,x]=page(T('नाम के अंक','Name Numbers'));let Y=150;
+  }
+  {const[cv,x]=page(T('नाम के अंक','Name Numbers'));grain(x);let Y=150;
     [[T('पहला नाम','First Name'),first],[T('बीच का नाम','Middle Name'),mid],[T('अंतिम नाम','Last Name'),last]].forEach(r=>{if(!r[1])return;
       ln(x,110,Y-62,108,Y+20,9);const w=txt(x,r[0]+': '+r[1].toUpperCase(),145,Y,74);ln(x,135,Y+30,155+w,Y+26,4);Y+=72;
       const L=[...r[1].toUpperCase()].filter(c=>nameNum(c)),per=6,bw=(W-220)/per;
@@ -2080,7 +2113,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v44</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v47</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
