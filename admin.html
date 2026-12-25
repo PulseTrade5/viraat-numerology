@@ -1702,7 +1702,27 @@ function boxPages(o){
       const L=[...r[1].toUpperCase()].filter(c=>nameNum(c)),per=6,bw=(W-220)/per;
       L.forEach((c,i)=>{const X=110+(i%per)*bw,y=Y+Math.floor(i/per)*205;box(x,X+10,y,bw-24,180,22);txt(x,c,X+bw/2-2,y+78,70,'center');ln(x,X+32,y+100,X+bw-36,y+99,3);txt(x,String(nameNum(c)),X+bw/2-2,y+160,58,'center')});
       Y+=Math.ceil(L.length/per)*205+55;const t=nameNum(r[1]);txt(x,T('कुल योग','Total')+': '+t+(t>9?'  =  '+root(t):''),W/2,Y,60,'center');Y+=150});
-    x.restore();if(out.length&&Y>150)out.push(cv)}
+    const F_=nameNum(n.join(''));txt(x,T('पूरे नाम का योग','Full Name Total')+': '+F_+(F_>9?'  =  '+root(F_):''),W/2,Math.min(Y+20,H-150),66,'center');x.restore();if(out.length&&Y>150)out.push(cv)}
+  // अक्षर कितनी बार, नाम की ध्वनि, अंकों के रिश्ते
+  {const[cv,x]=page(T('अक्षर और ध्वनि','Letters and Sounds'));
+    const head=(v,Y)=>{ln(x,110,Y-56,108,Y+16,9);const w=txt(x,v,145,Y,66);ln(x,135,Y+26,155+w,Y+22,4)};
+    const up=n.join('').toUpperCase().replace(/[^A-Z]/g,''),cnt={};for(const c of up)cnt[c]=(cnt[c]||0)+1;
+    const L=Object.keys(cnt).sort();head(T('अक्षर कितनी बार आया','Letter Frequency'),130);
+    const per=9,bw=(W-220)/per;L.forEach((c,i)=>{const X=110+(i%per)*bw,y=185+Math.floor(i/per)*140;box(x,X+6,y,bw-14,122,18);txt(x,c,X+bw/2,y+58,56,'center');txt(x,'× '+cnt[c],X+bw/2,y+105,38,'center')});
+    let Y=185+Math.ceil(L.length/per)*140+35;
+    const many=L.filter(c=>cnt[c]>=(c==='A'?6:3));
+    txt(x,many.length?T('बार-बार आने वाले अक्षर: ','Repeating letters: ')+many.map(c=>c+' × '+cnt[c]).join(', '):T('कोई अक्षर ज़्यादा बार नहीं आया (ज़्यादातर अक्षर 3+, A के लिए 6+)','No letter repeats heavily (3+ for most letters, 6+ for A)'),W/2,Y,38,'center');
+    Y+=130;head(T('नाम की ध्वनि','Name Sound Secrets'),Y);Y+=60;
+    const has=q=>n.some(w=>w.toUpperCase().includes(q));
+    const S=[['SH',T('अशुभ','Unfavourable'),T('रिश्तों में दिक्कत हो सकती है, थोड़ा ध्यान रखें।','May cause relationship issues. Be a little careful.')],['AR',T('शुभ','Favourable'),T('अच्छी तरंग, पैसों की कमी की संभावना कम।','Good vibration, less chance of money shortage.')]].filter(r=>has(r[0]));
+    if(!S.length){txt(x,T('SH या AR ध्वनि नाम में नहीं है।','No SH or AR sound in the name.'),W/2,Y+50,42,'center');Y+=100}
+    S.forEach(r=>{box(x,120,Y,W-240,150,26);txt(x,r[1]+' : '+r[0],160,Y+62,52);txt(x,r[2],160,Y+120,38);Y+=170});
+    Y+=100;head(T('अंकों के रिश्ते','Number Relationships'),Y);Y+=60;
+    [[T('मूलांक','Mulank'),o.mu],[T('भाग्यांक','Bhagyank'),o.bh]].forEach((r,i)=>{const X=120+i*((W-240)/2+10),w=(W-240)/2-10;box(x,X,Y,w,270,26);
+      txt(x,r[0]+' '+r[1],X+w/2,Y+68,54,'center');ln(x,X+60,Y+88,X+w-60,Y+86,3);
+      txt(x,T('मित्र अंक','Friendly Numbers'),X+w/2,Y+135,38,'center');txt(x,LN(r[1]).slice().sort((a,c)=>a-c).join(', '),X+w/2,Y+180,42,'center');
+      txt(x,T('शत्रु अंक: ','Enemy Numbers: ')+((EN_[r[1]]||[]).join(', ')||T('कोई नहीं','None')),X+w/2,Y+240,38,'center')});
+    x.restore();out.push(cv)}
   return out}
 
 function build(short){
