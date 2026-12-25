@@ -675,6 +675,8 @@
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; }
   }
+  [hidden]{ display:none !important; }
+  .btn-scratch{ display:inline-block; padding:14px 26px; border-radius:6px; font-weight:700; text-decoration:none; color:#2b2420; background:linear-gradient(120deg,#c9a227,#ffe9a3,#c9a227); box-shadow:0 8px 22px rgba(201,162,39,0.35); }
 </style>
 </head>
 <body>
@@ -687,6 +689,7 @@
     <li><a href="#services">Services</a></li>
     <li><a href="#packages">Reports</a></li>
     <li><a href="#booking">Booking</a></li>
+    <li><a href="lucky.html">🎁 Lucky Card</a></li>
     <li class="admin-only" hidden><a href="admin.html">Admin Panel</a></li>
   </ul></nav>
   <a href="#booking" class="nav-cta">Consultation Book Karein</a>
@@ -711,6 +714,7 @@
     <div class="hero-ctas">
       <a href="#booking" class="btn-primary">Paid Report Order Karein</a>
       <a href="#calculator" class="btn-ghost">Apna Ank Nikalein ↓</a>
+      <a href="lucky.html" class="btn-scratch">🎁 Apna Shubh Ank Khurach Kar Dekhein</a>
       <a href="admin.html" class="btn-ghost admin-only" hidden>🔒 Admin Panel</a>
     </div>
   </div>
@@ -1430,6 +1434,6 @@
   }catch(e){ console.error('Chat widget error:', e); }
 </script>
 
-<script>try{if(localStorage.va==='c2ba348d1ffd70736f32541d3e1e9e1f253287cd4668a5659ab22aac9d474abe')document.querySelectorAll('.admin-only').forEach(e=>e.hidden=false)}catch(e){}</script>
+<script>try{if(sessionStorage.va==='2445d7ce953bb5b24aad9556d85f4be1fac237baef71c6ff5a29c616b9167907')document.querySelectorAll('.admin-only').forEach(e=>e.hidden=false)}catch(e){}</script>
 </body>
 </html>
