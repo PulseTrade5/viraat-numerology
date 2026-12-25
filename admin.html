@@ -2080,5 +2080,63 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v39</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v44</div>
+<style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
+#cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
+#cpan.on{display:block}#cpan .r{background:#fff;border:1px solid #c5c8ea;border-radius:12px;padding:12px;margin:10px 0}
+#cpan button,#cpan label.b{display:inline-block;width:auto;margin:6px 6px 0 0;padding:9px 13px;border:1px solid #1b1b8c;border-radius:9px;background:#fff;color:#1b1b8c;font-size:14px;cursor:pointer}
+#cpan input[type=search],#cpan input[type=tel]{width:100%;box-sizing:border-box;padding:11px;margin-top:8px;border:1px solid #9aa0d8;border-radius:9px;font-size:16px}
+#cpan select,#cpan input[type=month]{width:100%;box-sizing:border-box;padding:10px;margin-top:8px;border:1px solid #9aa0d8;border-radius:9px;font-size:16px;background:#fff;color:#16163f}#cpan .pay{margin-top:10px;border-top:1px dashed #9aa0d8;padding-top:8px}
+#cpan .bd{color:#b3232f;font-weight:700}</style>
+<button type="button" id="cbtn">👥 ग्राहक डायरी</button><div id="cpan"></div>
+<script>
+(function(){
+var K='vaClients',F=['name','dd','mm','yy','gender','tm','city'],P=document.getElementById('cpan');
+function $(i){return document.getElementById(i)}
+function get(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
+function put(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){alert('Save nahi hua: browser ki jagah band hai')}}
+function key(c){return (c.name+'|'+c.dd+'|'+c.mm+'|'+c.yy).toLowerCase()}
+$('f').addEventListener('submit',function(){var c={};F.forEach(function(i){c[i]=$(i)?$(i).value:''});c.name=c.name.trim();if(!c.name||!+c.dd||!+c.mm||!+c.yy)return;
+  var a=get(),o=a.filter(function(x){return key(x)===key(c)})[0];if(o)Object.assign(o,c);else a.push(c);put(a)});
+function left(c){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(t.getFullYear(),c.mm-1,+c.dd);if(b<t)b.setFullYear(b.getFullYear()+1);return Math.round((b-t)/864e5)}
+function wa(c,msg){var p=String(c.ph||'').replace(/\D/g,'');if(p.length===10)p='91'+p;if(p.length<12){alert('Pehle client ka 10 ank ka mobile number likhein');return}window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg),'_blank')}
+function el(t,x,p){var e=document.createElement(t);if(x)e.textContent=x;if(p)p.appendChild(e);return e}
+function sign(){return '\n\n— Kommal N Aggarwal\nVirat Numerology Magic\n8373931251'}
+function today(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
+function rs(n){return '₹'+Number(n).toLocaleString('en-IN')}
+var month=today().slice(0,7);
+function total(){var t=$('csum');if(!t)return;var got=0,due=0,n=0;get().forEach(function(c){(c.pay||[]).forEach(function(x){if(!x.got)due+=x.amt;else if(x.got.slice(0,7)===month){got+=x.amt;n++}})});
+  t.textContent='';el('b',(month===today().slice(0,7)?'💰 Is mahine ki kamaai: ':'💰 '+month.split('-').reverse().join('/')+' ki kamaai: ')+''+rs(got)+' ('+n+' payment)',t);el('div','⏳ Kul baaki (sab mahine): '+rs(due),t).className='bd'}
+function money(c,r){var w=el('div','',r);w.className='pay';
+  function change(fn){var all=get();all.forEach(function(x){if(key(x)===key(c)){x.pay=x.pay||[];fn(x.pay);c.pay=x.pay}});put(all);draw();total()}
+  function draw(){w.textContent='';el('b','💰 हिसाब',w);
+    (c.pay||[]).forEach(function(x,i){var l=el('div','',w);el('span',rs(x.amt)+' · '+x.on.split('-').reverse().join('/')+' ',l);
+      el('button',x.got?'✅ मिल गया':'⏳ बाकी',l).onclick=function(){change(function(a){a[i].got=a[i].got?'':today()})};
+      el('button','✕',l).onclick=function(){if(confirm('Yeh entry '+rs(x.amt)+' hatani hai?'))change(function(a){a.splice(i,1)})}});
+    var sel=el('select','',w);[['','➕ पैकेज जोड़ें'],[501,'₹501 · Naam Ank'],[1501,'₹1,501 · Sampoorna Jeevan'],[2501,'₹2,501 · Vastu + Business'],['x','दूसरी रकम']].forEach(function(o){el('option',o[1],sel).value=o[0]});
+    sel.onchange=function(){var v=sel.value;if(v==='x')v=prompt('Kitne rupaye?');sel.value='';var amt=Math.round(+v);if(!(amt>0))return;change(function(a){a.push({amt:amt,on:today(),got:''})})}}
+  draw()}
+function list(q,box){box.textContent='';var a=get().filter(function(c){return c.name.toLowerCase().indexOf(q.toLowerCase())>=0}).sort(function(x,y){return left(x)-left(y)});
+  if(!a.length)el('p',q?'Is naam ka koi client nahi mila.':'Abhi koi client nahi. Report banate hi naam yahan aa jayega.',box);
+  a.forEach(function(c){var r=el('div','',box);r.className='r';var d=left(c);el('b',c.name,r);el('div','जन्म: '+c.dd+'/'+c.mm+'/'+c.yy,r);
+    var s=el('div',d===0?'🎂 आज जन्मदिन है!':d<=30?'🎂 '+d+' दिन बाद जन्मदिन':'',r);s.className='bd';
+    var ph=el('input','',r);ph.type='tel';ph.placeholder='Client ka mobile number';ph.value=c.ph||'';ph.oninput=function(){var all=get();all.forEach(function(x){if(key(x)===key(c))x.ph=ph.value});c.ph=ph.value;put(all)};
+    money(c,r);
+    el('button','📄 फॉर्म भरें',r).onclick=function(){F.forEach(function(i){if($(i)&&c[i]!==undefined){$(i).value=c[i];$(i).dispatchEvent(new Event('input',{bubbles:true}));$(i).dispatchEvent(new Event('change',{bubbles:true}))}});P.classList.remove('on');var t=document.querySelector('#bar [data-a="form"]');if(t)t.click();$('name').scrollIntoView({block:'center'})};
+    el('button','🎂 जन्मदिन बधाई',r).onclick=function(){wa(c,'प्रिय '+c.name+' जी,\nआपको जन्मदिन की हार्दिक शुभकामनाएँ! 🎂✨\nआने वाला साल खुशियों और सफलता से भरा हो।'+sign())};
+    var f=window.FEST&&window.FEST.get();if(f)el('button',f[3]+' '+f[2]+' बधाई',r).onclick=function(){wa(c,'प्रिय '+c.name+' जी,\n'+f[6]+' '+f[3]+sign())};
+    el('button','🗑️',r).onclick=function(){if(confirm(c.name+' ko diary se hatana hai? Iska hisaab bhi mit jayega.')){put(get().filter(function(x){return key(x)!==key(c)}));list(q,box)}};
+  })}
+function open_(){P.textContent='';el('button','✕ बंद करें',P).onclick=function(){P.classList.remove('on')};el('h2','👥 ग्राहक डायरी ('+get().length+')',P);
+  el('p','Yeh list sirf isi phone/browser mein rehti hai. Mahine mein ek baar backup le lein.',P);
+  el('button','⬇️ Backup लें',P).onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(get())],{type:'application/json'}));a.download='client-diary.json';a.click()};
+  var lb=el('label','⬆️ Backup वापस लाएँ',P);lb.className='b';var fi=el('input','',lb);fi.type='file';fi.accept='.json';fi.hidden=true;
+  fi.onchange=function(){var r=new FileReader();r.onload=function(){try{var n=JSON.parse(r.result).filter(function(c){return c&&typeof c.name==='string'}),m={};get().concat(n).forEach(function(c){m[key(c)]=c});put(Object.keys(m).map(function(k){return m[k]}));open_()}catch(e){alert('Yeh sahi backup file nahi hai')}};r.readAsText(fi.files[0])};
+  var sm=el('div','',P);sm.id='csum';sm.className='r';
+  var mi=el('input','',P);mi.type='month';mi.value=month;mi.setAttribute('aria-label','Mahina chunein');mi.onchange=function(){month=mi.value||today().slice(0,7);total()};total();
+  var s=el('input','',P);s.type='search';s.placeholder='Naam se dhoondhein';var box=el('div','',P);s.oninput=function(){list(s.value,box)};list('',box);P.classList.add('on')}
+$('cbtn').onclick=open_;
+})();
+</script>
 </body></html>
