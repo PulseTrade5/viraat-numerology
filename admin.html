@@ -949,7 +949,7 @@ $('f').onsubmit=async e=>{
   if(KD){const[hh,mi]=($('tm').value||'').split(':').map(Number),la=parseFloat($('lat').value),lo=parseFloat($('lon').value),tzv=parseFloat($('tz').value);
     if(!$('tm').value||isNaN(la)||isNaN(lo)||isNaN(tzv)||Math.abs(la)>66||Math.abs(lo)>180){$('msg').textContent='कुंडली नहीं जुड़ी: जन्म समय और जन्म स्थान भरकर दोबारा बनाएँ। · Kundli not added: enter birth time and place, then make the report again.';alert($('msg').textContent)}else{
     let tz2=tzv;if(window.PTZ){try{tz2=tzOff(window.PTZ,y,m,d,hh,mi);$('tz').value=tz2}catch(e){}}
-    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=(hh%12||12)+':'+String(mi).padStart(2,'0')+(hh<12?' AM':' PM');K.pe=PE;K.ph=PH;window.KUND=K}}
+    K=kundli(y,m,d,hh,mi,la,lo,tz2);K.tm=(hh%12||12)+':'+String(mi).padStart(2,'0')+(hh<12?' AM':' PM');K.pe=PE;K.ph=PH;K.la=la;K.lo=lo;window.KUND=K}}
   const build=L_=>{LG=L_;
   const b=calc(y,m,d,start),c=card($('name').value);if(LG==='hi')c.dataset.new=1;
   c.append(el('p',$('gender').value+' · '+d+'/'+m+'/'+y),el('p','मूलांक Moolank: '+b.mool+' — '+PL[b.mool]),el('p','भाग्यांक Bhagyank: '+b.bhag+' — '+PL[b.bhag]));
@@ -1518,6 +1518,40 @@ function careerPage(mu,bh){
     x.fillStyle=INK;x.font=FN(50);x.textBaseline='top';const s=both.includes(j);x.fillText(j,310,Y+(s?35:62));if(s){x.font=FN(30);x.fillStyle='#1f7a3a';x.fillText(TR('★ अंक और कुंडली दोनों से मेल','★ Matches both number and chart'),310,Y+120)}});
   mid(TR('यह पारंपरिक संकेत है। अपनी रुचि, पढ़ाई और हुनर देखकर ही फ़ैसला लें।','This is a traditional indication. Decide by your own interest, study and skills.'),1520,30,'#41507a');
   cv.tl=TR('करियर के सुझाव','Career Ideas');return cv}
+// जन्म के समय का आसमान (सिर्फ़ जब जन्म समय और स्थान हो)
+function skyPage(){const K=window.KUND,E=window.RL==='en',L=(h,e)=>E?e:h,t=Astronomy.MakeTime(new Date(K.utc)),ob=new Astronomy.Observer(K.la,K.lo,0);
+const W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+const g=x.createRadialGradient(W/2,760,60,W/2,850,1200);g.addColorStop(0,'#0b3f9e');g.addColorStop(1,'#000a24');x.fillStyle=g;x.fillRect(0,0,W,H);
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<420;i++){x.fillStyle='rgba(255,255,255,'+(.15+rnd()*.5)+')';x.beginPath();x.arc(rnd()*W,rnd()*H,rnd()*1.8+.4,0,7);x.fill()}
+x.strokeStyle='#ffd76a';x.lineWidth=7;x.strokeRect(34,34,W-68,H-68);x.lineWidth=2;x.strokeRect(56,56,W-112,H-112);
+const T=(s,X,Y,n,col='#fff',al='center')=>{x.font=FN(n);x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,X,Y)};
+T(L('आपके जन्म का आसमान','The Sky at Your Birth'),W/2,135,76,'#ffd76a');T([$('name').value.trim(),new Date(Date.UTC(+$('yy').value,$('mm').value-1,+$('dd').value)).toLocaleDateString(E?'en-IN':'hi-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),K.tm,E?K.pe:K.ph].filter(Boolean).join(' · '),W/2,220,34,'#dbe8ff');
+const CX=W/2,CY=755,R=455;x.save();x.shadowColor='#4d9bff';x.shadowBlur=50;x.fillStyle='#06286e';x.beginPath();x.arc(CX,CY,R,0,7);x.fill();x.restore();
+x.strokeStyle='#ffd76a';x.lineWidth=4;x.beginPath();x.arc(CX,CY,R,0,7);x.stroke();x.lineWidth=1;x.strokeStyle='#ffffff44';for(const a of[30,60]){x.beginPath();x.arc(CX,CY,R*(90-a)/90,0,7);x.stroke()}
+x.beginPath();x.moveTo(CX-R,CY);x.lineTo(CX+R,CY);x.moveTo(CX,CY-R);x.lineTo(CX,CY+R);x.stroke();
+for(let i=0;i<260;i++){const a=rnd()*7,r=Math.sqrt(rnd())*R*.98;x.fillStyle='#ffffff66';x.beginPath();x.arc(CX+r*Math.cos(a),CY+r*Math.sin(a),rnd()*1.5+.3,0,7);x.fill()}
+// नक्शा ऊपर की ओर देखकर: उत्तर ऊपर, पूर्व बाएँ
+T(L('उत्तर','North'),CX,CY-R-30,32,'#ffd76a');T(L('दक्षिण','South'),CX,CY+R+32,32,'#ffd76a');T(L('पूर्व','East'),CX-R-52,CY,32,'#ffd76a');T(L('पश्चिम','West'),CX+R+62,CY,32,'#ffd76a');
+const list=[['Sun','सूर्य','#ffd23f',34],['Moon','चंद्र','#f4f6ff',28],['Mars','मंगल','#ff6b4a',17],['Mercury','बुध','#7ee08a',14],['Jupiter','गुरु','#ffb347',24],['Venus','शुक्र','#ffffff',20],['Saturn','शनि','#9db4ff',19]];
+const up=[],down=[];for(const[b,nh,col,s]of list){const n=E?b:nh;const eq=Astronomy.Equator(b,t,ob,true,true),h=Astronomy.Horizon(t,ob,eq.ra,eq.dec,'normal');if(h.altitude<0){down.push(n);continue}
+ const r=R*(90-h.altitude)/90,a=h.azimuth*Math.PI/180,X=CX-r*Math.sin(a),Y=CY-r*Math.cos(a);up.push({b,n,col,s,X,Y,alt:h.altitude})}
+const boxes=up.map(p=>[p.X-p.s,p.Y-p.s,p.X+p.s,p.Y+p.s]);
+for(const p of up){x.save();x.shadowColor=p.col;x.shadowBlur=35;x.fillStyle=p.col;x.beginPath();x.arc(p.X,p.Y,p.s,0,7);x.fill();x.restore();
+ if(p.b==='Saturn'){x.strokeStyle=p.col;x.lineWidth=4;x.beginPath();x.ellipse(p.X,p.Y,p.s*1.8,p.s*.6,-.4,0,7);x.stroke()}
+ x.font=FN(36);const w=x.measureText(p.n).width;let best;
+ for(const[dx,dy]of[[0,p.s+28],[0,-p.s-28],[p.s+w/2+12,0],[-p.s-w/2-12,0],[0,p.s+70],[0,-p.s-70]]){const bx=[p.X+dx-w/2,p.Y+dy-20,p.X+dx+w/2,p.Y+dy+20];if(!boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1])){best=[dx,dy,bx];break}}
+ best=best||[0,p.s+28,[0,0,0,0]];boxes.push(best[2]);T(p.n,p.X+best[0],p.Y+best[1],36)}
+// चाँद की कला
+const el=Astronomy.MoonPhase(t),lit=(1-Math.cos(el*Math.PI/180))/2,MX=230,MY=1415,MR=100;
+x.fillStyle='#1b2b55';x.beginPath();x.arc(MX,MY,MR,0,7);x.fill();
+x.save();x.shadowColor='#fff6d0';x.shadowBlur=30;x.fillStyle='#fff3c4';const wax=el<180,k=Math.cos(el*Math.PI/180);x.beginPath();x.arc(MX,MY,MR,-Math.PI/2,Math.PI/2,!wax);x.ellipse(MX,MY,Math.abs(k)*MR,MR,0,Math.PI/2,-Math.PI/2,wax?k>0:k<0);x.fill();x.restore();
+const paksh=el<180?L('शुक्ल पक्ष','Shukla Paksha'):L('कृष्ण पक्ष','Krishna Paksha');
+T(L('उस दिन का चाँद','The Moon that day'),380,1345,46,'#ffd76a','left');T(paksh+' · '+Math.round(lit*100)+L('% रोशन','% lit'),380,1415,38,'#fff','left');T(el<180?L('बढ़ता हुआ चाँद','A waxing Moon'):L('घटता हुआ चाँद','A waning Moon'),380,1475,34,'#dbe8ff','left');
+T(L('उस समय आसमान में ऊपर: ','Above the horizon: ')+up.map(p=>p.n).join(', '),W/2,1550,34);
+if(down.length)T(L('क्षितिज के नीचे: ','Below the horizon: ')+down.join(', '),W/2,1598,30,'#9db4ff');
+const sa=Astronomy.Horizon(t,ob,...(q=>[q.ra,q.dec])(Astronomy.Equator('Sun',t,ob,true,true)),'normal').altitude;
+T(sa>0?L('दिन का समय था, इसलिए तारे आँखों से नहीं दिखते थे','It was daytime, so the stars could not be seen'):sa>-6?L('संध्या का समय था','It was twilight'):L('रात का समय था','It was night'),W/2,1642,26,'#9db4ff');
+c.tl=L('जन्म का आसमान','The Sky at Your Birth');c.dark=1;return c}
 function premiumPages(P,d,m,name,mu,bh){
   const G='#065ae2',box=(x,X,Y,w,h,fill,line,r=26)=>{x.beginPath();x.roundRect(X,Y,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(line){x.strokeStyle=line;x.lineWidth=3;x.stroke()}};
   const t=(x,s,X,Y,size,col,max=W-200,al='center')=>{x.fillStyle=col;x.textAlign=al;x.textBaseline='top';x.font=FN(size);while(x.measureText(s).width>max&&size>16){size-=2;x.font=FN(size)}x.fillText(s,X,Y);x.textAlign='left'};
@@ -1546,6 +1580,7 @@ function premiumPages(P,d,m,name,mu,bh){
   months.forEach((z,i)=>{const X=80+(i%3)*365,Y=265+Math.floor(i/3)*345;box(c,X,Y,350,325,z.col[0],z.col[1]);t(c,z.mn,X+175,Y+15,40,INK,320);t(c,String(z.n),X+175,Y+72,70,z.col[1],120);t(c,z.col[2],X+175,Y+160,30,z.col[1],320);
     c.font=FN(23);wrap(c,PM[z.n][window.RL==='en'?1:0],310).slice(0,4).forEach((l,j)=>t(c,l,X+175,Y+202+j*29,23,INK,320))});
   if($('cp').value==='1')P.push(careerPage(mu,bh));P.push(Object.assign(divider(TR('आपका शुभ समय','Your Lucky Time'),TR('महीने-दर-महीने मार्गदर्शन और आपका लकी कार्ड','Month by month guidance and your lucky card'),'✦'),{long:1}),s2);
+  if(window.KUND)P.push(Object.assign(skyPage(),{long:1}));
   // जीवन ग्राफ़: अगले 10 साल
   {const[g,c]=page(TR('आपका जीवन ग्राफ़','Your Life Graph'),TR('अगले 10 साल · अंक ज्योतिष के अनुसार','Next 10 years · by numerology'));
     const dd=+$('dd').value,mm=+$('mm').value,yy=+$('yy').value,Y10=Array.from({length:10},(_,i)=>{const Y=yr+i,r=calc(yy,mm,dd,Y),a=r.antar,all=[...r.grid,r.maha,a];
@@ -1594,7 +1629,9 @@ function build(short){
   {const[cv,x]=sheet();let g=x.createRadialGradient(W/2,620,100,W/2,800,1300);g.addColorStop(0,'#0060fc');g.addColorStop(1,'#00183e');x.fillStyle=g;x.fillRect(0,0,W,H);
   const G=x.createLinearGradient(0,0,W,H);['#ffffff','#cfe1ff','#ffffff','#cfe1ff','#ffffff'].forEach((c,i)=>G.addColorStop(i/4,c));x.strokeStyle=G;x.lineWidth=10;x.strokeRect(28,28,W-56,H-56);x.lineWidth=2;x.strokeRect(48,48,W-96,H-96);
   x.shadowColor='#2e7eff';x.shadowBlur=50;x.drawImage(LOGO,80,100,1080,1080);x.shadowBlur=0;x.textAlign='center';x.fillStyle=G;x.fillRect(320,1250,600,3);x.font=FN(72,1);x.fillText(name,W/2,1290);x.fillStyle='#f0f6ff';x.font=FN(40);x.fillText(TR('जन्म तारीख : ','Date of Birth : ')+dmy,W/2,1392);x.fillText('Prepared by '+($('by').value||'Kommal N Aggarwal'),W/2,1454);x.fillText(($('phone').value||'8373931251'),W/2,1514);x.fillStyle=G;x.fillRect(320,1575,600,3);x.textAlign='left';cv.dark=1;P.push(cv)}
-  if(window.RL!=='en'){P.push(Object.assign(fitted([head('व्यक्तिगत विवरण',62),kv('नाम',name),kv('जन्म तारीख',dmy),kv('लिंग',$('gender').value.split(' · ')[0]),...[['जन्म समय',$('tm').value],['जन्म स्थान',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],['पिता का नाम',$('fa').value],['माता का नाम',$('mo_n').value],['मोबाइल',$('cm').value],['ईमेल',$('email').value],['पता',$('addr').value],['व्यवसाय',$('job').value],['वाहन नंबर',$('veh').value],['मकान नंबर',$('house').value]].filter(a=>a[1].trim()).map(a=>kv(a[0],a[1].trim()))]),{sh:1}))}
+  if(window.RL!=='en'){P.push(Object.assign(fitted([head('व्यक्तिगत विवरण',62),kv('नाम',name),kv('जन्म तारीख',dmy),kv('लिंग',$('gender').value.split(' · ')[0]),...[['जन्म समय',$('tm').value],['जन्म स्थान',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],['पिता का नाम',$('fa').value],['माता का नाम',$('mo_n').value],['मोबाइल',$('cm').value],['ईमेल',$('email').value],['पता',$('addr').value],['व्यवसाय',$('job').value],['वाहन नंबर',$('veh').value],['मकान नंबर',$('house').value]].filter(a=>a[1].trim()).map(a=>kv(a[0],a[1].trim()))]),{sh:1}));
+  const hb=(t,sub,n,info)=>[para(t,{center:true,bold:true,size:40}),para(sub,{center:true}),boxed(String(n),true),para(info,{center:true})];
+  P.push(Object.assign(fitted([head('आपके मुख्य अंक',62),cols([hb('मूलांक','(जन्म अंक)',mu,'आपका स्वभाव, व्यक्तित्व और काम करने का तरीका बताता है।'),hb('भाग्यांक','(भाग्य अंक)',bh,'जीवन की दिशा, उद्देश्य और अवसर बताता है।')]),cols([hb('सनशाइन नंबर','(तारीख + महीना)',root(sum(d)+sum(m)),'दूसरे आपको कैसे देखते हैं और आप कैसी ऊर्जा देते हैं, यह बताता है।')])]),{sh:1}))}
   else{
   P.push(fitted([banner(),head('Personal Details',62),kv('First Name',parts[0]),kv('Middle Name',parts.slice(1,-1).join(' ')||'Not provided'),kv('Last Name',parts.length>1?parts[parts.length-1]:'Not provided'),kv('Date of Birth',dmy),kv('Gender',gen),...[['Birth Time',$('tm').value],['Birth Place',$('city').value!==''?CITIES[$('city').value][0].split(' (')[0]:$('place').value],["Father's Name",$('fa').value],["Mother's Name",$('mo_n').value],['Mobile',$('cm').value],['Email',$('email').value],['Address',$('addr').value],['Occupation',$('job').value],['Marital Status',$('ms').value.split(' · ').pop()],['Vehicle No.',$('veh').value],['House No.',$('house').value]].filter(a=>a[1].trim()&&a[1]!=='—').map(a=>kv(a[0],a[1].trim()))]));
   const lucky=uniq(two.flatMap(LN)).sort((a,c)=>a-c),colours=uniq(two.flatMap(n=>SHC[n].c.map(c=>c[1])));
@@ -1934,5 +1971,5 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v29</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v31</div>
 </body></html>
