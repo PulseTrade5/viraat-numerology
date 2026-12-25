@@ -1572,8 +1572,8 @@ function goldFrame(c){if(!c||c.framed)return;c.framed=1;const x=c.getContext('2d
   if(c.ribbon){const rx=W-142,rw=78,len=780,v=x.createLinearGradient(rx,0,rx+rw,0);v.addColorStop(0,'#6d0a18');v.addColorStop(.45,'#c22a42');v.addColorStop(1,'#6d0a18');x.save();x.shadowColor='rgba(40,0,0,.3)';x.shadowBlur=14;x.shadowOffsetX=-4;x.shadowOffsetY=6;x.fillStyle=v;
     x.beginPath();x.moveTo(rx,0);x.lineTo(rx+rw,0);x.lineTo(rx+rw,len);x.lineTo(rx+rw/2,len-52);x.lineTo(rx,len);x.closePath();x.fill();x.restore();x.strokeStyle=g;x.lineWidth=4;for(const q of[9,rw-9]){x.beginPath();x.moveTo(rx+q,0);x.lineTo(rx+q,len-(q<rw/2?24:24));x.stroke()}}
   if(c.topG&&window.GANESH&&window.GANESH.naturalWidth){const G=window.GANESH,gh=330,gw=gh*G.width/G.height,h=x.createRadialGradient(W/2,270,30,W/2,270,330);h.addColorStop(0,'rgba(255,214,90,.75)');h.addColorStop(.55,'rgba(255,224,130,.28)');h.addColorStop(1,'rgba(255,224,130,0)');x.fillStyle=h;x.fillRect(W/2-330,70,660,400);x.drawImage(G,(W-gw)/2,105,gw,gh)}
-  if(c.seal){const[sx,sy,r]=c.seal;x.save();x.translate(sx,sy);x.rotate(-.14);x.shadowColor='rgba(60,0,0,.35)';x.shadowBlur=18;x.shadowOffsetY=7;
-    const w=x.createRadialGradient(-r*.3,-r*.35,8,0,0,r*1.1);w.addColorStop(0,'#b3273d');w.addColorStop(.6,'#83101f');w.addColorStop(1,'#560813');x.fillStyle=w;
+  if(c.seal){const[sx,sy,r]=c.seal;x.save();x.translate(sx,sy);x.rotate(-.14);x.shadowColor='rgba(0,20,70,.35)';x.shadowBlur=18;x.shadowOffsetY=7;
+    const w=x.createRadialGradient(-r*.3,-r*.35,8,0,0,r*1.1);w.addColorStop(0,'#2bb3c9');w.addColorStop(.55,'#1267a8');w.addColorStop(1,'#0b2266');x.fillStyle=w;
     x.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.2832,q=r*(1+.055*Math.sin(a*11)+.025*Math.sin(a*5));x[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}x.fill();x.shadowColor='transparent';
     x.strokeStyle='#e9c766';x.lineWidth=4;x.beginPath();x.arc(0,0,r*.76,0,7);x.stroke();x.lineWidth=1.5;x.beginPath();x.arc(0,0,r*.66,0,7);x.stroke();
     x.fillStyle='#f3dc8a';x.textAlign='center';x.textBaseline='middle';x.font='bold '+r*.46+'px Georgia, serif';x.fillText('VNM',0,-r*.1);x.font=r*.24+'px KalamH, serif';x.fillText('॥ शुभम् ॥',0,r*.32);x.restore()}
@@ -2045,7 +2045,7 @@ function lux(){
 .eb{position:relative;width:86vmin;max-width:430px;height:56vmin;max-height:280px;margin-top:18vh;perspective:900px}
 .bk2,.fr{position:absolute;inset:0;border-radius:8px}.bk2{background:#e7d29c;z-index:1}.fr{z-index:3;background:linear-gradient(32deg,#fdf3d8 49.6%,#0000 50%) left/50% 100% no-repeat,linear-gradient(-32deg,#f8ebc6 49.6%,#0000 50%) right/50% 100% no-repeat,linear-gradient(#0000 55%,#fbf0cf 55%);filter:drop-shadow(0 -2px 3px #0004)}
 .fl{position:absolute;left:0;right:0;top:0;height:58%;z-index:5;background:#f3e2b2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease .5s,z-index 0s 1s}
-.se{position:absolute;z-index:6;left:50%;top:58%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#b3171f;color:#ffe3a8;font-size:34px;line-height:62px;text-align:center;box-shadow:0 4px 12px #0007;border:2px solid #e9737a;transition:transform .7s ease,opacity .4s .4s}.se.l{clip-path:inset(0 50% 0 0)}.se.r{clip-path:inset(0 0 0 50%)}
+.se{position:absolute;z-index:6;left:50%;top:58%;width:64px;height:64px;margin:-32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2bb3c9,#1267a8 55%,#0b2266);color:#ffe3a8;font-size:34px;line-height:62px;text-align:center;box-shadow:0 4px 12px #0007;border:2px solid #e2bd62;transition:transform .7s ease,opacity .4s .4s}.se.l{clip-path:inset(0 50% 0 0)}.se.r{clip-path:inset(0 0 0 50%)}
 .lt{position:absolute;left:5%;right:5%;bottom:6%;height:88%;z-index:2;background:#fffdf5;border:2px solid #c9a24a;border-radius:6px;overflow:auto;color:#3a2a00;transition:height .9s ease 1.2s,z-index 0s 1.2s}.lt div{padding:18px;font-size:17px;line-height:1.7;text-align:center}
 #env:checked~.ev .se.l{transform:translate(-60px,30px) rotate(-35deg);opacity:0}#env:checked~.ev .se.r{transform:translate(60px,30px) rotate(35deg);opacity:0}
 #env:checked~.ev .fl{transform:rotateX(180deg);z-index:0}#env:checked~.ev .lt{height:62vh;z-index:4}
@@ -2191,7 +2191,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v66</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v67</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
