@@ -33,4 +33,57 @@ q.beginPath();q.arc(145,145,24,0,7);q.fillStyle='#c9a227';q.fill();
 let rot=0;const go=document.getElementById('go'),m=document.getElementById('msg');
 go.onclick=()=>{go.disabled=true;m.textContent='';const day=new Date().toDateString()+$('dob').value;let k=NaN;try{const o=JSON.parse(localStorage.vnm||'{}');if(o.day===day)k=o.k}catch(e){}if(!(k>=0&&k<8)){k=Math.floor(Math.random()*8);try{localStorage.vnm=JSON.stringify({day,k})}catch(e){}}rot+=1800+((360-k*45-rot%360)+360)%360;w.style.transform='rotate('+rot+'deg)';
  setTimeout(()=>{m.textContent=U[k][1];go.disabled=false},4100)};
-</script></body></html>
+</script><script>(function(){
+// Tyohaar list: [shuru, khatam, naam, emoji, rang1, rang2, shubhkamna]
+var L=[
+['2026-12-24','2026-12-25','Christmas','🎄⭐🎁','#0f6b3a','#b3232f','मेरी क्रिसमस! आपके घर में खुशियाँ और रोशनी आए।'],
+['2026-12-31','2027-01-01','Naya Saal','🎉✨🥳','#2a1a6e','#b8860b','नव वर्ष 2027 की हार्दिक शुभकामनाएँ!'],
+['2027-01-14','2027-01-14','Lohri','🔥🌾✨','#b23a0a','#e08a00','लोहड़ी की लख-लख बधाइयाँ!'],
+['2027-01-15','2027-01-15','Makar Sankranti','🪁☀️🌾','#c25e00','#1f6fb2','मकर संक्रांति की शुभकामनाएँ!'],
+['2027-01-26','2027-01-26','Republic Day','🇮🇳✨🕊️','#d96a00','#12762b','गणतंत्र दिवस की शुभकामनाएँ!'],
+['2027-02-11','2027-02-11','Basant Panchami','🌼📚🪷','#a87400','#d99a00','बसंत पंचमी की शुभकामनाएँ! माँ सरस्वती का आशीर्वाद मिले।'],
+['2027-03-06','2027-03-06','Maha Shivratri','🔱🌙🕉️','#1d2a6b','#4a2a78','महाशिवरात्रि की शुभकामनाएँ! हर हर महादेव।'],
+['2027-03-21','2027-03-22','Holi','🎨🌈💦','#c2186b','#6a1fb0','रंगों भरी होली की शुभकामनाएँ!'],
+['2027-04-07','2027-04-07','Navratri aur Nav Samvatsar','🪔🌺🙏','#a3122a','#d96a00','नवरात्रि और हिन्दू नव वर्ष की शुभकामनाएँ!'],
+['2027-04-15','2027-04-15','Ram Navami','🏹🚩🙏','#c24a00','#a3122a','राम नवमी की शुभकामनाएँ! जय श्री राम।'],
+['2027-04-20','2027-04-20','Hanuman Jayanti','🚩🙏🌺','#c23a00','#a3122a','हनुमान जयंती की शुभकामनाएँ! जय बजरंगबली।'],
+['2027-05-09','2027-05-09','Akshaya Tritiya','🪙✨🌼','#8a6400','#b8860b','अक्षय तृतीया पर आपकी सुख-समृद्धि अक्षय रहे।'],
+['2027-07-18','2027-07-18','Guru Purnima','🌕🙏📿','#6b4a00','#1d2a6b','गुरु पूर्णिमा की शुभकामनाएँ!'],
+['2027-08-15','2027-08-15','Independence Day','🇮🇳✨🕊️','#d96a00','#12762b','स्वतंत्रता दिवस की शुभकामनाएँ!'],
+['2027-08-17','2027-08-17','Raksha Bandhan','🎀🤝✨','#a3125a','#c25e00','रक्षा बंधन की शुभकामनाएँ!'],
+['2027-08-24','2027-08-25','Janmashtami','🦚🪈🧈','#123e8c','#0b7a75','जन्माष्टमी की शुभकामनाएँ! जय श्री कृष्ण।'],
+['2027-09-04','2027-09-04','Ganesh Chaturthi','🐘🌺🙏','#b23a0a','#a3122a','गणेश चतुर्थी की शुभकामनाएँ! गणपति बप्पा मोरया।'],
+['2027-09-30','2027-10-08','Navratri','🪔🌺💃','#a3122a','#7a1fa0','शारदीय नवरात्रि की शुभकामनाएँ! जय माता दी।'],
+['2027-10-09','2027-10-09','Dussehra','🏹🔥🚩','#a3360a','#8a1020','दशहरा की शुभकामनाएँ! बुराई पर अच्छाई की जीत हो।'],
+['2027-10-18','2027-10-18','Karwa Chauth','🌕💍✨','#8a1038','#a3122a','करवा चौथ की शुभकामनाएँ!'],
+['2027-10-27','2027-10-31','Deepawali','🪔🎆✨','#8a1f00','#b8860b','शुभ दीपावली! माँ लक्ष्मी की कृपा बनी रहे।']];
+function day(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pick(){
+  var q=(/[?&]fest=([^&]+)/.exec(location.search)||[])[1];
+  if(q){q=decodeURIComponent(q).toLowerCase();return L.filter(function(f){return f[2].toLowerCase().indexOf(q)===0})[0]||null}
+  var n=new Date(),t=day(n),m=day(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1));
+  return L.filter(function(f){return t>=f[0]&&t<=f[1]})[0]||L.filter(function(f){return f[0]===m})[0]||null;
+}
+window.FEST={get:pick,
+ stamp:function(list){var f=pick();if(!f||!list||!list.length)return list;
+  [list[0],list[list.length-1]].filter(function(c,i,a){return a.indexOf(c)===i}).forEach(function(c){
+   var x=c.getContext('2d'),W=c.width,k=W/1240,t=f[3]+'  '+f[6]+'  '+f[3],s=30*k;x.save();x.setTransform(1,0,0,1,0,0);
+   var g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,f[4]);g.addColorStop(1,f[5]);x.fillStyle=g;x.fillRect(0,0,W,58*k);
+   x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.font=s+'px KalamH, sans-serif';
+   while(x.measureText(t).width>W-40*k&&s>12){s--;x.font=s+'px KalamH, sans-serif'}
+   x.fillText(t,W/2,31*k);x.restore()});return list},
+ show:function(){var f=pick();if(!f||document.getElementById('festbar'))return;
+  var st=document.createElement('style');
+  st.textContent='#festbar{position:relative;z-index:40;text-align:center;color:#fff;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.5;background:linear-gradient(90deg,'+f[4]+','+f[5]+')}.festfall{position:fixed;top:-40px;z-index:9998;pointer-events:none;animation:festfall linear forwards}@keyframes festfall{to{transform:translateY(110vh) rotate(320deg);opacity:.2}}:root{--gold:'+f[5]+';--blue:'+f[4]+';--blue-dark:'+f[4]+'}';
+  document.head.appendChild(st);
+  var b=document.createElement('div');b.id='festbar';b.textContent=f[3]+'  '+f[6]+'  — Viraat Numerology Magics';
+  var h=document.querySelector('header');if(h)h.insertAdjacentElement('afterend',b);else document.body.insertAdjacentElement('afterbegin',b);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var e=Array.from(f[3].replace(/\uFE0F/g,''));if(f[3].indexOf('🇮🇳')===0)e=['🇮🇳','✨','🕊️'];
+  for(var i=0;i<24;i++){var p=document.createElement('span');p.className='festfall';p.textContent=e[i%e.length];
+   p.style.left=Math.random()*94+'vw';p.style.fontSize=(16+Math.random()*16)+'px';p.style.animationDuration=(4+Math.random()*4)+'s';p.style.animationDelay=Math.random()*3+'s';
+   p.addEventListener('animationend',function(){this.remove()});document.body.appendChild(p)}
+ }};
+})();
+FEST.show();</script>
+</body></html>
