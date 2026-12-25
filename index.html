@@ -733,6 +733,9 @@ section h2::after{content:"━━━  ❖  ━━━"!important;letter-spacing:2
 #royal small{font-size:15px;letter-spacing:2px;color:#f6e2a0;background:#002f95;padding:5px 12px;border-radius:20px;position:relative}
 #royal div::before{content:"";position:absolute;inset:14px;border:2px solid #d4af37;outline:1px solid #d4af37;outline-offset:-9px}
 .prem{display:table;margin:0 0 16px;padding:9px 22px;border-radius:40px;font-weight:800;font-size:15px;letter-spacing:5px;color:#001a55;background:linear-gradient(120deg,#b8892f,#fff0b0 50%,#b8892f);background-size:220% 100%;animation:shahiGlow 3.5s linear infinite;box-shadow:0 0 26px rgba(255,217,122,.55)}
+.prem,.nav-cta,.btn-primary,.calc-btn,.sticky-cta a,#jhalak .go,.pkg a,.pkg button{background-image:linear-gradient(90deg,#b8892f 0,#ffe9a3 25%,#b8892f 50%,#ffe9a3 75%,#b8892f 100%)!important;background-size:200% 100%!important;animation:shahiSeam 4s linear infinite}
+@keyframes shahiSeam{from{background-position:0 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.prem,.nav-cta,.btn-primary,.calc-btn,.sticky-cta a,#jhalak .go,.pkg a,.pkg button{animation:none!important}}
 </style>
 </head>
 <body>
@@ -776,7 +779,6 @@ addEventListener('scroll',function(){var h=document.documentElement;g.style.widt
     <span class="fnum" data-depth="0.65" style="top:85%; left:70%; font-size:3.2rem;">4</span>
   </div>
   <div>
-    <div class="prem">♛ PREMIUM ♛</div>
     <span class="eyebrow">Numerology • Vastu • Jyotish</span>
     <h1>Aapke naam aur ank mein <span>chhupi hui taqdeer</span> ko jaaniye</h1>
     <p class="lede">Chaldean numerology, vastu aur jyotish ke gyan se — apna naam correction, mobile number correction aur ghar ka vastu theek karwayein. Har sujhav aapke ank shastra ke hisab se.</p>
