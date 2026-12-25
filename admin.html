@@ -2191,7 +2191,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v63</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v64</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
@@ -2349,6 +2349,7 @@ nb.onclick=async()=>{nout.textContent='';g('nsb').click();
   if(navigator.canShare&&navigator.canShare({files:[file]}))nout.append(btn('📤 WhatsApp / Share',()=>navigator.share({files:[file]}).catch(()=>{})));
   pages.forEach(c=>{c.style.cssText='display:block;width:100%;margin-top:10px;border-radius:8px';nout.append(c)});window.NCP=pages};
 g('vbgo').onclick=build;
+const cb=g('cbtn');if(cb){document.querySelector('main').append(cb);cb.dataset.g='home';[['position','static'],['width','100%'],['margin','16px 0 8px'],['transform','none']].forEach(([k,v])=>cb.style.setProperty(k,v,'important'))}
 box.dataset.g='vbx';const mb=document.createElement('button');mb.type='button';const ic=document.createElement('b');ic.textContent='🏗️';mb.append(ic,'₹2,301 रिपोर्ट');mb.onclick=()=>{location.hash='vbx'};g('dash').append(mb);
 if(location.hash==='#vbx')dispatchEvent(new HashChangeEvent('hashchange'));
 })();</script>
