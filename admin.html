@@ -1922,7 +1922,17 @@ async function show(){try{await document.fonts.load(FN(32),'अआकि Abc')}c
   const dl=document.createElement('button');dl.type='button';dl.className='dlb';dl.textContent='⬇️ Jodi Report (PDF)';
   dl.onclick=()=>{const u=URL.createObjectURL(makePdf(P)),l=document.createElement('a');l.href=u;l.download='Jodi-Milan.pdf';document.body.append(l);l.click();l.remove()};
   o.append(dl);for(const c of P){c.style.cssText='width:100%;height:auto;display:block;margin:10px 0';o.append(c)}}
-g('jh').onclick=()=>{window.JL='hi';show()};g('je').onclick=()=>{window.JL='en';show()};
+const jx=document.createElement('button');jx.type='button';jx.className='dlb';jx.textContent='🧹 पूरा डाटा हटाओ';
+['jan','jad','jat','jbn','jbd','jbt'].forEach(i=>g(i).setAttribute('autocomplete','off'));
+jx.onclick=()=>{if(!jx.dataset.sure){jx.dataset.sure=1;jx.textContent='पक्का? फिर दबाओ';setTimeout(()=>{delete jx.dataset.sure;jx.textContent='🧹 पूरा डाटा हटाओ'},3000);return}try{localStorage.removeItem('vaDraft')}catch(e){}document.querySelectorAll('input:not([type=file]):not([type=button]):not([type=submit]),textarea').forEach(e=>e.setAttribute('autocomplete','off'));document.querySelectorAll('form').forEach(f=>f.reset());['jan','jad','jat','jbn','jbd','jbt'].forEach(i=>g(i).value='');location.reload()};
+g('je').after(' ',jx);
+g('jh').onclick=()=>{window.JL='hi';show()};
+const wb=document.createElement('button');wb.type='button';const WT='🗑️ सारे पुराने ग्राहक का डाटा मिटाओ';wb.textContent=WT;let wt;
+g('rmsg').before(wb);
+wb.onclick=()=>{if(!wb.dataset.sure){wb.dataset.sure=1;wb.textContent='पक्का? सब मिट जाएगा, फिर दबाओ';
+  [['clients','viraat-clients-backup.json'],['vaClients','client-diary.json']].forEach(([k,n])=>{const v=localStorage.getItem(k);if(!v||v==='[]')return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));a.download=n;document.body.append(a);a.click();a.remove()});
+  wt=setTimeout(()=>{delete wb.dataset.sure;wb.textContent=WT},8000);return}
+  clearTimeout(wt);['clients','vaClients','vaDraft'].forEach(k=>localStorage.removeItem(k));location.reload()};g('je').onclick=()=>{window.JL='en';show()};
 })();
 function bookViewer(){
   const D=window.BOOK,P=D.pages,$=i=>document.getElementById(i),E=D.en,T=(h,e)=>E?e:h;
@@ -2191,7 +2201,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v69</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#0057e3;color:#a0c4ff;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">BLUE v72</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#1b1b8c;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#eef0fa;overflow:auto;padding:38px 14px 14px;color:#16163f;display:none}
