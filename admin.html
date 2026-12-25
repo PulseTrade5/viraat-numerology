@@ -105,6 +105,59 @@ button{position:relative;overflow:hidden;border:1px solid #0554d2!important;box-
 #vso p,#pro p,#nso p,#nco p{background:#ddeaff;border-radius:10px;padding:8px 12px;margin:6px 0}
 </style>
 </head><body>
+<script>(function(){
+// Tyohaar list: [shuru, khatam, naam, emoji, rang1, rang2, shubhkamna]
+var L=[
+['2026-12-24','2026-12-25','Christmas','🎄⭐🎁','#0f6b3a','#b3232f','मेरी क्रिसमस! आपके घर में खुशियाँ और रोशनी आए।'],
+['2026-12-31','2027-01-01','Naya Saal','🎉✨🥳','#2a1a6e','#b8860b','नव वर्ष 2027 की हार्दिक शुभकामनाएँ!'],
+['2027-01-14','2027-01-14','Lohri','🔥🌾✨','#b23a0a','#e08a00','लोहड़ी की लख-लख बधाइयाँ!'],
+['2027-01-15','2027-01-15','Makar Sankranti','🪁☀️🌾','#c25e00','#1f6fb2','मकर संक्रांति की शुभकामनाएँ!'],
+['2027-01-26','2027-01-26','Republic Day','🇮🇳✨🕊️','#d96a00','#12762b','गणतंत्र दिवस की शुभकामनाएँ!'],
+['2027-02-11','2027-02-11','Basant Panchami','🌼📚🪷','#a87400','#d99a00','बसंत पंचमी की शुभकामनाएँ! माँ सरस्वती का आशीर्वाद मिले।'],
+['2027-03-06','2027-03-06','Maha Shivratri','🔱🌙🕉️','#1d2a6b','#4a2a78','महाशिवरात्रि की शुभकामनाएँ! हर हर महादेव।'],
+['2027-03-21','2027-03-22','Holi','🎨🌈💦','#c2186b','#6a1fb0','रंगों भरी होली की शुभकामनाएँ!'],
+['2027-04-07','2027-04-07','Navratri aur Nav Samvatsar','🪔🌺🙏','#a3122a','#d96a00','नवरात्रि और हिन्दू नव वर्ष की शुभकामनाएँ!'],
+['2027-04-15','2027-04-15','Ram Navami','🏹🚩🙏','#c24a00','#a3122a','राम नवमी की शुभकामनाएँ! जय श्री राम।'],
+['2027-04-20','2027-04-20','Hanuman Jayanti','🚩🙏🌺','#c23a00','#a3122a','हनुमान जयंती की शुभकामनाएँ! जय बजरंगबली।'],
+['2027-05-09','2027-05-09','Akshaya Tritiya','🪙✨🌼','#8a6400','#b8860b','अक्षय तृतीया पर आपकी सुख-समृद्धि अक्षय रहे।'],
+['2027-07-18','2027-07-18','Guru Purnima','🌕🙏📿','#6b4a00','#1d2a6b','गुरु पूर्णिमा की शुभकामनाएँ!'],
+['2027-08-15','2027-08-15','Independence Day','🇮🇳✨🕊️','#d96a00','#12762b','स्वतंत्रता दिवस की शुभकामनाएँ!'],
+['2027-08-17','2027-08-17','Raksha Bandhan','🎀🤝✨','#a3125a','#c25e00','रक्षा बंधन की शुभकामनाएँ!'],
+['2027-08-24','2027-08-25','Janmashtami','🦚🪈🧈','#123e8c','#0b7a75','जन्माष्टमी की शुभकामनाएँ! जय श्री कृष्ण।'],
+['2027-09-04','2027-09-04','Ganesh Chaturthi','🐘🌺🙏','#b23a0a','#a3122a','गणेश चतुर्थी की शुभकामनाएँ! गणपति बप्पा मोरया।'],
+['2027-09-30','2027-10-08','Navratri','🪔🌺💃','#a3122a','#7a1fa0','शारदीय नवरात्रि की शुभकामनाएँ! जय माता दी।'],
+['2027-10-09','2027-10-09','Dussehra','🏹🔥🚩','#a3360a','#8a1020','दशहरा की शुभकामनाएँ! बुराई पर अच्छाई की जीत हो।'],
+['2027-10-18','2027-10-18','Karwa Chauth','🌕💍✨','#8a1038','#a3122a','करवा चौथ की शुभकामनाएँ!'],
+['2027-10-27','2027-10-31','Deepawali','🪔🎆✨','#8a1f00','#b8860b','शुभ दीपावली! माँ लक्ष्मी की कृपा बनी रहे।']];
+function day(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pick(){
+  var q=(/[?&]fest=([^&]+)/.exec(location.search)||[])[1];
+  if(q){q=decodeURIComponent(q).toLowerCase();return L.filter(function(f){return f[2].toLowerCase().indexOf(q)===0})[0]||null}
+  var n=new Date(),t=day(n),m=day(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1));
+  return L.filter(function(f){return t>=f[0]&&t<=f[1]})[0]||L.filter(function(f){return f[0]===m})[0]||null;
+}
+window.FEST={get:pick,
+ stamp:function(list){var f=pick();if(!f||!list||!list.length)return list;
+  [list[0],list[list.length-1]].filter(function(c,i,a){return a.indexOf(c)===i}).forEach(function(c){
+   var x=c.getContext('2d'),W=c.width,k=W/1240,t=f[3]+'  '+f[6]+'  '+f[3],s=30*k;x.save();x.setTransform(1,0,0,1,0,0);
+   var g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,f[4]);g.addColorStop(1,f[5]);x.fillStyle=g;x.fillRect(0,0,W,58*k);
+   x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.font=s+'px KalamH, sans-serif';
+   while(x.measureText(t).width>W-40*k&&s>12){s--;x.font=s+'px KalamH, sans-serif'}
+   x.fillText(t,W/2,31*k);x.restore()});return list},
+ show:function(){var f=pick();if(!f||document.getElementById('festbar'))return;
+  var st=document.createElement('style');
+  st.textContent='#festbar{position:relative;z-index:40;text-align:center;color:#fff;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.5;background:linear-gradient(90deg,'+f[4]+','+f[5]+')}.festfall{position:fixed;top:-40px;z-index:9998;pointer-events:none;animation:festfall linear forwards}@keyframes festfall{to{transform:translateY(110vh) rotate(320deg);opacity:.2}}:root{--gold:'+f[5]+';--blue:'+f[4]+';--blue-dark:'+f[4]+'}';
+  document.head.appendChild(st);
+  var b=document.createElement('div');b.id='festbar';b.textContent=f[3]+'  '+f[6]+'  — Virat Numerology Magic';
+  var h=document.querySelector('header');if(h)h.insertAdjacentElement('afterend',b);else document.body.insertAdjacentElement('afterbegin',b);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var e=Array.from(f[3].replace(/\uFE0F/g,''));if(f[3].indexOf('🇮🇳')===0)e=['🇮🇳','✨','🕊️'];
+  for(var i=0;i<24;i++){var p=document.createElement('span');p.className='festfall';p.textContent=e[i%e.length];
+   p.style.left=Math.random()*94+'vw';p.style.fontSize=(16+Math.random()*16)+'px';p.style.animationDuration=(4+Math.random()*4)+'s';p.style.animationDelay=Math.random()*3+'s';
+   p.addEventListener('animationend',function(){this.remove()});document.body.appendChild(p)}
+ }};
+})();
+</script>
 <style>html:not(.ok) body>*:not(#gate):not(.err){display:none!important}html.ok #gate{display:none}#gate{max-width:340px;margin:18vh auto;padding:20px;background:#fff;border:1px solid #92bbfc;border-radius:14px;font-family:system-ui,sans-serif}#gate h2{margin:0 0 6px;color:#0053d7}#gate input,#gate button{width:100%;box-sizing:border-box;padding:12px;margin-top:10px;font:inherit;border-radius:8px;border:1px solid #065dea}#gate button{background:#0053d7;color:#fff;border:0}</style>
 <form id="gate" onsubmit="return false"><h2>Virat Numerology Magic</h2><p>एडमिन लॉगिन · Admin only</p><input id="gp" type="password" placeholder="Password" autocapitalize="none" required><button>खोलें · Open</button><p id="gm"></p></form>
 <script>(()=>{const H='2445d7ce953bb5b24aad9556d85f4be1fac237baef71c6ff5a29c616b9167907',d=document.documentElement;let ok=false;try{localStorage.removeItem('va');ok=sessionStorage.va===H}catch(e){}
@@ -1133,7 +1186,7 @@ function pages(only){
   // ===== आख़िरी पन्ना =====
   thanks();
   list.forEach((c,i)=>{if(kinds[i]!=='ivory')return;x=c.getContext('2d');x.strokeStyle=GOLD;x.lineWidth=1.5;x.beginPath();x.moveTo(M,H-112);x.lineTo(W-M,H-112);x.stroke();x.font='22px '+SER;x.fillStyle=GD;x.textBaseline='middle';x.textAlign='left';x.fillText([brand,$('phone').value].filter(Boolean).join('  ·  '),M,H-82);x.textAlign='right';x.fillText('Page '+(i+1)+' / '+list.length,W-M,H-82);x.textAlign='left'});
-  return list;
+  return window.FEST.stamp(list);
 }
 
 function makePdf(list){
@@ -1672,7 +1725,7 @@ function build(short){
     flow(sk,P);premiumPages(P,d,m,name,mu,bh);const f=P.filter(c=>!c.long);P.length=0;P.push(...f)}
   else{flow(rest,P);premiumPages(P,d,m,name,mu,bh);flow([banner(1000)],P)}{const t=goldPages(true);t.dark=1;P.push(t)}
   P.forEach((cv,i)=>{const x=cv.getContext('2d');x.font=FN(24);x.fillStyle=INK;x.textBaseline='top';x.textAlign='right';if(cv.dark)return;x.fillText((i+1)+' / '+P.length,W-L,cv.height-76);x.textAlign='left';x.fillText('Prepared by '+($('by').value||'Kommal N Aggarwal')+'  ·  '+($('phone').value||'8373931251'),L,cv.height-76)});
-  return P;
+  return window.FEST.stamp(P);
 }
 const goldPages=pages;
 const dlBtn=fn=>{const t=document.createElement('button');t.type='button';t.className='dlb';t.textContent='⬇️ Download Report (PDF)';t.onclick=fn;return t};
@@ -1747,7 +1800,7 @@ function build(){
     if(!a.tm||!b.tm)para(T('जन्म समय न होने पर दोपहर 12 बजे माना गया है; राशि या नक्षत्र बदल सकता है।','Where birth time is missing, 12 noon is assumed; sign or nakshatra may differ.'),26,'#b3261e')}
   if(y>H-190)add(T('ध्यान दें','Note'));para(T('यह पारंपरिक ज्योतिष और अंक ज्योतिष का मार्गदर्शन है, गारंटी नहीं। रिश्ता सम्मान और बातचीत से चलता है।','This is traditional guidance, not a guarantee. A relationship runs on respect and conversation.'),26);
   pages.forEach((c,i)=>{const q=c.getContext('2d');q.font=FN(24);q.fillStyle=INK;q.textBaseline='top';q.fillText('Prepared by '+(g('by').value||'Kommal N Aggarwal')+'  ·  '+(g('phone').value||'8373931251'),90,H-76);q.textAlign='right';q.fillText((i+1)+' / '+pages.length,W-90,H-76)});
-  return pages}
+  return window.FEST.stamp(pages)}
 async function show(){try{await document.fonts.load(FN(32),'अआकि Abc')}catch(e){}const P=build(),o=g('jo');o.textContent='';if(!P)return;window.JODI=P;
   const dl=document.createElement('button');dl.type='button';dl.className='dlb';dl.textContent='⬇️ Jodi Report (PDF)';
   dl.onclick=()=>{const u=URL.createObjectURL(makePdf(P)),l=document.createElement('a');l.href=u;l.download='Jodi-Milan.pdf';document.body.append(l);l.click();l.remove()};
@@ -1956,7 +2009,7 @@ function mobilePages(body){
   const[end,z]=dark();t(z,'ॐ',W/2,330,200,INK);t(z,'धन्यवाद · Thank You',W/2,640,88,INK);t(z,M_.name||M_.d,W/2,790,56,INK);t(z,'Prepared by '+by,W/2,1050,52,INK);t(z,ph,W/2,1140,60,INK);t(z,'viraatnumerologymagics.money',W/2,1250,36,INK);
   const list=[cv,s1,...body,end];cv.dark=end.dark=1;
   list.forEach((c,i)=>{if(c.dark)return;const q=c.getContext('2d');q.font=FN(24);q.fillStyle=INK;q.textBaseline='top';q.textAlign='left';q.fillText('Prepared by '+by+'  ·  '+ph,L,c.height-76);q.textAlign='right';q.fillText((i+1)+' / '+list.length,W-L,c.height-76);q.textAlign='left'});
-  return list}
+  return window.FEST.stamp(list)}
 const save=(list,fname)=>{const u=URL.createObjectURL(makePdf(list)),a=document.createElement('a');a.href=u;a.download=fname;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 const blocks=el=>[...el.children].flatMap(e=>{const t=e.textContent,T=e.tagName;
   if(T==='H3')return[head(t)];if(T==='H4')return[head(t,40)];if(e.matches('p.kv')){const[k,,v]=e.children;return[kv(k.textContent,v.textContent,{box:v.className==='bx'})]}
