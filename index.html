@@ -695,10 +695,9 @@
 <div id="goldline"></div>
 <script>
 (function(){
-var r=document.getElementById('royal'),seen=false;
-try{seen=sessionStorage.royal==='1';sessionStorage.royal='1'}catch(e){}
+var r=document.getElementById('royal');
 function open(){if(r.classList.contains('open'))return;r.classList.add('open');setTimeout(function(){r.remove()},1400)}
-if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)r.remove();else{r.onclick=open;setTimeout(open,1600)}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)r.remove();else{r.onclick=open;setTimeout(open,1600);addEventListener('pageshow',function(e){if(e.persisted)location.reload()})}
 var g=document.getElementById('goldline');
 addEventListener('scroll',function(){var h=document.documentElement;g.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%'},{passive:true});
 })();
