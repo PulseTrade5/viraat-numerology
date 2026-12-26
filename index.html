@@ -885,7 +885,8 @@ addEventListener('scroll',function(){var h=document.documentElement;g.style.widt
       <label for="fmobile">Mobile Number</label>
       <input type="tel" id="fmobile" placeholder="10-digit number" required>
       <label for="fdob">Date of Birth</label>
-      <input type="date" id="fdob">
+      <input type="date" id="fdob" min="1900-01-01">
+      <script>(function(){var d=new Date(Date.now()-86400000),e=document.getElementById('fdob');e.max=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();</script>
       <label for="fpkg">Package</label>
       <select id="fpkg">
         <option>Name Correction Report — ₹2,100</option>
