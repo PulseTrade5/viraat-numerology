@@ -1383,7 +1383,7 @@ const E=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textCon
 const d=g('mbn').value.replace(/\D/g,'').slice(-10);
 if(d.length!==10){o.append(E('p','Please enter a 10-digit mobile number.'));return}
 const page=title=>{const s=E('section',null,'pg');s.append(E('h3',title));o.append(s);return s};
-const kv=(p,k,v,box)=>{const r=E('p',null,'kv');r.append(E('span',k,'k'),E('span',':'),E('span',String(v),box?'bx':null));p.append(r)};
+const kv=(p,k,v,box)=>{const r=E('p',null,'kv');r.append(E('span',k,'k'),E('span',':'),E('span',String(v).replace(/^[a-z]/,c=>c.toUpperCase()),box?'bx':null));p.append(r)};
 const stars=(p,list)=>{const u=E('ul');list.forEach(t=>u.append(E('li',t)));p.append(u)};
 const sub=(p,t)=>p.append(E('h4',t));
 const add=a=>[...a].reduce((t,c)=>t+(+c||0),0);
@@ -1424,8 +1424,8 @@ if(dob){kv(p,'DOB',dmy);kv(p,'Birth Number',mu);kv(p,'Destiny Number',bh)}
 kv(p,'Mobile Total',r+' ('+PL_[r]+')');if(nameAll)kv(p,'Name Number',root(nameAll));
 kv(p,'Lucky Day',F[lk][4]);kv(p,'Lucky Colour',F[lk][5]);kv(p,'Compound',sum,true);
 
-sub(p,'Core Numbers');const cols=E('div',null,'cols');p.append(cols);
-for(const[t,v,note]of[['Mulank',mu,'Birth day'],['Bhagyank',bh,'Full date of birth'],['Mobile',r,'Total of 10 digits']]){if(!v)continue;const x=E('div');x.append(E('h4',t),E('b',String(v)),E('p',note));cols.append(x)}
+p=page('Core Numbers');const core=E('div',null,'two');core.dataset.s='core';p.append(core);
+for(const[t,v,note]of[['Birth Number',mu,'Represents your life path, personality traits, and the journey you’re destined to take'],['Destiny Number',bh,'Indicates your destiny, purpose in life and the opportunities you’ll encounter'],['Mobile Number Total',r,'The total of your 10 digits, showing the energy your number carries']]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('b',String(v)),E('p',note));core.append(x)}
 
 if(dob||nameAll){p=page('Compatibility Analysis');const two=E('div',null,'two');p.append(two);
 for(const[t,v]of[['Birth Number',mu],['Destiny Number',bh],['Name Number',nameAll?root(nameAll):0]]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('p',v+' and Mobile '+r),E('span',({same:'Matching',good:'Friendly',mid:'Neutral',hard:'Needs care'})[(r===4||r===8)?'hard':relOf(v,r)],'bx'));two.append(x)}}
@@ -2226,7 +2226,8 @@ const save=(list,fname)=>{const u=URL.createObjectURL(makePdf(list)),a=document.
 const blocks=el=>[...el.children].flatMap(e=>{const t=e.textContent,T=e.tagName;
   if(T==='H3')return[head(t)];if(T==='H4')return[head(t,40)];if(e.matches('p.kv')){const[k,,v]=e.children;return[kv(k.textContent,v.textContent,{box:v.className==='bx'})]}
   if(T==='UL')return[...e.children].map(li=>para(li.textContent,{mark:'★'}));if(e.className==='cols')return[cols([...e.children].map(c=>[...c.children].flatMap(z=>z.tagName==='B'?[boxed(z.textContent,true)]:[para(z.textContent,{center:true,bold:z.tagName==='H4'})])))];
-  if(e.className==='two')return[...e.children].map(c=>cols([[...c.children].map(z=>z.className==='bx'?boxed(z.textContent):para(z.textContent,{center:true,bold:z.tagName==='H4'}))],{frame:true}));
+  if(e.dataset.s==='core')return[...e.children].map(c=>{const[h,n,d]=c.children;return cols([[para(h.textContent,{center:true,bold:true,size:60}),rule(),para(n.textContent,{center:true,bold:true,size:120}),para(d.textContent,{center:true,size:42})]],{frame:true})});
+  if(e.className==='two')return[...e.children].map(c=>cols([[...c.children].map(z=>z.className==='bx'?boxed(z.textContent):z.tagName==='B'?para(z.textContent,{center:true,bold:true,size:110}):para(z.textContent,{center:true,bold:z.tagName==='H4'}))],{frame:true}));
   if(e.className==='g')return[grid([...e.children].filter(z=>z.className!=='x').flatMap(z=>[...z.textContent].map(Number)))];
   if(T==='SPAN')return[boxed(t)];return[para(t)]});
 $('mbb').addEventListener('click',()=>{const o=$('mbo'),pg=[...o.querySelectorAll('.pg')];if(!pg.length)return;
@@ -2238,7 +2239,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v78</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v80</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
@@ -2454,4 +2455,4 @@ table(['मोबाइल या कंप्यूटर (30 दिन)','ल�
 table(['तारीख','लोग'],(d.days||[]).map(function(x){return[x.d.split('-').reverse().join('/'),x.n]}));
 }).catch(function(e){o.textContent='आँकड़े नहीं आए ('+e+')। इंटरनेट और Supabase का SQL जाँचें।'})};
 })();</script>
-</body></html>
+<style id="mbphone">#mbo .pg{background:#f1f0fa!important;border:1px solid #d9d8ee!important;box-shadow:0 4px 14px #1b1b8c1a!important}#mbo .pg :is(h3,h4,p,li,span,b){color:#1b1b8c!important;border-color:#1b1b8c!important}#mbo .pg :is(.frame,.bx,.g div,button){border-color:#1b1b8c!important}#mbo .pg :is(.cols>div+div){border-color:#1b1b8c!important}#mbo .pg .g div:not(.x),#mbo .pg button{color:#1b1b8c!important}#mbo .two[data-s=core]{grid-template-columns:1fr!important;gap:14px!important}#mbo .two[data-s=core] .frame{border-radius:18px!important;padding:8px 14px 14px!important}#mbo .two[data-s=core] b{display:block;font-size:64px;line-height:1.2}@media(max-width:600px){#mbo .pg h3{font-size:22px!important}#mbo .pg h4{font-size:18px!important}#mbo .kv{display:block!important;margin:0 0 12px!important;text-align:left}#mbo .kv>span{display:block!important;width:auto!important;font-size:17px!important;line-height:1.45!important}#mbo .kv>span:nth-child(2){display:none!important}#mbo .kv>.k{font-size:14px!important;font-weight:700;opacity:.8}#mbo .kv>.bx{display:inline-block!important}#mbo .pg li,#mbo .pg p:not(.kv){font-size:16px!important;line-height:1.5!important}}</style></body></html>
