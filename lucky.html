@@ -86,4 +86,13 @@ window.FEST={get:pick,
  }};
 })();
 FEST.show();</script>
+<script id="vtrack">(function(){
+if(!/viraatnumerologymagics\.money$/.test(location.hostname))return;
+var id;try{if(localStorage.vnNoCount||sessionStorage.va)return;id=localStorage.vnId||(localStorage.vnId=Math.random().toString(36).slice(2)+Date.now().toString(36))}catch(e){id='x'+Math.random().toString(36).slice(2)}
+var r=document.referrer,q=location.search+' '+r,src=/whatsapp|wa\.me/i.test(q)?'WhatsApp':/instagram/i.test(q)?'Instagram':/facebook|fbclid/i.test(q)?'Facebook':/google\./i.test(r)?'Google':!r?'Direct':r.indexOf(location.hostname)>-1?'site':'Other';
+function log(k){try{fetch("https://aycnlrjillzukcwscudm.supabase.co/rest/v1/rpc/log_visit",{method:'POST',keepalive:true,headers:{apikey:"sb_publishable_jXIaz9AuRUsTBa-Rj2zwuA_2hECvNEc",'Content-Type':'application/json'},body:JSON.stringify({p_vid:id,p_page:"lucky",p_kind:k,p_device:/Mobi|Android/i.test(navigator.userAgent)?'Mobile':'Computer',p_source:src})}).catch(function(){})}catch(e){}}
+log('visit');
+document.addEventListener('submit',function(e){if(e.target.id==='bookForm')log('booking')},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)log('whatsapp')},true);
+})();</script>
 </body></html>
