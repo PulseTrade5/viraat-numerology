@@ -817,7 +817,7 @@ addEventListener('scroll',function(){var h=document.documentElement;g.style.widt
 </section>
 
 <section class="light reveal" id="packages">
-  <div class="urgency-ribbon">🔥 This week only — a complimentary 15-minute consultation call with the Complete Life Report!</div>
+  <div class="urgency-ribbon">🔥 A complimentary 15-minute consultation call with the Complete Life Report!</div>
   <div class="section-head">
     <span class="eyebrow">Premium Reports</span>
     <h2>Choose the report that suits you</h2>
@@ -879,7 +879,7 @@ addEventListener('scroll',function(){var h=document.documentElement;g.style.widt
     <h2>Book your consultation today</h2>
   </div>
   <div class="booking-wrap">
-    <form class="booking-form" onsubmit="event.preventDefault(); alert('Thank you! We have received your details and will contact you shortly on WhatsApp.');">
+    <form class="booking-form" id="bookForm">
       <label for="fname">Full Name</label>
       <input type="text" id="fname" placeholder="Your name" required>
       <label for="fmobile">Mobile Number</label>
@@ -895,7 +895,8 @@ addEventListener('scroll',function(){var h=document.documentElement;g.style.widt
       </select>
       <label for="fmsg">Message (optional)</label>
       <textarea id="fmsg" rows="3" placeholder="Tell us what you need..."></textarea>
-      <button type="submit" class="btn-primary">Send Booking Request</button>
+      <button type="submit" class="btn-primary">Send Booking on WhatsApp</button>
+      <p style="font-size:.85rem;opacity:.75">WhatsApp will open with your details. Press <b>Send</b> there to complete your request.</p>
     </form>
     <div>
       <ul class="why-list">
@@ -1558,7 +1559,7 @@ g('jhout').hidden=false;b.scrollLeft=0;b.scrollIntoView({behavior:'smooth',block
     } else if(t.includes('price') || t.includes('paisa') || t.includes('cost') || t.includes('rate') || t.includes('kitna') || t.includes('how much')){
       reply = 'Our reports start at ₹2,100: Name Correction Report ₹2,100, Complete Life Report ₹5,001 (most popular) and Vastu + Business Report ₹2,301. See "Premium Reports" for full details.';
     } else if(t.includes('book') || (t.includes('consult') && !t.includes('consultant'))){
-      reply = 'Booking is easy. Enter your name, mobile number and report in the "Booking" form and we will contact you on WhatsApp.';
+      reply = 'Booking is easy. Fill in the "Booking" form, press the button and then press Send in WhatsApp.';
     } else if(t.includes('consultant') || t.includes('kaun') || /\bwho\b/.test(t) ||  t.includes('astrologer') || t.includes('jyotishi')){
       reply = 'Our consultant is Kommal N Aggarwal, experienced in Chaldean Numerology, Vastu and Astrology.';
     } else if(t.includes('naam correction') || t.includes('name correction')){
@@ -1654,5 +1655,13 @@ window.FEST={get:pick,
  }};
 })();
 FEST.show();</script>
+<script>document.getElementById('bookForm').addEventListener('submit',function(e){
+e.preventDefault();
+var v=function(i){return document.getElementById(i).value.trim()};
+var d=v('fdob').split('-').reverse().join('/');
+var t='New Booking Request\nName: '+v('fname')+'\nMobile: '+v('fmobile')+'\nDate of birth: '+(d||'-')+'\nPackage: '+v('fpkg')+'\nMessage: '+(v('fmsg')||'-');
+var u='https://wa.me/918373931251?text='+encodeURIComponent(t);
+if(!window.open(u,'_blank'))location.href=u;
+});</script>
 </body>
 </html>
