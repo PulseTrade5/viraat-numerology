@@ -1359,11 +1359,11 @@ const t=document.createElement('button');t.type='button';t.id='mobtile';t.innerH
 t.onclick=()=>{main.dataset.v='mob';location.hash='mob'};
 if(location.hash==='#mob')main.dataset.v='mob';
 const root=n=>n?1+(n-1)%9:0;
-const P={'15':'Progress','51':'Progress','56':'Money and comfort','65':'Money and comfort','13':'Respect','31':'Respect','35':'Business gain','53':'Business gain','28':'Mental stress','82':'Mental stress','48':'Obstacles','84':'Obstacles','29':'Disputes','92':'Disputes','18':'Struggle','81':'Struggle'};
+const P={'15':'Progress','51':'Progress','56':'Money and comfort','65':'Money and comfort','13':'Respect','31':'Respect','35':'Business gain','53':'Business gain','28':'Mental stress','82':'Mental stress','48':'Obstacles','84':'Obstacles','18':'Struggle','81':'Struggle'};
 const GOOD=['15','51','56','65','13','31','35','53'];
 // totals 1,3,5,6 that do not clash with the birth numbers
 const totalsFor=dob=>{const all=[1,3,5,6];if(!dob)return all;const bn=[root(+dob.slice(8)),root([...dob.replace(/-/g,'')].reduce((t,x)=>t+ +x,0))],safe=all.filter(x=>x===5||!bn.some(b=>relOf(b,x)==='hard'));return safe.length?safe:all};
-const rate=d=>{const n=[...d].map(Number),r=root(n.reduce((t,x)=>t+x,0));let gp=0,bp=0,cl=0;for(let i=0;i<9;i++){const a=n[i],b=n[i+1],k=''+a+b;if(P[k])GOOD.includes(k)?gp++:bp++;else if(a&&b&&k!=='95'&&k!=='59'&&relOf(a,b)==='hard')cl++}
+const rate=d=>{const n=[...d].map(Number),r=root(n.reduce((t,x)=>t+x,0));let gp=0,bp=0,cl=0;for(let i=0;i<9;i++){const a=n[i],b=n[i+1],k=''+a+b;if(P[k])GOOD.includes(k)?gp++:bp++;else if(a&&b&&!['95','59','25','52','29','92'].includes(k)&&relOf(a,b)==='hard')cl++}
 return{d,r,gp,bp,sc:Math.max(1,Math.min(10,Math.floor(5+(totalsFor(g('mbd').value).includes(r)?2:-1)+gp-bp-cl/2-(n.filter(x=>!x).length>1?1:0)-(n.some(x=>n.filter(y=>y===x).length>4)?3:0))))}};
 const cmp=document.createElement('div');cmp.className=box.className;cmp.dataset.g='mob';
 cmp.innerHTML='<h3>⚖️ Compare Numbers</h3><p>Type 2 to 5 numbers, one on each line.</p><textarea id="mbcn" rows="5" inputmode="numeric" style="width:100%;box-sizing:border-box;font-size:18px;padding:10px;border-radius:10px;border:1px solid #c2477f" placeholder="9876543210"></textarea><button type="button" id="mbcb">Compare</button><div id="mbco"></div>';
@@ -1476,6 +1476,12 @@ p.append(E('p',L('M = Mulank, B = Bhagyank','M = मूलांक, B = भा�
 const gone=cells.filter(z=>!z[1]).map(z=>z[0]).sort();
 kv(p,L('Missing Numbers','गायब अंक'),list(gone),true);
 if(gone.length){sub(p,L('Remedies for Missing Numbers','गायब अंकों के उपाय'));gone.forEach(x=>kv(p,x+' ('+PL_[x]+')',G[x][3]+'.'))}
+p=page(L('Lo Shu Planes and Patterns','लो शू के तल और पैटर्न'));
+const have=cells.filter(z=>z[1]).map(z=>z[0]);
+[[L('Mind Plane','मानसिक तल'),[4,9,2],L('thinking and memory','सोच और याददाश्त')],[L('Emotional Plane','भावनात्मक तल'),[3,5,7],L('feelings and balance','भावनाएँ और संतुलन')],[L('Practical Plane','व्यावहारिक तल'),[8,1,6],L('money and daily work','धन और रोज़ का काम')],
+[L('Thought Plane','विचार तल'),[4,3,8],L('ideas and planning','विचार और योजना')],[L('Will Plane','इच्छा शक्ति तल'),[9,5,1],L('determination','दृढ़ निश्चय')],[L('Action Plane','कर्म तल'),[2,7,6],L('getting things done','काम पूरा करना')]].forEach(([nm,line,what])=>{const k=line.filter(x=>have.includes(x)).length;
+pcard(p,nm+' ('+line.join('-')+')',k===3?L('Complete','पूरा'):k?L('Partial','आंशिक'):L('Empty','खाली'),k===3?'#1e9e46':k?'#b7820c':'#c0261b',L('Linked with '+what+'. '+k+' of 3 numbers present.',what+' से जुड़ा। 3 में से '+k+' अंक मौजूद।'))});
+kv(p,L('Repeated in Birth Date','जन्म तारीख में दोहराए'),list([1,2,3,4,5,6,7,8,9].filter(x=>born0.filter(y=>y===x).length>1).map(x=>x+' ('+born0.filter(y=>y===x).length+'×)')));
 p=page(L('How Often Each Digit Should Appear','कौन सा अंक कितनी बार हो'));
 const born=[...dob.replace(/-/g,'')].map(Number);
 p.append(E('p',L('Compared with the digits of your date of birth.','आपकी जन्म तारीख के अंकों से मिलान।')));
@@ -1515,14 +1521,14 @@ const U=[['pause and reset','delay, weak results'],['leadership, government work
 let gp=0,bp=0;
 const care=[];for(let i=0;i<9;i++){const a=n[i],b=n[i+1],k=''+a+b;if(P[k])GOOD.includes(k)?gp++:bp++;
 if(i%3===0)p=page('Pair Details '+(i/3+1)+' of 3');
-const rel=!a||!b?'mid':P[k]?(GOOD.includes(k)?'good':'hard'):(k==='95'||k==='59')?'mid':relOf(a,b);
+const rel=!a||!b?'mid':P[k]?(GOOD.includes(k)?'good':'hard'):['95','59','25','52','29','92'].includes(k)?'mid':relOf(a,b);
 if(rel==='hard')care.push(k+' — '+(P[k]||PL_[a]+' + '+PL_[b]));
 const H=window.MLANG==='hi',T=v=>H?window.mbT(v):v,join=(x,y)=>a===b?T(x):T(x)+', '+T(y);
 let text=P[k]?(H?'पहचान: ':'Known for: ')+T(P[k])+(H?'। ':'. '):'';
 if(!a||!b){const z=a||b;text+=z?(H?'शून्य, अंक '+z+' ('+T(PL_[z])+') की ताक़त को कमज़ोर कर सकता है।':'Zero can weaken the strength of '+z+' ('+PL_[z]+').'):(H?'दो शून्य: रुकावट, नतीजे धीरे मिलते हैं।':'Double zero: a pause, results come slowly.')}
 else text+=(H?'मदद करता है: ':'Helps with: ')+join(U[a][0],U[b][0])+(H?'। ध्यान रखें: ':'. Watch out for: ')+join(U[a][1],U[b][1])+(H?'।':'.');
 const[badge,fill]=rel==='good'?[H?'शुभ जोड़ा':'Favourable Combination','#1e9e46']:rel==='hard'?[H?'सावधानी वाला जोड़ा':'Needs Care','#c0261b']:[H?'सामान्य जोड़ा':'Neutral Combination','#b7820c'];
-pcard(p,(H?'जोड़ा ':'Pair ')+(i+1)+': '+k,badge,fill,text)}
+if(k==='29')text=H?'भावनाओं और अंतर्ज्ञान से जुड़ा। रिश्तों में संवेदनशीलता; भरोसे में उतार-चढ़ाव या उलझन हो सकती है, इसलिए खुलकर बात करें।':'Linked with emotion and intuition. Sensitive in relationships; trust may rise and fall or feel confusing, so talk openly.';if(k==='92')text=H?'समझ और साहस से जुड़ा। नेतृत्व, दृढ़ता और चुनौतियों का सामना करने की क्षमता; रिश्तों में संतुलन रखें।':'Linked with wisdom and courage. Leadership, determination and facing challenges; keep a balance in relationships.';pcard(p,(H?'जोड़ा ':'Pair ')+(i+1)+': '+k,badge,fill,text)}
 const bad={};care.forEach(x=>{const k=x.slice(0,2);bad[k]=(bad[k]||0)+1});
 const keys=[...new Set(care.map(x=>x.slice(0,2)))];const badTxt=keys.map(k=>k+(bad[k]>1?' (×'+bad[k]+')':''));
 if(badTxt.length){p=page('Bad Pairs and Reasons');p.dataset.short=1;p.append(E('p','A pair means two digits standing next to each other in your number.'));
@@ -1531,6 +1537,32 @@ kv(p,'Planets',PL_[a]+' + '+PL_[b]);
 kv(p,'Reason',P[k]?'A well-known bad pair, traditionally linked with '+P[k].toLowerCase()+'.':a===b?PL_[a]+' is doubled, so its difficult side becomes stronger.':PL_[a]+' and '+PL_[b]+' are not considered friendly in numerology, so their energies pull against each other.');
 kv(p,'Effect','May bring '+(a===b?U[a][1]:U[a][1]+'; '+U[b][1])+'.')});
 o.insertBefore(p,o.firstChild)}
+{const H=window.MLANG==='hi',L=(e,h)=>H?h:e,T=v=>H?window.mbT(v):v,pr=n.slice(1).map((b,i)=>''+n[i]+b),find=l=>pr.filter(k=>l.includes(k)),nil=L('none','कोई नहीं');
+const AREAS=[[L('Money & Wealth','धन और समृद्धि'),[5,6],['56','65','35','53'],['48','84']],
+[L('Business & Career','व्यापार और करियर'),[1,3,5],['15','51','13','31','35','53'],['18','81']],
+[L('Relationship Compatibility','रिश्तों में तालमेल'),[2,6],['13','31'],[]],
+[L('Mental Energy','मानसिक ऊर्जा'),[3,7],['15','51'],['28','82']]];
+p=page(L('Mobile Number Vibration','मोबाइल नंबर का कंपन (Vibration)'));
+{const tot=add(d),nm=nameAll;kv(p,L('Compound Number','कंपाउंड अंक'),tot,true);kv(p,L('Single Digit','मूल अंक'),r,true);kv(p,L('Ruling Planet','स्वामी ग्रह'),T(PL_[r]));
+kv(p,L('Overall','कुल मिलाकर'),rate(d).sc>=7?L('Good vibration','शुभ कंपन'):rate(d).sc>=5?L('Average vibration','सामान्य कंपन'):L('Weak vibration','कमज़ोर कंपन'));
+if(nm){sub(p,L('Name (Chaldean)','नाम (कैल्डियन)'));kv(p,L('Name Compound','नाम का कंपाउंड अंक'),nm);kv(p,L('Name Number','नाम अंक'),root(nm)+' ('+T(PL_[root(nm)])+')')}}
+p=page(L('Money, Career, Relationship and Mind','धन, करियर, रिश्ते और मन'));
+for(const[name_,dg,gd,bd]of AREAS){const cnt=dg.reduce((t,x)=>t+c(x),0),g1=find(gd),b1=find(bd),pts=Math.min(3,cnt)+g1.length-2*b1.length;
+const[badge,fill]=pts>=3?[L('Strong','मज़बूत'),'#1e9e46']:pts>=1?[L('Medium','सामान्य'),'#b7820c']:[L('Needs Care','ध्यान दें'),'#c0261b'];
+pcard(p,name_,badge,fill,L('Supporting digits '+dg.join(', ')+': '+cnt+' time(s). Helpful pairs: '+(g1.join(', ')||nil)+'. Challenging pairs: '+(b1.join(', ')||nil)+'.','सहायक अंक '+dg.join(', ')+': '+cnt+' बार। सहायक जोड़े: '+(g1.join(', ')||nil)+'। चुनौती वाले जोड़े: '+(b1.join(', ')||nil)+'।'))}
+p.append(E('p',L('These ratings are this app\'s own estimate. Numerology is a belief-based practice, not a proven science.','यह आकलन इस ऐप का अपना अनुमान है। अंक ज्योतिष मान्यता पर आधारित है, प्रमाणित विज्ञान नहीं।')));
+p=page(L('Positive and Challenging Patterns','शुभ और चुनौती वाले पैटर्न'));
+const good1=[],hard=[],gp1=[...new Set(find(GOOD))],run=d.match(/012|123|234|345|456|567|678|789/g),three=d.match(/(\d)\1\1+/g),z=c(0);
+if(gp1.length)good1.push(L('Helpful pairs: ','शुभ जोड़े: ')+gp1.join(', '));
+if(run)good1.push(L('Rising sequence: ','बढ़ता क्रम: ')+run.join(', '));
+if(want.includes(r))good1.push(L('Total '+r+' supports you.','कुल अंक '+r+' आपके लिए सहायक है।'));
+if(!z)good1.push(L('No zero in the number.','नंबर में कोई शून्य नहीं है।'));
+if(badTxt.length)hard.push(L('Challenging pairs: ','चुनौती वाले जोड़े: ')+badTxt.join(', '));
+if(three)hard.push(L('Same digit in a row: ','एक साथ एक ही अंक: ')+three.join(', '));
+if(z)hard.push(L('Zero appears '+z+' time(s).','शून्य '+z+' बार है।'));
+if(!want.includes(r))hard.push(L('Total '+r+' is not among your preferred totals.','कुल अंक '+r+' आपके पसंदीदा अंकों में नहीं है।'));
+pcard(p,L('Positive','शुभ'),L('Good','अच्छा'),'#1e9e46',good1.join(' • ')||L('No special positive pattern.','कोई ख़ास शुभ पैटर्न नहीं।'));
+pcard(p,L('Challenging','चुनौती'),L('Watch','ध्यान'),'#c0261b',hard.join(' • ')||L('No challenging pattern.','कोई चुनौती वाला पैटर्न नहीं।'));}
 p=page('What This Number Is Good For');
 kv(p,'Best For',F[r][1]);kv(p,'Also Helps',U[r][0]);kv(p,'Money',EN[r][1]);kv(p,'Career',EN[r][2]);kv(p,'Relationships',EN[r][3]);kv(p,'Health Habit',EN[r][4]);kv(p,'Remedy',EN[r][5]);
 sub(p,'Daily Use Tips');stars(p,['Lucky day: '+F[lk][4]+'. A good day for important calls.','A '+F[lk][5].toLowerCase()+' phone cover or wallpaper can be used.','Be careful of: '+U[r][1]+'.']);
@@ -1552,7 +1584,7 @@ if(words.length){sub(p,'Name (Chaldean)');words.forEach(([w,t])=>kv(p,w,t));kv(p
 const clash=care.length-bp;const many=n.some(x=>n.filter(y=>y===x).length>4),sc=Math.max(1,Math.min(10,Math.floor(5+(want.includes(r)?2:-1)+gp-bp-clash/2-(c(0)>1?1:0)-(many?3:0))));
 let best=[];{const opt=[];for(let e=11;e<100;e++){const a=Math.floor(e/10),z=e%10;if(!a||!z)continue;const m=d.slice(0,8)+a+z;if(m===d||!want.includes(root(add(m))))continue;const ks=[''+n[7]+a,''+a+z];if(ks.some(k=>P[k]&&!GOOD.includes(k)))continue;opt.push([ks.filter(k=>GOOD.includes(k)).length,m])}
 opt.sort((x,y)=>rate(y[1]).sc-rate(x[1]).sc||y[0]-x[0]);const strong=opt.filter(z=>rate(z[1]).sc>=7);best=strong.slice(0,3).map(z=>z[1]);
-if(sc<7){p=page('Choosing a New Number');stars(p,['Total of all digits should be '+want.join(', ')+'.','Look for these pairs: '+GOOD.join(', ')+'.','Avoid these pairs: '+Object.keys(P).filter(k=>!GOOD.includes(k)).join(', ')+'.','Avoid two or more zeros, and the same digit repeating many times.','Share 3 or 4 available numbers with us and we will compare them for you.']);
+p=page(window.MLANG==='hi'?'दूसरे नंबर के सुझाव':'Alternative Number Suggestions');if(sc>=7)p.append(E('p',window.MLANG==='hi'?'आपका नंबर अच्छा है, बदलने की ज़रूरत नहीं।':'Your number is good; there is no need to change it.'));else{stars(p,['Total of all digits should be '+want.join(', ')+'.','Look for these pairs: '+GOOD.join(', ')+'.','Avoid these pairs: '+Object.keys(P).filter(k=>!GOOD.includes(k)).join(', ')+'.','Avoid two or more zeros, and the same digit repeating many times.','Share 3 or 4 available numbers with us and we will compare them for you.']);
 if(strong.length){sub(p,'Examples');strong.slice(0,4).forEach((o_,i)=>kv(p,'Option '+(i+1),o_[1]+'  (score '+rate(o_[1]).sc+'/10)'));p.append(E('p','Availability depends on your telecom company.'))}}}
 window.MOB={d,r,sc,gp,bp,care:badTxt,name,dmy,mu,bh,day:F[lk][4],col:F[lk][5]};
 setTimeout(()=>{const word=sc>=7?'Good number':sc>=5?'Average number':'Change suggested';
@@ -2691,7 +2723,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v101</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v105</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
