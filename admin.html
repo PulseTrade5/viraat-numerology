@@ -1417,7 +1417,7 @@ let nameAll=0;const words=[];
 if(name&&/^[a-z .]+$/i.test(name)){const V={};'AIJQY BKR CGLS DMT EHNX UVW OZ FP'.split(' ').forEach((q,i)=>[...q].forEach(x=>V[x]=i+1));
 name.toUpperCase().split(/[ .]+/).filter(Boolean).forEach(w=>{const a=[...w].map(x=>V[x]),t=a.reduce((x,y)=>x+y,0);nameAll+=t;words.push([w,[...w].map((x,i)=>x+'='+a[i]).join(', ')+' = '+t])})}
 
-const lk=(r===4||r===8)?((mu&&mu!==4&&mu!==8)?mu:5):r;let p;
+const lk=(dob?[mu,bh]:[r]).find(x=>x&&x!==4&&x!==8)||5;let p;
 let sun=0;const gn=g('mbg').value;if(dob&&gn){const[y,m,dd]=dob.split('-').map(Number),gy=(m===1||(m===2&&dd<4))?y-1:y,yr=root(add(String(gy)));sun=gn==='m'?root(((gy<2000?11:9)-yr+9)%9||9):root(yr+(gy<2000?4:6));if(sun===5)sun=gn==='m'?2:8}
 
 p=page(name||'Summary');kv(p,'Mobile Number',d);
@@ -2592,7 +2592,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v87</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v88</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
