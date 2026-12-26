@@ -1374,7 +1374,7 @@ if(bad.length){o.append(E('p','Please check: '+bad.join(', ')+' (each number nee
 if(list.length<2||list.length>5){o.append(E('p','Please enter 2 to 5 different numbers.'));return}
 const res=list.map(rate).sort((a,b)=>b.sc-a.sc||b.gp-a.gp||a.bp-b.bp),same=(a,b)=>a.sc===b.sc&&a.gp===b.gp&&a.bp===b.bp;
 res.forEach((x,i)=>{const c=E('div');c.style.cssText='margin:10px 0;padding:12px;border-radius:12px;border:'+(same(x,res[0])?'3px solid #1f8a4c':'1px solid #c2477f');
-c.append(E('b',(same(x,res[0])?'🏆 ':(i+1)+'. ')+x.d),E('p','Score '+x.sc+'/10 · Total '+x.r+(x.r===4||x.r===8?' (needs care)':'')+' · Good pairs '+x.gp+' · Bad pairs '+x.bp));
+c.append(E('b',(same(x,res[0])?'🏆 ':(i+1)+'. ')+x.d),E('p','Score '+x.sc+'/10 · Total '+x.r+(x.r===4||x.r===8?' (needs care)':'')+' · Famous good pairs '+x.gp+' · Famous bad pairs '+x.bp));
 const b=E('button','Full report');b.type='button';b.onclick=()=>{g('mbn').value=x.d;g('mbb').click();g('mbo').scrollIntoView()};c.append(b);o.append(c)});
 if(same(res[0],res[1]))o.append(E('p','The top numbers score equally. Either one can be chosen.'))};
 const M=['','नेतृत्व, आत्मविश्वास और पहल','भावनाएँ, सहयोग और कल्पना','ज्ञान, विस्तार और सम्मान','अचानक बदलाव, मेहनत और अलग सोच','व्यापार, बातचीत और तेज़ी','प्रेम, सुख-सुविधा और आकर्षण','गहरी सोच, अध्यात्म और शोध','अनुशासन, देरी और बड़ी ज़िम्मेदारी','ऊर्जा, साहस और जल्दबाज़ी'];
@@ -1817,7 +1817,7 @@ const R=[
 [/^Score: (.+?)\s+·\s+Total: (\d)$/,m=>'स्कोर: '+m[1]+'  ·  कुल अंक: '+m[2]],
 [/^Lucky day: (.+?)\s+·\s+Colour: (.+)$/,m=>'शुभ दिन: '+T(m[1])+'  ·  रंग: '+T(m[2])],
 [/^❌ Bad pairs: (.+)$/,m=>'❌ अशुभ जोड़े: '+T(m[1])],
-[/^Score (\d+)\/10 · Total (\d)(?: \(needs care\))? · Good pairs (\d+) · Bad pairs (\d+)$/,m=>'स्कोर '+m[1]+'/10 · कुल '+m[2]+' · शुभ जोड़े '+m[3]+' · अशुभ जोड़े '+m[4]],
+[/^Score (\d+)\/10 · Total (\d)(?: \(needs care\))? · Famous good pairs (\d+) · Famous bad pairs (\d+)$/,m=>'स्कोर '+m[1]+'/10 · कुल '+m[2]+' · प्रसिद्ध शुभ जोड़े '+m[3]+' · प्रसिद्ध अशुभ जोड़े '+m[4]],
 [/^Please check: (.+) \(each number needs 10 digits\)\.$/,m=>'जाँचें: '+m[1]+' (हर नंबर 10 अंकों का हो)।'],
 [/^(.+)\.$/,m=>M[m[1]]||low[m[1].toLowerCase()]?T(m[1])+'।':null]];
 for(const[re,f]of R){m=k.match(re);if(m){const v=f(m);if(v!=null)return v}}
@@ -2592,7 +2592,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v88</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v89</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
