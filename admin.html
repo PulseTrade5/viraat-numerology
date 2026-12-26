@@ -1485,7 +1485,7 @@ if(strong.length){sub(p,'Examples');strong.slice(0,4).forEach((o_,i)=>kv(p,'Opti
 window.MOB={d,r,sc,gp,bp,care:badTxt,name,dmy,mu,bh,day:F[lk][4],col:F[lk][5]};
 setTimeout(()=>{const word=sc>=7?'Good number':sc>=5?'Average number':'Change suggested';
 const card=E('section',null,'pg');card.id='mbsum';card.append(E('h3',word),E('p','Score: '+sc+' / 10  ·  Total: '+r),E('p','Lucky day: '+F[lk][4]+'  ·  Colour: '+F[lk][5]),Object.assign(E('p','❌ Bad pairs: '+(badTxt.join(', ')||'None')),{id:'mbbad'}));
-const w=E('button','💬 Send summary on WhatsApp');w.type='button';w.id='mbwa';w.onclick=()=>open('https://wa.me/91'+d+'?text='+encodeURIComponent('Namaste'+(name?' '+name:'')+',\nYour mobile numerology summary\nNumber: '+d+'\nScore: '+sc+'/10 - '+word+'\nLucky day: '+F[lk][4]+'\nLucky colour: '+F[lk][5]+'\nBad pairs: '+(badTxt.join(', ')||'None')+'\n- Virat Numerology Magic'),'_blank');
+const w=E('button','💬 Send summary on WhatsApp');w.type='button';w.id='mbwa';w.onclick=()=>open('https://wa.me/91'+d+'?text='+encodeURIComponent(window.MLANG==='hi'?'नमस्ते'+(name?' '+name:'')+',\nआपके मोबाइल नंबर का सारांश\nनंबर: '+d+'\nस्कोर: '+sc+'/10 - '+window.mbT(word)+'\nशुभ दिन: '+window.mbT(F[lk][4])+'\nशुभ रंग: '+window.mbT(F[lk][5])+'\nअशुभ जोड़े: '+(badTxt.join(', ')||'कोई नहीं')+'\n- Virat Numerology Magic':'Namaste'+(name?' '+name:'')+',\nYour mobile numerology summary\nNumber: '+d+'\nScore: '+sc+'/10 - '+word+'\nLucky day: '+F[lk][4]+'\nLucky colour: '+F[lk][5]+'\nBad pairs: '+(badTxt.join(', ')||'None')+'\n- Virat Numerology Magic'),'_blank');
 if(!sun)card.insertBefore(E('p','For Sunshine Number, fill date of birth and gender.'),null);card.append(w);o.prepend(card)},0);
 p=page('Final Result');kv(p,'Score',sc+' / 10',true);kv(p,'Famous Good Pairs',gp);sub(p,'Bad Pairs ('+care.length+')');stars(p,care.length?care:['No bad pair in this number.']);
 p.append(E('p',sc>=7?'✅ This is a good number; you can keep it.':sc>=5?'🟡 This number is average.':'⚠️ You may consider a new number.'));
@@ -1494,7 +1494,342 @@ const plan=[sc>=7?'Keep this number. It is working in your favour.':sc>=5?'You m
 if(sc<7)plan.push(best.length?'Ask your telecom company for: '+best.join(', ')+'.':'Pick a new number using the checklist in this report, and let us compare your choices.');
 plan.push('Make important calls on '+F[lk][4]+'.','Use a '+F[lk][5].toLowerCase()+' phone cover or wallpaper.');
 miss.slice(0,2).forEach(i=>plan.push(G[i][3]+'.'));
+setTimeout(()=>window.mbHindi&&window.mbHindi(o),5);
 stars(p,plan);sub(p,'Please Note');stars(p,['For a new number, look for a total of 1, 3, 5 or 6.','The score is this app\'s own estimate. Numerology is a traditional belief, not a guarantee.'])};
+})();</script>
+<script id="mbhi">(()=>{
+window.MLANG='en';
+const D=`Mobile Number|मोबाइल नंबर
+DOB|जन्म तारीख
+Birth Number|जन्म अंक (मूलांक)
+Destiny Number|भाग्य अंक
+Sunshine Number|सनशाइन नंबर
+Mobile Total|मोबाइल का कुल अंक
+Mobile Number Total|मोबाइल नंबर का कुल अंक
+Name Number|नाम अंक
+Lucky Day|शुभ दिन
+Lucky Colour|शुभ रंग
+Compound|संयुक्त अंक
+Summary|सारांश
+Core Numbers|मुख्य अंक
+Represents your life path, personality traits, and the journey you’re destined to take|आपका जीवन पथ, स्वभाव और वह सफ़र बताता है जिस पर आपको चलना है
+Indicates your destiny, purpose in life and the opportunities you’ll encounter|आपकी तक़दीर, जीवन का लक्ष्य और आने वाले अवसर बताता है
+Used to determine favorable directions and personal energy flow|शुभ दिशा और आपकी निजी ऊर्जा का प्रवाह तय करने में काम आता है
+The total of your 10 digits, showing the energy your number carries|आपके 10 अंकों का जोड़, जो आपके नंबर की ऊर्जा बताता है
+Compatibility Analysis|मेल-मिलाप जाँच
+Matching|एक समान
+Friendly|मित्र
+Neutral|सामान्य
+Needs care|सावधानी रखें
+Nature|स्वभाव
+Career|करियर
+Money|धन
+Relationships|रिश्ते
+Strength|ताक़त
+Caution|सावधानी
+Digits in Your Number|आपके नंबर के अंक
+Missing|गायब अंक
+Zero|शून्य
+None|कोई नहीं
+Lo Shu Grid|लो शू ग्रिड
+Planets|ग्रह
+Result|परिणाम
+Known For|पहचान
+Effect|असर
+Useful For|किसमें उपयोगी
+Watch Out|ध्यान रखें
+✅ Supportive|✅ सहायक
+🟡 Double strength|🟡 दोगुनी ताक़त
+⚠️ Needs care|⚠️ सावधानी रखें
+🟡 Neutral|🟡 सामान्य
+Double zero: a pause, results come slowly.|दो शून्य: ठहराव, परिणाम धीरे मिलते हैं।
+Bad Pairs and Reasons|अशुभ जोड़े और उनकी वजह
+A pair means two digits standing next to each other in your number.|जोड़े का मतलब है आपके नंबर में साथ-साथ लिखे दो अंक।
+Reason|वजह
+What This Number Is Good For|यह नंबर किसके लिए अच्छा है
+Best For|सबसे अच्छा
+Also Helps|इसमें भी मदद
+Health Habit|सेहत की आदत
+Remedy|उपाय
+Daily Use Tips|रोज़ के सुझाव
+Last Digits|आख़िरी अंक
+Last Digit|आख़िरी अंक
+Last 4 Digits|आख़िरी 4 अंक
+First Half|पहला आधा
+Second Half|दूसरा आधा
+0 — stillness, emptiness|0 — ठहराव, खालीपन
+Remedies|उपाय
+All digits are present.|सभी अंक मौजूद हैं।
+Repeated Digits|दोहराए गए अंक
+Calculations|गणना
+Date of Birth|जन्म तारीख
+Mulank|मूलांक
+Bhagyank|भाग्यांक
+Name (Chaldean)|नाम (कैल्डियन)
+Write the name in English letters to see the name number.|नाम अंक देखने के लिए नाम अंग्रेज़ी अक्षरों में लिखें।
+Choosing a New Number|नया नंबर कैसे चुनें
+Total of all digits should be 1, 3, 5 or 6.|सभी अंकों का जोड़ 1, 3, 5 या 6 होना चाहिए।
+Avoid two or more zeros, and the same digit repeating many times.|दो या ज़्यादा शून्य और एक ही अंक बार-बार वाले नंबर से बचें।
+Share 3 or 4 available numbers with us and we will compare them for you.|3-4 उपलब्ध नंबर हमें भेजें, हम तुलना करके बताएँगे।
+Examples|उदाहरण
+Availability depends on your telecom company.|नंबर मिलना आपकी टेलीकॉम कंपनी पर निर्भर है।
+Good number|अच्छा नंबर
+Average number|सामान्य नंबर
+Change suggested|नंबर बदलने की सलाह
+For Sunshine Number, fill date of birth and gender.|सनशाइन नंबर के लिए जन्म तारीख और लिंग भरें।
+💬 Send summary on WhatsApp|💬 WhatsApp पर सारांश भेजें
+Final Result|अंतिम परिणाम
+Score|स्कोर
+Famous Good Pairs|प्रसिद्ध शुभ जोड़े
+No bad pair in this number.|इस नंबर में कोई अशुभ जोड़ा नहीं है।
+✅ This is a good number; you can keep it.|✅ यह अच्छा नंबर है, इसे रख सकते हैं।
+🟡 This number is average.|🟡 यह नंबर सामान्य है।
+⚠️ You may consider a new number.|⚠️ नया नंबर लेने पर विचार करें।
+Your Action Plan|आपको क्या करना है
+Keep this number. It is working in your favour.|यह नंबर रखें, यह आपके पक्ष में है।
+You may keep this number. Change it only if you face repeated obstacles.|यह नंबर रख सकते हैं। बार-बार रुकावट आए तभी बदलें।
+We suggest moving to a new number when convenient.|सुविधा होने पर नया नंबर लेने की सलाह है।
+Pick a new number using the checklist in this report, and let us compare your choices.|इस रिपोर्ट की सूची से नया नंबर चुनें, और अपने विकल्प हमसे जँचवाएँ।
+Please Note|ध्यान दें
+For a new number, look for a total of 1, 3, 5 or 6.|नया नंबर लेते समय कुल अंक 1, 3, 5 या 6 देखें।
+The score is this app's own estimate. Numerology is a traditional belief, not a guarantee.|स्कोर इस ऐप का अपना अनुमान है। अंक ज्योतिष पारंपरिक मान्यता है, गारंटी नहीं।
+Please enter a 10-digit mobile number.|10 अंकों का मोबाइल नंबर लिखें।
+Full report|पूरी रिपोर्ट
+The top numbers score equally. Either one can be chosen.|ऊपर के नंबरों का स्कोर बराबर है, कोई भी चुन सकते हैं।
+Please enter 2 to 5 different numbers.|2 से 5 अलग नंबर लिखें।
+Sun|सूर्य
+Moon|चंद्र
+Jupiter|गुरु
+Rahu|राहु
+Mercury|बुध
+Venus|शुक्र
+Ketu|केतु
+Saturn|शनि
+Mars|मंगल
+Leadership, confidence and initiative|नेतृत्व, आत्मविश्वास और पहल
+Emotion, cooperation and imagination|भावना, सहयोग और कल्पना
+Knowledge, growth and respect|ज्ञान, तरक़्क़ी और सम्मान
+Sudden change, hard work and original thinking|अचानक बदलाव, मेहनत और अलग सोच
+Business, communication and speed|व्यापार, बातचीत और तेज़ी
+Love, comfort and attraction|प्रेम, सुख-सुविधा और आकर्षण
+Deep thinking, spirituality and research|गहरी सोच, अध्यात्म और शोध
+Discipline, delay and big responsibility|अनुशासन, देरी और बड़ी ज़िम्मेदारी
+Energy, courage and haste|ऊर्जा, साहस और जल्दबाज़ी
+Respect|सम्मान
+Emotion|भावना
+Knowledge|ज्ञान
+Change|बदलाव
+Business|व्यापार
+Love and comfort|प्रेम और सुख
+Spirituality|अध्यात्म
+Hard work|मेहनत
+Energy|ऊर्जा
+Confident, independent, likes to lead|आत्मविश्वासी, स्वतंत्र, नेतृत्व पसंद
+Emotional, calm, cooperative|भावुक, शांत, सहयोगी
+Wise, a good adviser, optimistic|समझदार, अच्छे सलाहकार, आशावादी
+Original thinker, hard working, stubborn|अलग सोच वाले, मेहनती, ज़िद्दी
+Sharp mind, friendly, likes change|तेज़ दिमाग, मिलनसार, बदलाव पसंद
+Attractive, fond of fine things, caring|आकर्षक, अच्छी चीज़ों के शौक़ीन, ध्यान रखने वाले
+Serious, a seeker, spiritual|गंभीर, खोजी, आध्यात्मिक
+Patient, disciplined, serious|धैर्यवान, अनुशासित, गंभीर
+Brave, energetic, quick-tempered|साहसी, ऊर्जावान, जल्दी ग़ुस्सा
+Leadership, government work, own business|नेतृत्व, सरकारी काम, अपना व्यापार
+Art, service, partnership|कला, सेवा, साझेदारी
+Education, advisory, management|शिक्षा, सलाह, प्रबंधन
+Technology, engineering, research|तकनीक, इंजीनियरिंग, शोध
+Business, marketing, media|व्यापार, मार्केटिंग, मीडिया
+Fashion, hotels, beauty, art|फ़ैशन, होटल, सौंदर्य, कला
+Research, astrology, analysis|शोध, ज्योतिष, विश्लेषण
+Administration, industry, law|प्रशासन, उद्योग, क़ानून
+Army, sports, land and property|सेना, खेल, ज़मीन-जायदाद
+Earns through own initiative|अपनी पहल से कमाई
+Income goes up and down|आमदनी घटती-बढ़ती रहती है
+Slow but steady progress|धीमी पर पक्की तरक़्क़ी
+Sudden gain or expense|अचानक लाभ या खर्च
+Good flow of money|धन का अच्छा प्रवाह
+Spends on comfort too|सुख-सुविधा पर खर्च
+Think carefully about money|पैसे के मामले में सोच-समझकर
+Late but big success|देर से पर बड़ी सफलता
+Good income through hard work|मेहनत से अच्छी कमाई
+Avoid ego in relationships|रिश्तों में अहंकार से बचें
+Deeply attached, easily hurt|गहरा लगाव, जल्दी आहत
+Respects family|परिवार का सम्मान
+Avoid misunderstandings|ग़लतफ़हमी से बचें
+Friendly, but needs patience|मिलनसार, पर धैर्य ज़रूरी
+Values love and family|प्रेम और परिवार को महत्व
+Talk openly|खुलकर बात करें
+Loyal, shows little emotion|वफ़ादार, भावनाएँ कम जताते हैं
+Control your anger|ग़ुस्से पर काबू रखें
+Sunday|रविवार
+Monday|सोमवार
+Tuesday|मंगलवार
+Wednesday|बुधवार
+Thursday|गुरुवार
+Friday|शुक्रवार
+Saturday|शनिवार
+Golden|सुनहरा
+White|सफ़ेद
+Yellow|पीला
+Blue|नीला
+Green|हरा
+Pink|गुलाबी
+Light green|हल्का हरा
+Dark blue|गहरा नीला
+Red|लाल
+Decision making and identity|निर्णय क्षमता और पहचान
+Imagination and warmth|कल्पना और अपनापन
+Advice and respect|सलाह और सम्मान
+Original thinking and courage|अलग सोच और साहस
+Communication and calculation|बातचीत और हिसाब-किताब
+Charm and comfort|आकर्षण और सुख
+Intuition and research|अंतर्ज्ञान और शोध
+Discipline and stability|अनुशासन और स्थिरता
+Courage and drive|साहस और जोश
+Ego, deciding alone|अहंकार, अकेले फ़ैसला
+Mood swings|मन का उतार-चढ़ाव
+Too much preaching, over-confidence|ज़्यादा उपदेश, अति-आत्मविश्वास
+Confusion and sudden blocks|उलझन और अचानक रुकावट
+Restlessness, frequent changes|बेचैनी, बार-बार बदलाव
+Overspending|फ़िज़ूलखर्ची
+Loneliness, doubt|अकेलापन, शक
+Delay and pressure|देरी और दबाव
+Anger and quarrels|ग़ुस्सा और झगड़े
+Low confidence|आत्मविश्वास की कमी
+Difficulty showing feelings|भावनाएँ जताने में कठिनाई
+Lack of guidance|मार्गदर्शन की कमी
+Weak planning|योजना में कमज़ोरी
+Weak coordination and communication|तालमेल और बातचीत में कमज़ोरी
+Less comfort felt at home|घर में सुख की कमी
+Lack of depth and patience|गहराई और धैर्य की कमी
+Weak money management|धन प्रबंधन में कमज़ोरी
+Low initiative and energy|पहल और ऊर्जा की कमी
+Offer water to the Sun|सूर्य को जल चढ़ाएँ
+Respect your mother; donate milk on Monday|माँ का सम्मान करें; सोमवार को दूध दान करें
+Donate something yellow on Thursday|गुरुवार को पीली वस्तु दान करें
+Help someone in need|ज़रूरतमंद की मदद करें
+Donate green moong on Wednesday|बुधवार को हरी मूंग दान करें
+Donate something white on Friday|शुक्रवार को सफ़ेद वस्तु दान करें
+Give roti to a dog|कुत्ते को रोटी दें
+Donate sesame or oil on Saturday|शनिवार को तिल या तेल दान करें
+Donate jaggery on Tuesday|मंगलवार को गुड़ दान करें
+pause and reset|ठहरकर नई शुरुआत
+leadership, government work, getting noticed|नेतृत्व, सरकारी काम, पहचान बनाना
+teamwork, art, public dealing|टीम वर्क, कला, लोगों से जुड़ा काम
+study, advice, teaching, management|पढ़ाई, सलाह, शिक्षण, प्रबंधन
+technology, research, new methods|तकनीक, शोध, नए तरीके
+business, sales, communication|व्यापार, बिक्री, बातचीत
+beauty, comfort, family, creative work|सौंदर्य, सुख, परिवार, रचनात्मक काम
+research, spirituality, analysis|शोध, अध्यात्म, विश्लेषण
+discipline, long-term work, administration|अनुशासन, लंबे काम, प्रशासन
+energy, sports, property, action|ऊर्जा, खेल, प्रॉपर्टी, सक्रियता
+delay, weak results|देरी, कमज़ोर परिणाम
+ego and deciding alone|अहंकार और अकेले फ़ैसला
+mood swings and overthinking|मन का उतार-चढ़ाव और ज़्यादा सोचना
+over-confidence and preaching|अति-आत्मविश्वास और उपदेश
+confusion and sudden changes|उलझन और अचानक बदलाव
+restlessness and haste|बेचैनी और जल्दबाज़ी
+overspending|फ़िज़ूलखर्ची
+doubt and loneliness|शक और अकेलापन
+delays and pressure|देरी और दबाव
+anger and quarrels|ग़ुस्सा और झगड़े
+Progress|तरक़्क़ी
+Money and comfort|धन और सुख
+Business gain|व्यापार में लाभ
+Mental stress|मानसिक तनाव
+Obstacles|रुकावटें
+Disputes|विवाद
+Struggle|संघर्ष
+Confident, independent and a natural leader. Ego or a quick temper may show.|
+Do not take money decisions out of emotion or worry.|भावना या चिंता में पैसे के फ़ैसले न लें।
+Income grows through your own effort; avoid spending to show off.|अपनी मेहनत से आमदनी बढ़ती है; दिखावे का खर्च न करें।
+Recognition through responsibility and leading from the front.|ज़िम्मेदारी लेकर आगे रहने से पहचान मिलती है।
+Listen instead of pushing your view.|अपनी बात थोपने के बजाय सुनें।
+Regular sunlight, exercise and eye check-ups.|धूप, व्यायाम और आँखों की नियमित जाँच।
+Offer water to the Sun in the morning; respect elders.|सुबह सूर्य को जल दें; बड़ों का सम्मान करें।
+Good for teamwork, art and people-facing work.|टीम वर्क, कला और लोगों से जुड़े काम के लिए अच्छा।
+Expect less, doubt less and talk openly.|उम्मीद और शक कम रखें, खुलकर बात करें।
+Sleep and drink enough water; if your mind feels heavy, talk to someone.|पूरी नींद लें, पानी पिएँ; मन भारी हो तो किसी से बात करें।
+Meditate; respect your mother and elderly women.|ध्यान करें; माँ और बुज़ुर्ग महिलाओं का सम्मान करें।
+Steady gains through planned saving.|योजना से बचत करने पर पक्का लाभ।
+Growth in study, advisory and management work.|पढ़ाई, सलाह और प्रबंधन के काम में तरक़्क़ी।
+Give time to family.|परिवार को समय दें।
+Eat a balanced diet and watch your weight.|संतुलित भोजन करें, वज़न पर ध्यान दें।
+Respect teachers; keep learning.|गुरुओं का सम्मान करें; सीखते रहें।
+Keep savings for sudden expenses; avoid speculation.|अचानक खर्च के लिए बचत रखें; सट्टे से बचें।
+Technology and new methods suit you; keep paperwork in order.|तकनीक और नए तरीके आपको जँचते हैं; काग़ज़ात ठीक रखें।
+Do not react before knowing the full matter.|पूरी बात जाने बिना प्रतिक्रिया न दें।
+Keep a fixed routine and stay away from intoxicants.|दिनचर्या तय रखें, नशे से दूर रहें।
+Keep home and workplace clean; put promises in writing.|घर और काम की जगह साफ़ रखें; वादे लिखकर करें।
+Keep dealings in writing; no hasty investments.|लेन-देन लिखकर करें; जल्दबाज़ी में निवेश न करें।
+Chances in business, writing, sales and communication.|व्यापार, लेखन, बिक्री और बातचीत के काम में अवसर।
+Speak gently and keep your word.|मीठा बोलें और वादा निभाएँ।
+Take screen breaks and practise deep breathing.|स्क्रीन से विराम लें, गहरी साँस का अभ्यास करें।
+Plant trees; think before you speak.|पेड़ लगाएँ; सोचकर बोलें।
+Set a limit on hobby and luxury spending.|शौक़ और ऐश के खर्च की सीमा तय करें।
+Art, design, service and beauty-related work.|कला, डिज़ाइन, सेवा और सौंदर्य से जुड़े काम।
+Avoid harsh words and pointless arguments.|कड़वे शब्द और बेकार बहस से बचें।
+Eat less sweet and fried food; keep clean.|मीठा और तला कम खाएँ; सफ़ाई रखें।
+Respect your life partner and women.|जीवनसाथी और महिलाओं का सम्मान करें।
+Verify before you trust.|भरोसा करने से पहले जाँचें।
+Research, analysis and overseas-linked work.|शोध, विश्लेषण और विदेश से जुड़े काम।
+Do not isolate yourself; share what you feel.|अकेले न पड़ें; मन की बात कहें।
+Yoga, walking and timely rest.|योग, सैर और समय पर आराम।
+Meditate; you may feed dogs.|ध्यान करें; कुत्तों को खाना खिला सकते हैं।
+Plan long term; keep loans limited.|लंबी योजना बनाएँ; कर्ज़ सीमित रखें।
+A lasting position through steady work.|लगातार काम से टिकाऊ पद।
+Be less dry and give time.|रूखापन कम करें, समय दें।
+Light exercise for bones and joints.|हड्डियों और जोड़ों के लिए हल्का व्यायाम।
+Help the needy and workers.|ज़रूरतमंदों और मज़दूरों की मदद करें।
+Do not buy or lend on impulse.|आवेश में ख़रीद या उधार न करें।
+Fast progress in goal-based work.|लक्ष्य वाले काम में तेज़ तरक़्क़ी।
+Do not decide in anger.|ग़ुस्से में फ़ैसला न लें।
+Play a sport or exercise; drive carefully.|खेलें या व्यायाम करें; गाड़ी सावधानी से चलाएँ।
+Put your energy into work; donate blood if you can.|ऊर्जा काम में लगाएँ; हो सके तो रक्तदान करें।`;
+const M={};D.split('\n').forEach(l=>{const[a,b]=l.split('|');if(b)M[a]=b});
+const low={};Object.keys(M).forEach(k=>low[k.toLowerCase()]=M[k]);
+const T=s=>{if(s==null)return s;const k=s.trim();if(!k)return s;if(M[k])return M[k];if(low[k.toLowerCase()])return low[k.toLowerCase()];let m;
+const R=[
+[/^Pair Details (\d) of 3$/,m=>'जोड़ों का विवरण '+m[1]+'/3'],[/^Pair (\d):\s+(\d\d)$/,m=>'जोड़ा '+m[1]+':  '+m[2]],
+[/^Digit (\d)$/,m=>'अंक '+m[1]],[/^(\d+) times?$/,m=>m[1]+' बार'],[/^(\d+) times? \(strong effect: (.+)\)$/,m=>m[1]+' बार (गहरा असर: '+T(m[2])+')'],[/^(\d+) time\(s\)$/,m=>m[1]+' बार'],
+[/^Option (\d)$/,m=>'विकल्प '+m[1]],[/^(\d{10})\s+\(score (\d+)\/10\)$/,m=>m[1]+'  (स्कोर '+m[2]+'/10)'],
+[/^(\d) — (.+)$/,m=>m[1]+' — '+T(m[2])],[/^(\d\d) — (.+)$/,m=>m[1]+' — '+T(m[2])],[/^(\d) \((.+)\)$/,m=>m[1]+' ('+T(m[2])+')'],
+[/^(.+?)\. This total is considered lucky\.$/,m=>T(m[1])+'। यह कुल अंक शुभ माना जाता है।'],[/^(.+?)\. This total is neutral, so use with care\.$/,m=>T(m[1])+'। यह कुल अंक सामान्य है, सोच-समझकर उपयोग करें।'],
+[/^(\d) and Mobile (\d)$/,m=>m[1]+' और मोबाइल '+m[2]],
+[/^(\w+) \+ (\w+)$/,m=>T(m[1])+' + '+T(m[2])],
+[/^Zero can weaken the strength of (\d) \((\w+)\)\.$/,m=>'शून्य, '+m[1]+' ('+T(m[2])+') की ताक़त कम कर सकता है।'],
+[/^(.+) \(doubled\)$/,m=>T(m[1])+' (दोगुना)'],
+[/^❌ (\d\d)(?:\s+\((\d+) times\))?$/,m=>'❌ '+m[1]+(m[2]?'  ('+m[2]+' बार)':'')],
+[/^A well-known bad pair, traditionally linked with (.+)\.$/,m=>'प्रसिद्ध अशुभ जोड़ा, परंपरा में इसे '+T(m[1])+' से जोड़ा जाता है।'],
+[/^(\w+) is doubled, so its difficult side becomes stronger\.$/,m=>T(m[1])+' दोगुना है, इसलिए इसका कठिन पक्ष बढ़ जाता है।'],
+[/^(\w+) and (\w+) are not considered friendly in numerology, so their energies pull against each other\.$/,m=>'अंक ज्योतिष में '+T(m[1])+' और '+T(m[2])+' मित्र नहीं माने जाते, इसलिए इनकी ऊर्जा आपस में टकराती है।'],
+[/^May bring (.+)\.$/,m=>T(m[1])+' की आशंका।'],
+[/^Lucky day: (\w+)\. A good day for important calls\.$/,m=>'शुभ दिन: '+T(m[1])+'। ज़रूरी कॉल के लिए अच्छा दिन।'],
+[/^A (.+) phone cover or wallpaper can be used\.$/,m=>T(m[1])+' रंग का फ़ोन कवर या वॉलपेपर रख सकते हैं।'],
+[/^Be careful of: (.+)\.$/,m=>'इनसे सावधान रहें: '+T(m[1])+'।'],
+[/^Missing (\d) \((.+)\): (.+)\.$/,m=>'अंक '+m[1]+' नहीं है ('+T(m[2])+'): '+T(m[3])+'।'],
+[/^(\d) repeats (\d+) times: adds (.+); watch for (.+)\.$/,m=>'अंक '+m[1]+' '+m[2]+' बार है: '+T(m[3])+' बढ़ाता है; '+T(m[4])+' से सावधान रहें।'],
+[/^0 appears (\d+) time\(s\): it can weaken the digit next to it\.$/,m=>'0, '+m[1]+' बार है: यह पास के अंक को कमज़ोर कर सकता है।'],
+[/^Look for these pairs: (.+)\.$/,m=>'ये जोड़े देखें: '+m[1]+'।'],[/^Avoid these pairs: (.+)\.$/,m=>'इन जोड़ों से बचें: '+m[1]+'।'],
+[/^Bad Pairs \((\d+)\)$/,m=>'अशुभ जोड़े ('+m[1]+')'],
+[/^Ask your telecom company for: (.+)\.$/,m=>'टेलीकॉम कंपनी से ये नंबर माँगें: '+m[1]+'।'],
+[/^Make important calls on (\w+)\.$/,m=>'ज़रूरी कॉल '+T(m[1])+' को करें।'],
+[/^Use a (.+) phone cover or wallpaper\.$/,m=>T(m[1])+' रंग का फ़ोन कवर या वॉलपेपर रखें।'],
+[/^Score: (.+?)\s+·\s+Total: (\d)$/,m=>'स्कोर: '+m[1]+'  ·  कुल अंक: '+m[2]],
+[/^Lucky day: (.+?)\s+·\s+Colour: (.+)$/,m=>'शुभ दिन: '+T(m[1])+'  ·  रंग: '+T(m[2])],
+[/^❌ Bad pairs: (.+)$/,m=>'❌ अशुभ जोड़े: '+T(m[1])],
+[/^Score (\d+)\/10 · Total (\d)(?: \(needs care\))? · Good pairs (\d+) · Bad pairs (\d+)$/,m=>'स्कोर '+m[1]+'/10 · कुल '+m[2]+' · शुभ जोड़े '+m[3]+' · अशुभ जोड़े '+m[4]],
+[/^Please check: (.+) \(each number needs 10 digits\)\.$/,m=>'जाँचें: '+m[1]+' (हर नंबर 10 अंकों का हो)।'],
+[/^(.+)\.$/,m=>M[m[1]]||low[m[1].toLowerCase()]?T(m[1])+'।':null]];
+for(const[re,f]of R){m=k.match(re);if(m){const v=f(m);if(v!=null)return v}}
+if(k.includes('; ')){const p=k.split('; ');if(p.every(x=>low[x.replace(/\.$/,'').toLowerCase()]))return p.map(x=>T(x.replace(/\.$/,''))).join('; ')+(k.endsWith('.')?'।':'')}
+return s};
+window.mbT=T;
+window.mbHindi=el=>{if(window.MLANG!=='hi'||!el)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(n=>{const v=T(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v})};
+const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:0 0 12px';
+const draw=()=>{bar.textContent='';for(const[v,t]of[['hi','हिंदी'],['en','English']]){const on=window.MLANG===v,k=document.createElement('button');k.type='button';k.textContent=(on?'✓ ':'')+t;k.style.cssText='flex:1;margin:0;min-height:52px;border-radius:12px;font-size:19px;font-weight:700';k.style.setProperty('border','2px solid #ca196c','important');k.style.setProperty('background',on?'#ca196c':'#ffffff','important');k.style.setProperty('color',on?'#ffffff':'#ca196c','important');
+k.onclick=()=>{window.MLANG=v;draw();if(document.querySelector('#mbo .pg'))document.getElementById('mbb').click();if(document.querySelector('#mbco div'))document.getElementById('mbcb').click()};bar.append(k)}};
+draw();const n=document.getElementById('mbname');if(n)n.before(bar);
+const c=document.getElementById('mbcb');if(c)c.addEventListener('click',()=>setTimeout(()=>window.mbHindi(document.getElementById('mbco')),0));
 })();</script>
 <style media="print">#lock{display:none!important}</style><script>(()=>{const b=document.createElement('button');b.type='button';b.id='lock';b.textContent='🔒 लॉगआउट · Logout';b.dataset.g='home';b.onclick=()=>{try{sessionStorage.removeItem('va');sessionStorage.removeItem('vk')}catch(e){}location.hash='';location.reload()};document.querySelector('main').append(b)})();</script>
 <style id="hand">
@@ -2210,7 +2545,12 @@ function videoBanao(){
   timer=setInterval(()=>{const t=(performance.now()-t0)/1000;draw(Math.min(t,DUR));msg.textContent='🎬 Video बन रहा है… '+Math.min(100,Math.round(t/DUR*100))+'% · screen चालू रखें';if(t>=DUR){clearInterval(timer);rec.stop()}},33)})()}
 const box=document.createElement('div');box.id='hp';$('out').before(box);
 const clear=()=>{box.textContent=''};
-const render=()=>{clear();const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:8px 0';
+const lang=document.createElement('div');lang.id='rltop';lang.style.cssText='margin:0 0 14px';
+const langSync=()=>{lang.textContent='';const h=document.createElement('p');h.textContent='रिपोर्ट की भाषा · Report language';h.style.cssText='margin:0 0 6px;font-weight:700;text-align:center';const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';
+  for(const[v,t]of[['hi','हिंदी'],['en','English']]){const on=window.RL===v,k=document.createElement('button');k.type='button';k.textContent=(on?'✓ ':'')+t;k.style.cssText='flex:1;margin:0;min-height:52px;border-radius:12px;border:2px solid #ca196c;font-weight:700;font-size:18px;background:'+(on?'#ca196c':'#ffffff')+';color:'+(on?'#ffffff':'#ca196c');k.style.setProperty('background',on?'#ca196c':'#ffffff','important');k.style.setProperty('color',on?'#ffffff':'#ca196c','important');k.onclick=()=>{window.RL=v;langSync();if(window.HP&&box.children.length)render()};row.append(k)}
+  lang.append(h,row)};
+$('f').prepend(lang);
+const render=()=>{clear();langSync();const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:8px 0';
   for(const[v,t]of[['hi','हिंदी'],['en','English']]){const k=document.createElement('button');k.type='button';k.textContent=(window.RL===v?'✓ ':'')+t;k.style.cssText='flex:1;min-height:48px;border-radius:12px;border:2px solid #ca196c;font-weight:700;background:'+(window.RL===v?'#0057e3':'#ffffff')+';color:'+(window.RL===v?'#ffffff':'#0057e3');k.onclick=()=>{window.RL=v;render()};bar.append(k)}
   window.HP=build();const lk=dlBtn(()=>{const a=document.createElement('a');a.download='Lucky-card.png';a.href=window.LUCKY.toDataURL('image/png');a.click()});lk.textContent='📱 Lucky Card (Wallpaper)';const pb=dlBtn(()=>$('pdf').click()),sb=dlBtn(()=>{window.PDFLIST=build(true);$('pdf').click()});pb.textContent='⬇️ Premium Report (PDF)';sb.textContent='⚡ Short Report (PDF)';const po=dlBtn(()=>{const a=document.createElement('a');a.download='Naam-Poster.png';a.href=window.POSTER.toDataURL('image/png');a.click()});po.textContent='🖼️ Naam Poster (Frame)';const kb=dlBtn(()=>openBook());kb.textContent='📖 शाही किताब · Book View';const vb=dlBtn(videoBanao);vb.textContent='🎬 Video बनाओ (WhatsApp status)';const nm=$('name').value.trim(),ta=document.createElement('textarea');ta.rows=3;ta.placeholder='✉️ लिफ़ाफ़े में दीदी का संदेश (खाली छोड़ें तो शुभकामना जाएगी)';ta.value=window.DMSG&&window.DMSG.k===nm?window.DMSG.t:'';ta.oninput=()=>window.DMSG={k:nm,t:ta.value};box.append(bar,ta,kb,vb,pb,sb,lk,po,...window.HP);};
 const orig=$('f').onsubmit;
@@ -2220,17 +2560,18 @@ $('f').onsubmit=async e=>{e.preventDefault();clear();$('out').hidden=false;await
 $('out').hidden=true;box.scrollIntoView()};
 pages=()=>window.HP&&box.children.length?window.HP:build();
 $('rload').addEventListener('click',clear);
+langSync();
 function mobilePages(body){
-  const M_=window.MOB,by=$('by').value||'Kommal N Aggarwal',ph=$('phone').value||'8373931251';
+  const L=(e,h)=>window.MLANG==='hi'?h:e;const M_=window.MOB,by=$('by').value||'Kommal N Aggarwal',ph=$('phone').value||'8373931251';
   const t=(x,v,X,Y,size,col,max=W-200)=>{x.textAlign='center';x.textBaseline='top';x.fillStyle=col;x.font=FN(size);while(x.measureText(v).width>max&&size>16){size-=2;x.font=FN(size)}x.fillText(v,X,Y);x.textAlign='left'};
   const dark=()=>{const[c,x]=sheet(1754);return[c,x]};
-  const[cv,x]=dark();x.drawImage(LOGO,170,110,900,900);t(x,'Mobile Numerology Report',W/2,1090,64,INK);t(x,M_.name||M_.d,W/2,1200,56,INK);t(x,'Mobile: '+M_.d+(M_.dmy?'   ·   DOB: '+M_.dmy:''),W/2,1300,38,INK);t(x,'Prepared by '+by,W/2,1480,44,INK);t(x,ph,W/2,1555,38,INK);
-  const[s1,y]=sheet(1754),col=M_.sc>=7?'#1f7a3a':M_.sc>=5?'#1b1b8c':'#c0621b';t(y,'Your Mobile Number at a Glance',W/2,110,62,INK);t(y,M_.d.slice(0,5)+' '+M_.d.slice(5),W/2,230,90,INK);
+  const[cv,x]=dark();x.drawImage(LOGO,170,110,900,900);t(x,L('Mobile Numerology Report','मोबाइल न्यूमेरोलॉजी रिपोर्ट'),W/2,1090,64,INK);t(x,M_.name||M_.d,W/2,1200,56,INK);t(x,L('Mobile: ','मोबाइल: ')+M_.d+(M_.dmy?L('   ·   DOB: ','   ·   जन्म तारीख: ')+M_.dmy:''),W/2,1300,38,INK);t(x,'Prepared by '+by,W/2,1480,44,INK);t(x,ph,W/2,1555,38,INK);
+  const[s1,y]=sheet(1754),col=M_.sc>=7?'#1f7a3a':M_.sc>=5?'#1b1b8c':'#c0621b';t(y,L('Your Mobile Number at a Glance','आपका मोबाइल नंबर एक नज़र में'),W/2,110,62,INK);t(y,M_.d.slice(0,5)+' '+M_.d.slice(5),W/2,230,90,INK);
   y.lineCap='round';y.lineWidth=44;y.strokeStyle='#dbe7ff';y.beginPath();y.arc(W/2,640,210,0,7);y.stroke();y.strokeStyle=col;y.beginPath();y.arc(W/2,640,210,-Math.PI/2,-Math.PI/2+2*Math.PI*M_.sc/10);y.stroke();y.lineCap='butt';
-  t(y,M_.sc+'/10',W/2,560,130,col);t(y,M_.sc>=7?'A good number — you can keep it':M_.sc>=5?'An average number':'Consider a new number',W/2,900,52,col);
-  [['Number Total',M_.r],['Famous Good Pairs',M_.gp],['Bad Pairs',M_.care.join(', ')||'None'],['Lucky Day',M_.day],['Lucky Colour',M_.col]].forEach(([k,v],i)=>{const Y=1015+i*108;y.fillStyle=INK;y.fillRect(130,Y+88,W-260,2);y.fillStyle=INK;y.textBaseline='top';y.font=FN(40);y.fillText(k,165,Y+20);y.textAlign='right';if(k==='Bad Pairs'&&M_.care.length)y.fillStyle='#c0261b';y.fillText(String(v),W-165,Y+20);y.fillStyle=INK;y.textAlign='left'});
-  t(y,'The score is our own estimate. Numerology is a traditional belief, not a guarantee.',W/2,1580,28,'#1b1b8c');
-  const[end,z]=dark();t(z,'ॐ',W/2,330,200,INK);t(z,'Thank You',W/2,640,88,INK);t(z,M_.name||M_.d,W/2,790,56,INK);t(z,'Prepared by '+by,W/2,1050,52,INK);t(z,ph,W/2,1140,60,INK);t(z,'viraatnumerologymagics.money',W/2,1250,36,INK);
+  t(y,M_.sc+'/10',W/2,560,130,col);t(y,M_.sc>=7?L('A good number — you can keep it','अच्छा नंबर — इसे रख सकते हैं'):M_.sc>=5?L('An average number','सामान्य नंबर'):L('Consider a new number','नया नंबर लेने पर विचार करें'),W/2,900,52,col);
+  [['Number Total',M_.r],['Famous Good Pairs',M_.gp],['Bad Pairs',M_.care.join(', ')||'None'],['Lucky Day',M_.day],['Lucky Colour',M_.col]].forEach(([k,v],i)=>{const Y=1015+i*108;y.fillStyle=INK;y.fillRect(130,Y+88,W-260,2);y.fillStyle=INK;y.textBaseline='top';y.font=FN(40);y.fillText(L(k,{'Number Total':'नंबर का कुल अंक','Famous Good Pairs':'प्रसिद्ध शुभ जोड़े','Bad Pairs':'अशुभ जोड़े','Lucky Day':'शुभ दिन','Lucky Colour':'शुभ रंग'}[k]),165,Y+20);y.textAlign='right';if(k==='Bad Pairs'&&M_.care.length)y.fillStyle='#c0261b';y.fillText(window.MLANG==='hi'?window.mbT(String(v)):String(v),W-165,Y+20);y.fillStyle=INK;y.textAlign='left'});
+  t(y,L('The score is our own estimate. Numerology is a traditional belief, not a guarantee.','स्कोर हमारा अपना अनुमान है। अंक ज्योतिष पारंपरिक मान्यता है, गारंटी नहीं।'),W/2,1580,28,'#1b1b8c');
+  const[end,z]=dark();t(z,'ॐ',W/2,330,200,INK);t(z,L('Thank You','धन्यवाद'),W/2,640,88,INK);t(z,M_.name||M_.d,W/2,790,56,INK);t(z,'Prepared by '+by,W/2,1050,52,INK);t(z,ph,W/2,1140,60,INK);t(z,'viraatnumerologymagics.money',W/2,1250,36,INK);
   const list=[cv,s1,...body,end];cv.dark=end.dark=1;
   list.forEach((c,i)=>{if(c.dark||c.royal)return;const q=c.getContext('2d');q.font=FN(24);q.fillStyle=INK;q.textBaseline='top';q.textAlign='left';q.fillText('Prepared by '+by+'  ·  '+ph,L,c.height-76);q.textAlign='right';q.fillText((i+1)+' / '+list.length,W-L,c.height-76);q.textAlign='left'});
   return window.FEST.stamp(list)}
@@ -2251,7 +2592,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v85</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v87</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
