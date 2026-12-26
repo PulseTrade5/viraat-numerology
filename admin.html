@@ -1364,10 +1364,28 @@ const GOOD=['15','51','56','65','13','31','35','53'];
 // totals 1,3,5,6 that do not clash with the birth numbers
 const totalsFor=dob=>{const all=[1,3,5,6];if(!dob)return all;const bn=[root(+dob.slice(8)),root([...dob.replace(/-/g,'')].reduce((t,x)=>t+ +x,0))],safe=all.filter(x=>x===5||!bn.some(b=>relOf(b,x)==='hard'));return safe.length?safe:all};
 const rate=d=>{const n=[...d].map(Number),r=root(n.reduce((t,x)=>t+x,0));let gp=0,bp=0,cl=0;for(let i=0;i<9;i++){const a=n[i],b=n[i+1],k=''+a+b;if(P[k])GOOD.includes(k)?gp++:bp++;else if(a&&b&&k!=='95'&&k!=='59'&&relOf(a,b)==='hard')cl++}
-return{d,r,gp,bp,sc:Math.max(1,Math.min(10,Math.floor(5+(totalsFor(g('mbd').value).includes(r)?2:-1)+gp-bp-cl/2-(n.filter(x=>!x).length>1?1:0))))}};
+return{d,r,gp,bp,sc:Math.max(1,Math.min(10,Math.floor(5+(totalsFor(g('mbd').value).includes(r)?2:-1)+gp-bp-cl/2-(n.filter(x=>!x).length>1?1:0)-(n.some(x=>n.filter(y=>y===x).length>4)?3:0))))}};
 const cmp=document.createElement('div');cmp.className=box.className;cmp.dataset.g='mob';
 cmp.innerHTML='<h3>⚖️ Compare Numbers</h3><p>Type 2 to 5 numbers, one on each line.</p><textarea id="mbcn" rows="5" inputmode="numeric" style="width:100%;box-sizing:border-box;font-size:18px;padding:10px;border-radius:10px;border:1px solid #c2477f" placeholder="9876543210"></textarea><button type="button" id="mbcb">Compare</button><div id="mbco"></div>';
 box.after(cmp);
+const mc=document.createElement('div');mc.className=box.className;mc.dataset.g='mob';
+mc.innerHTML='<h3>👥 Saved Mobile Clients</h3><button type="button" id="mcsave">💾 Save This Client</button><p id="mcmsg"></p><input id="mcq" placeholder="Search name or number" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border-radius:10px;border:1px solid #c2477f"><div id="mclist"></div>';
+cmp.after(mc);
+const mcGet=()=>{try{const a=JSON.parse(localStorage.getItem('mobClients')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const mcPut=a=>{try{localStorage.setItem('mobClients',JSON.stringify(a));return true}catch(e){return false}};
+const mcShow=()=>{const q=g('mcq').value.trim().toLowerCase(),l=g('mclist');l.textContent='';
+const all=mcGet().filter(r=>(r.name+' '+r.no).toLowerCase().includes(q));
+if(!all.length){l.textContent=q?'No match.':'No saved client yet.';return}
+all.forEach(r=>{const row=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');row.style.cssText='display:flex;gap:8px;margin-top:8px';open.type=del.type='button';open.style.cssText='flex:1;text-align:left';
+open.textContent=(r.name||'No name')+' · '+r.no+(r.dob?' · '+r.dob.split('-').reverse().join('/'):'');del.textContent='✕';
+open.onclick=()=>{g('mbname').value=r.name;g('mbn').value=r.no;g('mbd').value=r.dob;g('mbg').value=r.gn;g('mbb').click();g('mbo').scrollIntoView()};
+del.onclick=()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Delete?';return}mcPut(mcGet().filter(x=>x.id!==r.id));mcShow()};
+row.append(open,del);l.append(row)})};
+g('mcsave').onclick=()=>{const no=g('mbn').value.replace(/\D/g,'').slice(-10),name=g('mbname').value.trim(),m=g('mcmsg');
+if(no.length!==10){m.textContent='Enter the 10-digit mobile number above first.';return}
+const id=no+'|'+name.toLowerCase(),a=mcGet().filter(x=>x.id!==id);a.unshift({id,no,name,dob:g('mbd').value,gn:g('mbg').value});
+m.textContent=mcPut(a)?'Saved ✓':'Could not save on this phone.';mcShow()};
+g('mcq').oninput=mcShow;mcShow();
 g('mbcb').onclick=()=>{const o=g('mbco');o.textContent='';const E=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 const lines=g('mbcn').value.split(/[\n,;]+/).map(x=>x.replace(/\D/g,'')).filter(Boolean);
 const bad=lines.filter(x=>x.length!==10&&!(x.length===12&&x.startsWith('91'))&&!(x.length===11&&x[0]==='0'));
@@ -1384,6 +1402,7 @@ g('mbb').onclick=()=>{const o=g('mbo');o.textContent='';
 const E=(t,text,cls)=>{const e=document.createElement(t);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const d=g('mbn').value.replace(/\D/g,'').slice(-10);
 if(d.length!==10){o.append(E('p','Please enter a 10-digit mobile number.'));return}
+{const v=g('mbd').value,t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);if(v&&(v>t||v<'1900-01-01')){o.append(E('p',window.MLANG==='hi'?'जन्म तारीख सही भरें (आज के बाद की नहीं)।':'Please enter a correct date of birth (not in the future).'));return}}
 const page=title=>{const s=E('section',null,'pg');s.append(E('h3',title));o.append(s);return s};
 const kv=(p,k,v,box)=>{const r=E('p',null,'kv');r.append(E('span',k,'k'),E('span',':'),E('span',String(v).replace(/^[a-z]/,c=>c.toUpperCase()),box?'bx':null));p.append(r)};
 const stars=(p,list)=>{const u=E('ul');list.forEach(t=>u.append(E('li',t)));p.append(u)};
@@ -1530,7 +1549,7 @@ p=page('Calculations');let v=sum;p.append(E('p',n.join(' + ')+' = '+sum));while(
 if(dob){const a=[...dob.replace(/-/g,'')],t=add(a);sub(p,'Date of Birth');kv(p,'Mulank',dob.slice(8)+' = '+mu);kv(p,'Bhagyank',a.join(' + ')+' = '+t+' = '+bh)}
 if(words.length){sub(p,'Name (Chaldean)');words.forEach(([w,t])=>kv(p,w,t));kv(p,'Name Number',nameAll+' = '+root(nameAll))}else if(name)p.append(E('p','Write the name in English letters to see the name number.'));
 
-const clash=care.length-bp;const sc=Math.max(1,Math.min(10,Math.floor(5+(want.includes(r)?2:-1)+gp-bp-clash/2-(c(0)>1?1:0))));
+const clash=care.length-bp;const many=n.some(x=>n.filter(y=>y===x).length>4),sc=Math.max(1,Math.min(10,Math.floor(5+(want.includes(r)?2:-1)+gp-bp-clash/2-(c(0)>1?1:0)-(many?3:0))));
 let best=[];{const opt=[];for(let e=11;e<100;e++){const a=Math.floor(e/10),z=e%10;if(!a||!z)continue;const m=d.slice(0,8)+a+z;if(m===d||!want.includes(root(add(m))))continue;const ks=[''+n[7]+a,''+a+z];if(ks.some(k=>P[k]&&!GOOD.includes(k)))continue;opt.push([ks.filter(k=>GOOD.includes(k)).length,m])}
 opt.sort((x,y)=>rate(y[1]).sc-rate(x[1]).sc||y[0]-x[0]);const strong=opt.filter(z=>rate(z[1]).sc>=7);best=strong.slice(0,3).map(z=>z[1]);
 if(sc<7){p=page('Choosing a New Number');stars(p,['Total of all digits should be '+want.join(', ')+'.','Look for these pairs: '+GOOD.join(', ')+'.','Avoid these pairs: '+Object.keys(P).filter(k=>!GOOD.includes(k)).join(', ')+'.','Avoid two or more zeros, and the same digit repeating many times.','Share 3 or 4 available numbers with us and we will compare them for you.']);
@@ -1542,7 +1561,7 @@ const w=E('button','💬 Send summary on WhatsApp');w.type='button';w.id='mbwa';
 if(!sun)card.insertBefore(E('p','For Sunshine Number, fill date of birth and gender.'),null);card.append(w);o.prepend(card)},0);
 p=page('Final Result');kv(p,'Score',sc+' / 10',true);kv(p,'Famous Good Pairs',gp);sub(p,'Bad Pairs ('+care.length+')');stars(p,care.length?care:['No bad pair in this number.']);
 p.append(E('p',sc>=7?'✅ This is a good number; you can keep it.':sc>=5?'🟡 This number is average.':'⚠️ You may consider a new number.'));
-sub(p,'How the Score Was Made');kv(p,'Starting score','5');kv(p,'Mobile total',want.includes(r)?'+2':'−1');kv(p,'Good pairs','+'+gp);kv(p,'Famous bad pairs','−'+bp);kv(p,'Planet clash pairs','−'+clash/2);if(c(0)>1)kv(p,'Two or more zeros','−1');kv(p,'Final score',sc+' / 10',true);p.append(E('p','Halves are rounded down. The score stays between 1 and 10.'));
+sub(p,'How the Score Was Made');kv(p,'Starting score','5');kv(p,'Mobile total',want.includes(r)?'+2':'−1');kv(p,'Good pairs','+'+gp);kv(p,'Famous bad pairs','−'+bp);kv(p,'Planet clash pairs','−'+clash/2);if(c(0)>1)kv(p,'Two or more zeros','−1');if(many)kv(p,window.MLANG==='hi'?'एक ही अंक 5 या ज़्यादा बार':'Same digit 5 or more times','−3');kv(p,'Final score',sc+' / 10',true);p.append(E('p','Halves are rounded down. The score stays between 1 and 10.'));
 p=page('Your Action Plan');p.dataset.short=1;
 const plan=[sc>=7?'Keep this number. It is working in your favour.':sc>=5?'You may keep this number. Change it only if you face repeated obstacles.':'We suggest moving to a new number when convenient.'];
 if(sc<5)plan.push(best.length?'Ask your telecom company for: '+best.join(', ')+'.':'Pick a few new numbers and let us compare them for you.');
@@ -2384,9 +2403,9 @@ const pb=document.createElement('button');pb.type='button';pb.textContent='🧹 
 const wb=document.createElement('button');wb.type='button';const WT='🗑️ सारे पुराने ग्राहक का डाटा मिटाओ';wb.textContent=WT;let wt;
 g('rmsg').before(wb);
 wb.onclick=()=>{if(!wb.dataset.sure){wb.dataset.sure=1;wb.textContent='पक्का? सब मिट जाएगा, फिर दबाओ';
-  [['clients','viraat-clients-backup.json'],['vaClients','client-diary.json']].forEach(([k,n])=>{const v=localStorage.getItem(k);if(!v||v==='[]')return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));a.download=n;document.body.append(a);a.click();a.remove()});
+  [['clients','viraat-clients-backup.json'],['vaClients','client-diary.json'],['mobClients','mobile-clients-backup.json']].forEach(([k,n])=>{const v=localStorage.getItem(k);if(!v||v==='[]')return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'application/json'}));a.download=n;document.body.append(a);a.click();a.remove()});
   wt=setTimeout(()=>{delete wb.dataset.sure;wb.textContent=WT},8000);return}
-  clearTimeout(wt);['clients','vaClients','vaDraft'].forEach(k=>localStorage.removeItem(k));location.reload()};g('je').onclick=()=>{window.JL='en';show()};
+  clearTimeout(wt);['clients','vaClients','vaDraft','mobClients'].forEach(k=>localStorage.removeItem(k));location.reload()};g('je').onclick=()=>{window.JL='en';show()};
 })();
 function bookViewer(){
   const D=window.BOOK,P=D.pages,$=i=>document.getElementById(i),E=D.en,T=(h,e)=>E?e:h;
@@ -2672,7 +2691,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v100</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v101</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
