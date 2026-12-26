@@ -1431,7 +1431,35 @@ for(const[t,v,note]of[['Birth Number',mu,'Represents your life path, personality
 if(dob||nameAll){p=page('Compatibility Analysis');const two=E('div',null,'two');p.append(two);
 for(const[t,v]of[['Birth Number',mu],['Destiny Number',bh],['Name Number',nameAll?root(nameAll):0]]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('p',v+' and Mobile '+r),E('span',({same:'Matching',good:'Friendly',mid:'Neutral',hard:'Needs care'})[(r===4||r===8)?'hard':relOf(v,r)],'bx'));two.append(x)}}
 
-p=page(r+' — '+PL_[r]);p.append(E('p',ME[r]+'. '+(good.includes(r)?'This total is considered lucky.':'This total is neutral, so use with care.')));
+const H=window.MLANG==='hi',L=(e,h)=>H?h:e,none=L('None','कोई नहीं'),list=a=>a.join(', ')||none;
+let want=good;
+if(dob){
+const bn=[...new Set([mu,bh])],no48=x=>x!==4&&x!==8,foe=[...new Set(bn.flatMap(x=>EN_[x]))].sort(),friend=x=>FR[x].filter(no48);
+p=page(L('Numerology Connections','अंक संबंध (Numerology Connections)'));
+for(const[lab,x]of[[L('Mulank','मूलांक'),mu],[L('Bhagyank','भाग्यांक'),bh]]){sub(p,lab+' '+x+' ('+PL_[x]+')');kv(p,L('Friendly Numbers','मित्र अंक'),list(friend(x)));kv(p,L('Enemy Numbers','शत्रु अंक'),list(EN_[x]))}
+sub(p,L('Both Together','दोनों मिलाकर'));
+kv(p,L('Common Friendly','दोनों के मित्र'),list(friend(mu).filter(x=>friend(bh).includes(x)&&!foe.includes(x))),true);
+kv(p,L('Combined Enemy','दोनों के शत्रु'),list(foe),true);
+p.append(E('p',L('4 and 8 are never shown as friendly or lucky numbers.','4 और 8 को कभी मित्र या शुभ अंक नहीं बताया जाता।')));
+p=page(L('How Often Each Digit Should Appear','कौन सा अंक कितनी बार हो'));
+const born=[...dob.replace(/-/g,'')].map(Number);
+p.append(E('p',L('Compared with the Lo Shu grid of your date of birth.','आपकी जन्म तारीख के लो शू ग्रिड से मिलान।')));
+for(let i=1;i<=9;i++){const g=born.filter(x=>x===i).length,max=(i===4||i===8)?0:(foe.includes(i)||g>1)?1:i===5?3:2,u=c(i);
+kv(p,L('Digit ','अंक ')+i,L('DOB: '+g+' · Mobile: '+u+' · Limit: '+(max||'avoid'),'जन्म तारीख: '+g+' · मोबाइल: '+u+' · सीमा: '+(max||'न लें'))+'  '+(u<=max?L('✅ OK','✅ ठीक'):L('⚠️ Too many','⚠️ ज़्यादा')))}
+p.append(E('p',L('This table is extra guidance. It does not change the score.','यह तालिका अतिरिक्त सलाह है। इससे स्कोर नहीं बदलता।')));
+const safe=good.filter(x=>!bn.some(b=>relOf(b,x)==='hard')),first=safe.filter(x=>bn.some(b=>['good','same'].includes(relOf(b,x)))),second=safe.filter(x=>!first.includes(x)),no=good.filter(x=>!safe.includes(x));
+if(safe.length)want=safe;
+p=page(L('Which Total Should You Take','कौन सा कुल अंक लें'));
+kv(p,L('First Choice','पहली पसंद'),list(first),true);kv(p,L('Second Choice','दूसरी पसंद'),list(second),true);
+kv(p,L('Avoid','इनसे बचें'),[...no,4,8].sort().join(', '),true);
+kv(p,L('Your Number Total','आपके नंबर का कुल'),r+' — '+(first.includes(r)?L('first choice','पहली पसंद'):second.includes(r)?L('second choice','दूसरी पसंद'):(no.includes(r)||r===4||r===8)?L('in the avoid list','बचने वाली सूची में'):L('not in the preferred totals','पसंदीदा अंकों में नहीं')));
+if(!safe.length)p.append(E('p',L('No total is free of clashes for this birth date. Please consult before choosing.','इस जन्म तारीख के लिए कोई कुल अंक बिना टकराव का नहीं है। चुनने से पहले सलाह लें।')));
+p=page(L('Phone Charging Direction','फ़ोन चार्ज करने की दिशा'));
+const DR=[,['North','उत्तर'],['South-West','दक्षिण-पश्चिम'],['East','पूर्व'],['South-East','दक्षिण-पूर्व'],['North or East','उत्तर या पूर्व'],['North-West','उत्तर-पश्चिम'],['West','पश्चिम'],['North-East','उत्तर-पूर्व'],['South','दक्षिण']];
+kv(p,L('Mulank','मूलांक'),mu);kv(p,L('Charge Towards','चार्ज करने की दिशा'),DR[mu][H?1:0],true);
+p.append(E('p',L('Keep the phone in this direction of the room while charging. This is a traditional belief.','चार्ज करते समय फ़ोन को कमरे की इस दिशा में रखें। यह पारंपरिक मान्यता है।')));
+}
+p=page(r+' — '+PL_[r]);p.append(E('p',ME[r]+'. '+(good.includes(r)?(want.includes(r)?'This total is considered lucky.':'This total is usually lucky, but it clashes with your birth numbers.'):'This total is neutral, so use with care.')));
 kv(p,'Nature',F[r][0]);kv(p,'Career',F[r][1]);kv(p,'Money',F[r][2]);kv(p,'Relationships',F[r][3]);kv(p,'Strength',G[r][0]);kv(p,'Caution',G[r][1]);
 
 p=page('Digits in Your Number');
@@ -1478,9 +1506,9 @@ if(dob){const a=[...dob.replace(/-/g,'')],t=add(a);sub(p,'Date of Birth');kv(p,'
 if(words.length){sub(p,'Name (Chaldean)');words.forEach(([w,t])=>kv(p,w,t));kv(p,'Name Number',nameAll+' = '+root(nameAll))}else if(name)p.append(E('p','Write the name in English letters to see the name number.'));
 
 const clash=care.length-bp;const sc=Math.max(1,Math.min(10,Math.floor(5+(good.includes(r)?2:-1)+gp-bp-clash/2-(c(0)>1?1:0))));
-let best=[];{const opt=[];for(let e=11;e<100;e++){const a=Math.floor(e/10),z=e%10;if(!a||!z)continue;const m=d.slice(0,8)+a+z;if(m===d||!good.includes(root(add(m))))continue;const ks=[''+n[7]+a,''+a+z];if(ks.some(k=>P[k]&&!GOOD.includes(k)))continue;opt.push([ks.filter(k=>GOOD.includes(k)).length,m])}
+let best=[];{const opt=[];for(let e=11;e<100;e++){const a=Math.floor(e/10),z=e%10;if(!a||!z)continue;const m=d.slice(0,8)+a+z;if(m===d||!want.includes(root(add(m))))continue;const ks=[''+n[7]+a,''+a+z];if(ks.some(k=>P[k]&&!GOOD.includes(k)))continue;opt.push([ks.filter(k=>GOOD.includes(k)).length,m])}
 opt.sort((x,y)=>rate(y[1]).sc-rate(x[1]).sc||y[0]-x[0]);const strong=opt.filter(z=>rate(z[1]).sc>=7);best=strong.slice(0,3).map(z=>z[1]);
-if(sc<7){p=page('Choosing a New Number');stars(p,['Total of all digits should be 1, 3, 5 or 6.','Look for these pairs: '+GOOD.join(', ')+'.','Avoid these pairs: '+Object.keys(P).filter(k=>!GOOD.includes(k)).join(', ')+'.','Avoid two or more zeros, and the same digit repeating many times.','Share 3 or 4 available numbers with us and we will compare them for you.']);
+if(sc<7){p=page('Choosing a New Number');stars(p,['Total of all digits should be '+want.join(', ')+'.','Look for these pairs: '+GOOD.join(', ')+'.','Avoid these pairs: '+Object.keys(P).filter(k=>!GOOD.includes(k)).join(', ')+'.','Avoid two or more zeros, and the same digit repeating many times.','Share 3 or 4 available numbers with us and we will compare them for you.']);
 if(strong.length){sub(p,'Examples');strong.slice(0,4).forEach((o_,i)=>kv(p,'Option '+(i+1),o_[1]+'  (score '+rate(o_[1]).sc+'/10)'));p.append(E('p','Availability depends on your telecom company.'))}}}
 window.MOB={d,r,sc,gp,bp,care:badTxt,name,dmy,mu,bh,day:F[lk][4],col:F[lk][5]};
 setTimeout(()=>{const word=sc>=7?'Good number':sc>=5?'Average number':'Change suggested';
@@ -1496,7 +1524,7 @@ if(sc<5)plan.push(best.length?'Ask your telecom company for: '+best.join(', ')+'
 plan.push('Make important calls on '+F[lk][4]+'.','Use a '+F[lk][5].toLowerCase()+' phone cover or wallpaper.');
 miss.slice(0,2).forEach(i=>plan.push(G[i][3]+'.'));
 setTimeout(()=>window.mbHindi&&window.mbHindi(o),5);
-stars(p,plan);sub(p,'Please Note');stars(p,['For a new number, look for a total of 1, 3, 5 or 6.','The score is this app\'s own estimate. Numerology is a traditional belief, not a guarantee.'])};
+stars(p,plan);sub(p,'Please Note');stars(p,['For a new number, look for a total of '+want.join(', ')+'.','The score is this app\'s own estimate. Numerology is a traditional belief, not a guarantee.'])};
 })();</script>
 <script id="mbhi">(()=>{
 window.MLANG='en';
@@ -1603,6 +1631,7 @@ You may keep this number. Change it only if you face repeated obstacles.|यह 
 We suggest moving to a new number when convenient.|सुविधा होने पर नया नंबर लेने की सलाह है।
 Pick a new number using the checklist in this report, and let us compare your choices.|इस रिपोर्ट की सूची से नया नंबर चुनें, और अपने विकल्प हमसे जँचवाएँ।
 Please Note|ध्यान दें
+This total is usually lucky, but it clashes with your birth numbers.|यह कुल अंक आम तौर पर शुभ है, पर आपके जन्म अंकों से टकराता है।
 For a new number, look for a total of 1, 3, 5 or 6.|नया नंबर लेते समय कुल अंक 1, 3, 5 या 6 देखें।
 The score is this app's own estimate. Numerology is a traditional belief, not a guarantee.|स्कोर इस ऐप का अपना अनुमान है। अंक ज्योतिष पारंपरिक मान्यता है, गारंटी नहीं।
 Please enter a 10-digit mobile number.|10 अंकों का मोबाइल नंबर लिखें।
@@ -1805,7 +1834,7 @@ const R=[
 [/^Digit (\d)$/,m=>'अंक '+m[1]],[/^(\d+) times?$/,m=>m[1]+' बार'],[/^(\d+) times? \(strong effect: (.+)\)$/,m=>m[1]+' बार (गहरा असर: '+T(m[2])+')'],[/^(\d+) time\(s\)$/,m=>m[1]+' बार'],
 [/^Option (\d)$/,m=>'विकल्प '+m[1]],[/^(\d{10})\s+\(score (\d+)\/10\)$/,m=>m[1]+'  (स्कोर '+m[2]+'/10)'],
 [/^(\d) — (.+)$/,m=>m[1]+' — '+T(m[2])],[/^(\d\d) — (.+)$/,m=>m[1]+' — '+T(m[2])],[/^(\d) \((.+)\)$/,m=>m[1]+' ('+T(m[2])+')'],
-[/^(.+?)\. This total is considered lucky\.$/,m=>T(m[1])+'। यह कुल अंक शुभ माना जाता है।'],[/^(.+?)\. This total is neutral, so use with care\.$/,m=>T(m[1])+'। यह कुल अंक सामान्य है, सोच-समझकर उपयोग करें।'],
+[/^(.+?)\. This total is usually lucky, but it clashes with your birth numbers\.$/,m=>T(m[1])+'। यह कुल अंक आम तौर पर शुभ है, पर आपके जन्म अंकों से टकराता है।'],[/^(.+?)\. This total is considered lucky\.$/,m=>T(m[1])+'। यह कुल अंक शुभ माना जाता है।'],[/^(.+?)\. This total is neutral, so use with care\.$/,m=>T(m[1])+'। यह कुल अंक सामान्य है, सोच-समझकर उपयोग करें।'],
 [/^(\d) and Mobile (\d)$/,m=>m[1]+' और मोबाइल '+m[2]],
 [/^(\w+) \+ (\w+)$/,m=>T(m[1])+' + '+T(m[2])],
 [/^Zero can weaken the strength of (\d) \((\w+)\)\.$/,m=>'शून्य, '+m[1]+' ('+T(m[2])+') की ताक़त कम कर सकता है।'],
@@ -1822,6 +1851,8 @@ const R=[
 [/^(\d) repeats (\d+) times: adds (.+); watch for (.+)\.$/,m=>'अंक '+m[1]+' '+m[2]+' बार है: '+T(m[3])+' बढ़ाता है; '+T(m[4])+' से सावधान रहें।'],
 [/^0 appears (\d+) time\(s\): it can weaken the digit next to it\.$/,m=>'0, '+m[1]+' बार है: यह पास के अंक को कमज़ोर कर सकता है।'],
 [/^Look for these pairs: (.+)\.$/,m=>'ये जोड़े देखें: '+m[1]+'।'],[/^Avoid these pairs: (.+)\.$/,m=>'इन जोड़ों से बचें: '+m[1]+'।'],
+[/^Total of all digits should be (.+)\.$/,m=>'सभी अंकों का जोड़ '+m[1].replace(/, (\d)$/,' या $1')+' होना चाहिए।'],
+[/^For a new number, look for a total of (.+)\.$/,m=>'नया नंबर लेते समय कुल अंक '+m[1].replace(/, (\d)$/,' या $1')+' देखें।'],
 [/^Bad Pairs \((\d+)\)$/,m=>'अशुभ जोड़े ('+m[1]+')'],
 [/^Ask your telecom company for: (.+)\.$/,m=>'टेलीकॉम कंपनी से ये नंबर माँगें: '+m[1]+'।'],
 [/^Make important calls on (\w+)\.$/,m=>'ज़रूरी कॉल '+T(m[1])+' को करें।'],
@@ -2605,7 +2636,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v92</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v93</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
