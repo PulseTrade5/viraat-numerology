@@ -1418,7 +1418,7 @@ if(name&&/^[a-z .]+$/i.test(name)){const V={};'AIJQY BKR CGLS DMT EHNX UVW OZ FP
 name.toUpperCase().split(/[ .]+/).filter(Boolean).forEach(w=>{const a=[...w].map(x=>V[x]),t=a.reduce((x,y)=>x+y,0);nameAll+=t;words.push([w,[...w].map((x,i)=>x+'='+a[i]).join(', ')+' = '+t])})}
 
 const lk=(dob?[mu,bh]:[r]).find(x=>x&&x!==4&&x!==8)||5;let p;
-let sun=0;const gn=g('mbg').value;if(dob&&gn){const[y,m,dd]=dob.split('-').map(Number),gy=(m===1||(m===2&&dd<4))?y-1:y,yr=root(add(String(gy)));sun=gn==='m'?root(((gy<2000?11:9)-yr+9)%9||9):root(yr+(gy<2000?4:6));if(sun===5)sun=gn==='m'?2:8}
+let sun=0;const gn=g('mbg').value;if(dob&&gn){const[y,m,dd]=dob.split('-').map(Number),gy=(m===1||(m===2&&dd<4))?y-1:y,ys=root(add(String(gy%100)));sun=gn==='m'?(((gy<2000?10:9)-ys+9)%9||9):root(ys+(gy<2000?5:6));if(sun===5)sun=gn==='m'?2:8}
 
 p=page(name||'Summary');kv(p,'Mobile Number',d);
 if(dob){kv(p,'DOB',dmy);kv(p,'Birth Number',mu);kv(p,'Destiny Number',bh);if(sun)kv(p,'Sunshine Number',sun)}
@@ -2168,7 +2168,7 @@ function build(short){
   const dmy=String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y,gen=$('gender').value.split(' · ').pop();
   const full=nameNum(name),first=nameNum(parts[0]),two=uniq([mu,bh]);
   const gy=(m===1||(m===2&&d<4))?y-1:y,yr=root(sum(gy)),male=/^Male/.test(gen),female=/^Female/.test(gen);
-  let kua=male?root(((gy<2000?11:9)-yr+9)%9||9):female?root(yr+(gy<2000?4:6)):0;if(kua===5)kua=male?2:8;
+  const ys=root(sum(gy%100));let kua=male?(((gy<2000?10:9)-ys+9)%9||9):female?root(ys+(gy<2000?5:6)):0;if(kua===5)kua=male?2:8;
   const good=[1,3,5,6],fav=n=>!N48(root(n))&&(n>9?FAV.includes(n):good.includes(n))?'Favourable':'Neutral';
   const comp=n=>{while(n>52)n=sum(n);return n},meaning=n=>n>9?CM[comp(n)].split('|'):NUM[n][0].replace('.','').split(', ');
   const P=[];
@@ -2605,7 +2605,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v91</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v92</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
