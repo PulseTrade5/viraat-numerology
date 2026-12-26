@@ -1400,18 +1400,18 @@ let nameAll=0;const words=[];
 if(name&&/^[a-z .]+$/i.test(name)){const V={};'AIJQY BKR CGLS DMT EHNX UVW OZ FP'.split(' ').forEach((q,i)=>[...q].forEach(x=>V[x]=i+1));
 name.toUpperCase().split(/[ .]+/).filter(Boolean).forEach(w=>{const a=[...w].map(x=>V[x]),t=a.reduce((x,y)=>x+y,0);nameAll+=t;words.push([w,[...w].map((x,i)=>x+'='+a[i]).join(', ')+' = '+t])})}
 
-let p=page('Personal Details');kv(p,'Name',name||'Not provided');kv(p,'Mobile Number',d);kv(p,'Date of Birth',dmy||'Not provided');
+const lk=(r===4||r===8)?((mu&&mu!==4&&mu!==8)?mu:5):r;let p;
 
-p=page(name||'Summary');
+p=page(name||'Summary');kv(p,'Mobile Number',d);
 if(dob){kv(p,'DOB',dmy);kv(p,'Birth Number',mu);kv(p,'Destiny Number',bh)}
 kv(p,'Mobile Total',r+' ('+PL_[r]+')');if(nameAll)kv(p,'Name Number',root(nameAll));
-kv(p,'Lucky Day',F[r][4]);kv(p,'Lucky Colour',F[r][5]);kv(p,'Compound',sum,true);
+kv(p,'Lucky Day',F[lk][4]);kv(p,'Lucky Colour',F[lk][5]);kv(p,'Compound',sum,true);
 
 p=page('Core Numbers');const cols=E('div',null,'cols');p.append(cols);
 for(const[t,v,note]of[['Mulank',mu,'Birth day'],['Bhagyank',bh,'Full date of birth'],['Mobile',r,'Total of 10 digits']]){if(!v)continue;const x=E('div');x.append(E('h4',t),E('b',String(v)),E('p',note));cols.append(x)}
 
 if(dob||nameAll){p=page('Compatibility Analysis');const two=E('div',null,'two');p.append(two);
-for(const[t,v]of[['Birth Number',mu],['Destiny Number',bh],['Name Number',nameAll?root(nameAll):0]]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('p',v+' and Mobile '+r),E('span',({same:'Matching',good:'Friendly',mid:'Neutral',hard:'Needs care'})[relOf(v,r)],'bx'));two.append(x)}}
+for(const[t,v]of[['Birth Number',mu],['Destiny Number',bh],['Name Number',nameAll?root(nameAll):0]]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('p',v+' and Mobile '+r),E('span',({same:'Matching',good:'Friendly',mid:'Neutral',hard:'Needs care'})[(r===4||r===8)?'hard':relOf(v,r)],'bx'));two.append(x)}}
 
 p=page(r+' — '+PL_[r]);p.append(E('p',ME[r]+'. '+(good.includes(r)?'This total is considered lucky.':'This total is neutral, so use with care.')));
 kv(p,'Nature',F[r][0]);kv(p,'Career',F[r][1]);kv(p,'Money',F[r][2]);kv(p,'Relationships',F[r][3]);kv(p,'Strength',G[r][0]);kv(p,'Caution',G[r][1]);
@@ -1438,7 +1438,7 @@ p=page('Each Digit Explained');
 for(let x=0;x<=9;x++){if(!c(x))continue;sub(p,(x?x+' – '+PL_[x]:'0 – Zero')+'  ('+c(x)+' time'+(c(x)>1?'s':'')+')');kv(p,'Useful For',U[x][0]);kv(p,'Watch Out',U[x][1])}
 p=page('What This Number Is Good For');
 kv(p,'Best For',F[r][1]);kv(p,'Also Helps',U[r][0]);kv(p,'Money',EN[r][1]);kv(p,'Career',EN[r][2]);kv(p,'Relationships',EN[r][3]);kv(p,'Health Habit',EN[r][4]);kv(p,'Remedy',EN[r][5]);
-sub(p,'Daily Use Tips');stars(p,['Lucky day: '+F[r][4]+'. A good day for important calls.','A '+F[r][5].toLowerCase()+' phone cover or wallpaper can be used.','Be careful of: '+U[r][1]+'.']);
+sub(p,'Daily Use Tips');stars(p,['Lucky day: '+F[lk][4]+'. A good day for important calls.','A '+F[lk][5].toLowerCase()+' phone cover or wallpaper can be used.','Be careful of: '+U[r][1]+'.']);
 p=page('Last Digits');kv(p,'Last Digit',n[9]?n[9]+' — '+ME[n[9]]:'0 — stillness, emptiness');kv(p,'Last 4 Digits',d.slice(6)+' = '+root(add(d.slice(6))));
 const h1=root(add(d.slice(0,5))),h2=root(add(d.slice(5)));kv(p,'First Half',h1+' ('+K[h1]+')');kv(p,'Second Half',h2+' ('+K[h2]+')');
 
@@ -1455,7 +1455,7 @@ if(words.length){sub(p,'Name (Chaldean)');words.forEach(([w,t])=>kv(p,w,t));kv(p
 const sc=Math.max(1,Math.min(10,5+(good.includes(r)?2:-1)+gp-bp-(c(0)>1?1:0)));
 {const opt=[];for(let e=11;e<100;e++){const a=Math.floor(e/10),z=e%10;if(!a||!z)continue;const m=d.slice(0,8)+a+z;if(m===d||!good.includes(root(add(m))))continue;const ks=[''+n[7]+a,''+a+z];if(ks.some(k=>P[k]&&!GOOD.includes(k)))continue;opt.push([ks.filter(k=>GOOD.includes(k)).length,m])}
 opt.sort((x,y)=>y[0]-x[0]);if(sc<7&&opt.length){p=page('Better Number Ideas');opt.slice(0,6).forEach((o_,i)=>kv(p,'Option '+(i+1),o_[1]+'  (total '+root(add(o_[1]))+')'));p.append(E('p','Only the last 2 digits are changed. Availability depends on your telecom company.'))}}
-window.MOB={d,r,sc,gp,bp,name,dmy,mu,bh,day:F[r][4],col:F[r][5]};
+window.MOB={d,r,sc,gp,bp,name,dmy,mu,bh,day:F[lk][4],col:F[lk][5]};
 p=page('Final Result');kv(p,'Score',sc+' / 10',true);kv(p,'Famous Good Pairs',gp);kv(p,'Famous Bad Pairs',bp);
 p.append(E('p',sc>=7?'✅ This is a good number; you can keep it.':sc>=5?'🟡 This number is average.':'⚠️ You may consider a new number.'));
 stars(p,['For a new number, look for a total of 1, 3, 5 or 6.','The score is this app\'s own estimate. Numerology is a traditional belief, not a guarantee.'])};
