@@ -1353,7 +1353,7 @@ if(a==='form'||a==='make'||b.id==='rload')open_('form');if(a==='rec')open_('recs
 <script>(()=>{
 const main=document.querySelector('main'),g=i=>document.getElementById(i);
 const box=document.createElement('div');box.className='c';box.dataset.g='mob';
-box.innerHTML='<h2>📲 Mobile Numerology</h2><input id="mbname" placeholder="Name in English" style="margin-bottom:8px"><input id="mbn" inputmode="tel" placeholder="Client mobile number"><label for="mbd">Date of birth</label><input id="mbd" type="date" min="1900-01-01"><button type="button" id="mbb">Analyse</button><div id="mbo"></div>';
+box.innerHTML='<h2>📲 Mobile Numerology</h2><input id="mbname" placeholder="Name in English" style="margin-bottom:8px"><input id="mbn" inputmode="tel" placeholder="Client mobile number"><label for="mbd">Date of birth</label><input id="mbd" type="date" min="1900-01-01"><label for="mbg">Gender (needed for Sunshine Number)</label><select id="mbg"><option value="">Select gender</option><option value="m">Male</option><option value="f">Female</option></select><button type="button" id="mbb">Analyse</button><div id="mbo"></div>';
 main.append(box);
 const t=document.createElement('button');t.type='button';t.id='mobtile';t.innerHTML='<b>📲</b>मोबाइल न्यूमेरोलॉजी';g('dash').append(t);
 t.onclick=()=>{main.dataset.v='mob';location.hash='mob'};
@@ -1418,14 +1418,15 @@ if(name&&/^[a-z .]+$/i.test(name)){const V={};'AIJQY BKR CGLS DMT EHNX UVW OZ FP
 name.toUpperCase().split(/[ .]+/).filter(Boolean).forEach(w=>{const a=[...w].map(x=>V[x]),t=a.reduce((x,y)=>x+y,0);nameAll+=t;words.push([w,[...w].map((x,i)=>x+'='+a[i]).join(', ')+' = '+t])})}
 
 const lk=(r===4||r===8)?((mu&&mu!==4&&mu!==8)?mu:5):r;let p;
+let sun=0;const gn=g('mbg').value;if(dob&&gn){const[y,m,dd]=dob.split('-').map(Number),gy=(m===1||(m===2&&dd<4))?y-1:y,yr=root(add(String(gy)));sun=gn==='m'?root(((gy<2000?11:9)-yr+9)%9||9):root(yr+(gy<2000?4:6));if(sun===5)sun=gn==='m'?2:8}
 
 p=page(name||'Summary');kv(p,'Mobile Number',d);
-if(dob){kv(p,'DOB',dmy);kv(p,'Birth Number',mu);kv(p,'Destiny Number',bh)}
+if(dob){kv(p,'DOB',dmy);kv(p,'Birth Number',mu);kv(p,'Destiny Number',bh);if(sun)kv(p,'Sunshine Number',sun)}
 kv(p,'Mobile Total',r+' ('+PL_[r]+')');if(nameAll)kv(p,'Name Number',root(nameAll));
 kv(p,'Lucky Day',F[lk][4]);kv(p,'Lucky Colour',F[lk][5]);kv(p,'Compound',sum,true);
 
 p=page('Core Numbers');const core=E('div',null,'two');core.dataset.s='core';p.append(core);
-for(const[t,v,note]of[['Birth Number',mu,'Represents your life path, personality traits, and the journey you’re destined to take'],['Destiny Number',bh,'Indicates your destiny, purpose in life and the opportunities you’ll encounter'],['Mobile Number Total',r,'The total of your 10 digits, showing the energy your number carries']]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('b',String(v)),E('p',note));core.append(x)}
+for(const[t,v,note]of[['Birth Number',mu,'Represents your life path, personality traits, and the journey you’re destined to take'],['Destiny Number',bh,'Indicates your destiny, purpose in life and the opportunities you’ll encounter'],['Sunshine Number',sun,'Used to determine favorable directions and personal energy flow'],['Mobile Number Total',r,'The total of your 10 digits, showing the energy your number carries']]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('b',String(v)),E('p',note));core.append(x)}
 
 if(dob||nameAll){p=page('Compatibility Analysis');const two=E('div',null,'two');p.append(two);
 for(const[t,v]of[['Birth Number',mu],['Destiny Number',bh],['Name Number',nameAll?root(nameAll):0]]){if(!v)continue;const x=E('div',null,'frame');x.append(E('h4',t),E('p',v+' and Mobile '+r),E('span',({same:'Matching',good:'Friendly',mid:'Neutral',hard:'Needs care'})[(r===4||r===8)?'hard':relOf(v,r)],'bx'));two.append(x)}}
@@ -1485,7 +1486,7 @@ window.MOB={d,r,sc,gp,bp,care:badTxt,name,dmy,mu,bh,day:F[lk][4],col:F[lk][5]};
 setTimeout(()=>{const word=sc>=7?'Good number':sc>=5?'Average number':'Change suggested';
 const card=E('section',null,'pg');card.id='mbsum';card.append(E('h3',word),E('p','Score: '+sc+' / 10  ·  Total: '+r),E('p','Lucky day: '+F[lk][4]+'  ·  Colour: '+F[lk][5]),Object.assign(E('p','❌ Bad pairs: '+(badTxt.join(', ')||'None')),{id:'mbbad'}));
 const w=E('button','💬 Send summary on WhatsApp');w.type='button';w.id='mbwa';w.onclick=()=>open('https://wa.me/91'+d+'?text='+encodeURIComponent('Namaste'+(name?' '+name:'')+',\nYour mobile numerology summary\nNumber: '+d+'\nScore: '+sc+'/10 - '+word+'\nLucky day: '+F[lk][4]+'\nLucky colour: '+F[lk][5]+'\nBad pairs: '+(badTxt.join(', ')||'None')+'\n- Virat Numerology Magic'),'_blank');
-card.append(w);o.prepend(card)},0);
+if(!sun)card.insertBefore(E('p','For Sunshine Number, fill date of birth and gender.'),null);card.append(w);o.prepend(card)},0);
 p=page('Final Result');kv(p,'Score',sc+' / 10',true);kv(p,'Famous Good Pairs',gp);sub(p,'Bad Pairs ('+care.length+')');stars(p,care.length?care:['No bad pair in this number.']);
 p.append(E('p',sc>=7?'✅ This is a good number; you can keep it.':sc>=5?'🟡 This number is average.':'⚠️ You may consider a new number.'));
 p=page('Your Action Plan');
@@ -2250,7 +2251,7 @@ const full=document.createElement('button');full.type='button';full.className='d
 full.onclick=()=>{location.hash='form';document.querySelector('main').dataset.v='form';scrollTo(0,0)};$('mbo').after(full);
 })();
 </script>
-<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v84</div>
+<div style="position:fixed;top:6px;left:6px;z-index:2147483647;background:#ca196c;color:#f5aacd;font:700 12px sans-serif;padding:4px 10px;border-radius:12px;pointer-events:none">PINK v85</div>
 <style>#cbtn{position:fixed;right:12px;bottom:92px;z-index:60;border:0;border-radius:30px;padding:13px 18px;background:#8d1b50;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 html:not(.ok) #cbtn,html:not(.ok) #cpan{display:none!important}
 #cpan{position:fixed;inset:0;z-index:2147483646;background:#faeef4;overflow:auto;padding:38px 14px 14px;color:#662443;display:none}
