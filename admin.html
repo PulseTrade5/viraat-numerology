@@ -2411,4 +2411,23 @@ const cb=g('cbtn');if(cb){document.querySelector('main').append(cb);cb.dataset.g
 box.dataset.g='vbx';const mb=document.createElement('button');mb.type='button';const ic=document.createElement('b');ic.textContent='🏗️';mb.append(ic,'₹2,301 रिपोर्ट');mb.onclick=()=>{location.hash='vbx'};g('dash').append(mb);
 if(location.hash==='#vbx')dispatchEvent(new HashChangeEvent('hashchange'));
 })();</script>
+<script id="vstats">(function(){
+var m=document.querySelector('main[data-v]');if(!m)return;
+var c=document.createElement('div');c.className='c';c.setAttribute('data-g','home');
+c.innerHTML='<h2>📊 वेबसाइट विज़िटर</h2><button type="button" id="vnxb">आँकड़े देखें</button><div id="vnxo"></div>';
+m.appendChild(c);
+var o=c.querySelector('#vnxo');
+function table(head,rows){var t=document.createElement('table');t.style.cssText='width:100%;border-collapse:collapse;margin:10px 0;font-size:15px';[head].concat(rows).forEach(function(r,i){var tr=t.insertRow();r.forEach(function(v){var x=tr.insertCell();x.textContent=v;x.style.cssText='padding:6px 4px;border-bottom:1px solid #c2d9ff;'+(i?'':'font-weight:700')})});o.appendChild(t)}
+c.querySelector('#vnxb').onclick=function(){
+try{localStorage.vnNoCount='1'}catch(e){}
+o.textContent='ला रहे हैं…';
+fetch("https://aycnlrjillzukcwscudm.supabase.co/rest/v1/rpc/visit_stats",{method:'POST',headers:{apikey:"sb_publishable_jXIaz9AuRUsTBa-Rj2zwuA_2hECvNEc",'Content-Type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+o.textContent='';
+if(!d.periods){o.textContent='अभी कोई विज़िट दर्ज नहीं हुई।';return}
+table(['','लोग','पेज खुले','बुकिंग बटन','WhatsApp'],d.periods.map(function(p){return[p.label,p.people,p.views,p.bookings,p.whatsapp]}));
+table(['कहाँ से आए (30 दिन)','लोग'],(d.source||[]).map(function(x){return[x.k,x.n]}));
+table(['मोबाइल या कंप्यूटर (30 दिन)','लोग'],(d.device||[]).map(function(x){return[x.k,x.n]}));
+table(['तारीख','लोग'],(d.days||[]).map(function(x){return[x.d.split('-').reverse().join('/'),x.n]}));
+}).catch(function(e){o.textContent='आँकड़े नहीं आए ('+e+')। इंटरनेट और Supabase का SQL जाँचें।'})};
+})();</script>
 </body></html>
